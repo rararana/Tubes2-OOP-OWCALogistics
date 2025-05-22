@@ -1,0 +1,407 @@
+[
+  {
+    "idp": "149115910476",
+    "dimension": {
+      "length": 80.95,
+      "width": 85.69,
+      "height": 81.81
+    },
+    "type": "document"
+  },
+  {
+    "idp": "175107544819",
+    "dimension": {
+      "length": 72.92,
+      "width": 28.82,
+      "height": 41.55
+    },
+    "type": "document"
+  },
+  {
+    "idp": "646063717399",
+    "dimension": {
+      "length": 79.74,
+      "width": 90.52,
+      "height": 53.07
+    },
+    "type": "other"
+  },
+  {
+    "idp": "568234779314",
+    "dimension": {
+      "length": 81.51,
+      "width": 41.22,
+      "height": 96.52
+    },
+    "type": "food"
+  },
+  {
+    "idp": "129202536586",
+    "dimension": {
+      "length": 41.94,
+      "width": 86.91,
+      "height": 35.67
+    },
+    "type": "document"
+  },
+  {
+    "idp": "533417044482",
+    "dimension": {
+      "length": 94.33,
+      "width": 83.37,
+      "height": 44.31
+    },
+    "type": "document"
+  },
+  {
+    "idp": "918439838784",
+    "dimension": {
+      "length": 65.25,
+      "width": 89.84,
+      "height": 94.01
+    },
+    "type": "food"
+  },
+  {
+    "idp": "180996904290",
+    "dimension": {
+      "length": 49.88,
+      "width": 27.44,
+      "height": 82.28
+    },
+    "type": "document"
+  },
+  {
+    "idp": "859305958036",
+    "dimension": {
+      "length": 31.74,
+      "width": 43.24,
+      "height": 43.47
+    },
+    "type": "books"
+  },
+  {
+    "idp": "287379283207",
+    "dimension": {
+      "length": 80.4,
+      "width": 24.3,
+      "height": 35.54
+    },
+    "type": "other"
+  },
+  {
+    "idp": "124724439793",
+    "dimension": {
+      "length": 10.62,
+      "width": 77.12,
+      "height": 43.67
+    },
+    "type": "other"
+  },
+  {
+    "idp": "565790574691",
+    "dimension": {
+      "length": 88.03,
+      "width": 26.9,
+      "height": 65.85
+    },
+    "type": "food"
+  },
+  {
+    "idp": "933873983282",
+    "dimension": {
+      "length": 23.46,
+      "width": 60.28,
+      "height": 64.68
+    },
+    "type": "books"
+  },
+  {
+    "idp": "492726291209",
+    "dimension": {
+      "length": 59.71,
+      "width": 54.0,
+      "height": 75.23
+    },
+    "type": "other"
+  },
+  {
+    "idp": "261964247937",
+    "dimension": {
+      "length": 90.6,
+      "width": 38.0,
+      "height": 69.68
+    },
+    "type": "medicine"
+  },
+  {
+    "idp": "757661689110",
+    "dimension": {
+      "length": 58.06,
+      "width": 40.48,
+      "height": 36.48
+    },
+    "type": "fashion"
+  },
+  {
+    "idp": "316764502744",
+    "dimension": {
+      "length": 98.19,
+      "width": 52.96,
+      "height": 78.12
+    },
+    "type": "fashion"
+  },
+  {
+    "idp": "745883048520",
+    "dimension": {
+      "length": 10.31,
+      "width": 62.4,
+      "height": 29.12
+    },
+    "type": "other"
+  },
+  {
+    "idp": "874179897432",
+    "dimension": {
+      "length": 84.52,
+      "width": 89.16,
+      "height": 86.51
+    },
+    "type": "other"
+  },
+  {
+    "idp": "366195017024",
+    "dimension": {
+      "length": 64.87,
+      "width": 70.13,
+      "height": 79.81
+    },
+    "type": "other"
+  },
+  {
+    "idp": "828531025979",
+    "dimension": {
+      "length": 66.24,
+      "width": 72.45,
+      "height": 72.14
+    },
+    "type": "books"
+  },
+  {
+    "idp": "752006318257",
+    "dimension": {
+      "length": 74.09,
+      "width": 70.07,
+      "height": 11.04
+    },
+    "type": "medicine"
+  },
+  {
+    "idp": "488520144971",
+    "dimension": {
+      "length": 44.4,
+      "width": 52.11,
+      "height": 73.47
+    },
+    "type": "medicine"
+  },
+  {
+    "idp": "725996105651",
+    "dimension": {
+      "length": 93.66,
+      "width": 40.94,
+      "height": 91.47
+    },
+    "type": "other"
+  },
+  {
+    "idp": "643126255197",
+    "dimension": {
+      "length": 92.42,
+      "width": 16.72,
+      "height": 38.54
+    },
+    "type": "other"
+  },
+  {
+    "idp": "112125501639",
+    "dimension": {
+      "length": 21.84,
+      "width": 92.22,
+      "height": 33.02
+    },
+    "type": "other"
+  },
+  {
+    "idp": "917139495772",
+    "dimension": {
+      "length": 79.3,
+      "width": 36.52,
+      "height": 61.05
+    },
+    "type": "books"
+  },
+  {
+    "idp": "793687974428",
+    "dimension": {
+      "length": 47.59,
+      "width": 44.43,
+      "height": 36.47
+    },
+    "type": "other"
+  },
+  {
+    "idp": "147867744374",
+    "dimension": {
+      "length": 89.53,
+      "width": 38.96,
+      "height": 82.33
+    },
+    "type": "document"
+  },
+  {
+    "idp": "933499640834",
+    "dimension": {
+      "length": 76.53,
+      "width": 27.81,
+      "height": 66.48
+    },
+    "type": "other"
+  },
+  {
+    "idp": "640750720161",
+    "dimension": {
+      "length": 24.03,
+      "width": 66.48,
+      "height": 69.79
+    },
+    "type": "medicine"
+  },
+  {
+    "idp": "525455722424",
+    "dimension": {
+      "length": 72.24,
+      "width": 81.34,
+      "height": 44.74
+    },
+    "type": "medicine"
+  },
+  {
+    "idp": "862119311661",
+    "dimension": {
+      "length": 63.5,
+      "width": 53.22,
+      "height": 67.91
+    },
+    "type": "fashion"
+  },
+  {
+    "idp": "956742437960",
+    "dimension": {
+      "length": 22.48,
+      "width": 75.31,
+      "height": 60.73
+    },
+    "type": "document"
+  },
+  {
+    "idp": "929010965242",
+    "dimension": {
+      "length": 56.92,
+      "width": 45.78,
+      "height": 93.34
+    },
+    "type": "medicine"
+  },
+  {
+    "idp": "811782509132",
+    "dimension": {
+      "length": 15.43,
+      "width": 49.09,
+      "height": 70.57
+    },
+    "type": "books"
+  },
+  {
+    "idp": "935235958956",
+    "dimension": {
+      "length": 32.42,
+      "width": 78.52,
+      "height": 71.07
+    },
+    "type": "fashion"
+  },
+  {
+    "idp": "132272737154",
+    "dimension": {
+      "length": 81.53,
+      "width": 68.32,
+      "height": 32.68
+    },
+    "type": "document"
+  },
+  {
+    "idp": "510754661469",
+    "dimension": {
+      "length": 83.26,
+      "width": 40.2,
+      "height": 35.78
+    },
+    "type": "fashion"
+  },
+  {
+    "idp": "748649428578",
+    "dimension": {
+      "length": 19.52,
+      "width": 43.63,
+      "height": 46.93
+    },
+    "type": "other"
+  },
+  {
+    "idp": "900819406055",
+    "dimension": {
+      "length": 52.58,
+      "width": 97.98,
+      "height": 90.89
+    },
+    "type": "food"
+  },
+  {
+    "idp": "708745010326",
+    "dimension": {
+      "length": 10.26,
+      "width": 92.64,
+      "height": 24.76
+    },
+    "type": "other"
+  },
+  {
+    "idp": "575338174340",
+    "dimension": {
+      "length": 82.84,
+      "width": 77.97,
+      "height": 81.76
+    },
+    "type": "food"
+  },
+  {
+    "idp": "208921765904",
+    "dimension": {
+      "length": 46.3,
+      "width": 58.87,
+      "height": 59.91
+    },
+    "type": "fashion"
+  },
+  {
+    "idp": "936271303750",
+    "dimension": {
+      "length": 53.16,
+      "width": 57.91,
+      "height": 79.94
+    },
+    "type": "fashion"
+  }
+]
