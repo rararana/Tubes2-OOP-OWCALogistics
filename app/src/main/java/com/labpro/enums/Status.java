@@ -14,7 +14,7 @@ public enum Status {
         this.status = status;
         this.message = message;
     }
-    public String getStatus() {
+    public String getString() {
         return status;
     }
     public String getMessage() {

@@ -1,15 +1,19 @@
 package com.labpro.model;
 
+import com.labpro.base.Identifiable;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 
-public class Parcel {
+public class Parcel implements Identifiable<Integer> {
     private static int historyParcelCounter = 0;
-    private final int idp;
+    private Integer idp;
     private Map<String, Double> dimension; // Length, Width, Height in cm
     private double weight; // in grams
     private String type;
+
+    public Parcel(){}
 
     // constructor for system (new parcel)
     public Parcel(double length, double width, double height,  double weight, String type) {
@@ -32,7 +36,7 @@ public class Parcel {
     }
 
     // Getter for idp (no setter)
-    public int getID() {
+    public Integer getID() {
         return idp;
     }
 

@@ -1,17 +1,22 @@
 package com.labpro.model;
 
+import com.labpro.base.Identifiable;
+import com.labpro.enums.Gender;
+
 import java.time.LocalDate;
 
-public class Courier {
-    private final int idc;
+public class Courier implements Identifiable<Integer> {
+    private Integer idc;
     private String courierName;
-    private String gender;
+    private Gender gender;
     private String photo;
     private LocalDate birthDate; // Format: yyyy-MM-dd
     private static int historyCountCourier = 0;
 
+    public Courier() {}
+
     // constructor for system (new courier)
-    public Courier(String courierName, String gender, String photo, LocalDate birthDate) {
+    public Courier(String courierName, Gender gender, String photo, LocalDate birthDate) {
         historyCountCourier++;
         this.idc = historyCountCourier;
         this.courierName = courierName;
@@ -22,7 +27,7 @@ public class Courier {
     }
 
     // constructor for file
-    public Courier(int idc, String courierName, String gender, String photo, LocalDate birthDate) {
+    public Courier(int idc, String courierName, Gender gender, String photo, LocalDate birthDate) {
         this.idc = idc;
         this.courierName = courierName;
         this.gender = gender;
@@ -32,7 +37,7 @@ public class Courier {
     }
 
     // Getter for idc (no setter)
-    public int getID() {
+    public Integer getID() {
         return idc;
     }
 
@@ -46,11 +51,11 @@ public class Courier {
     }
 
     // Getter and Setter for gender
-    public String getGender() {
+    public Gender getGender() {
         return gender;
     }
 
-    public void setGender(String gender) {
+    public void setGender(Gender gender) {
         this.gender = gender;
     }
 
