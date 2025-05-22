@@ -1,12 +1,26 @@
 package com.labpro.model;
 
+import com.labpro.base.Identifiable;
 import com.labpro.enums.Status;
 import java.time.LocalDateTime;
 import java.util.*;
 
-public class Shipment {
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.PROPERTY,
+        property = "type"  // this field in JSON determines the subtype
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = DomesticShipment.class, name = "domestic"),
+        @JsonSubTypes.Type(value = InternationalShipment.class, name = "international")
+})
+
+public class Shipment implements Identifiable<Integer> {
     protected static int historyCountShipment = 0;
-    protected final int ids;
+    protected Integer ids;
     protected String destination;
     protected Status currStatus;
     protected Queue<Status> remainingStatus; // remaining status (queue)
@@ -19,6 +33,8 @@ public class Shipment {
     protected int idc;
     protected Map<Status, LocalDateTime> logs;
     protected List<String> parcels;
+
+    public Shipment(){}
 
     // constructor for system (new shipment)
     public Shipment(String destination, String senderName, String senderTelp, String receiverName, String receiverTelp) {
@@ -66,7 +82,7 @@ public class Shipment {
         }
     }
 
-    public int getID() {
+    public Integer getID() {
         return this.ids;
     }
 
