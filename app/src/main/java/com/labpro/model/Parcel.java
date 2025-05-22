@@ -5,12 +5,14 @@ import java.util.Map;
 public class Parcel {
     private String idp;
     private Map<String, Double> dimension; // Length, Width, Height in cm
+    private double weight; // in grams
     private String type;
 
     // Constructor
-    public Parcel(String idp, Map<String, Double> dimension, String type) {
+    public Parcel(String idp, Map<String, Double> dimension,  double weight, String type) {
         this.idp = idp;
         this.dimension = dimension;
+        this.weight = weight;
         this.type = type;
     }
 
@@ -26,6 +28,15 @@ public class Parcel {
 
     public void setDimension(Map<String, Double> dimension) {
         this.dimension = dimension;
+    }
+
+    // Getter and Setter for weight
+    public double getWeight() {
+        return weight;
+    }
+
+    public void setWeight(double weight) {
+        this.weight = weight;
     }
 
     // Getter and Setter for type
