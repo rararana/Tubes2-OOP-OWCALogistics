@@ -1,15 +1,28 @@
 package com.labpro.model;
 
+import java.time.LocalDate;
+
 public class Courier {
-    private int idc;
+    private final int idc;
     private String courierName;
     private String gender;
     private String photo;
-    private String birthDate; // Format: yyyy-MM-dd HH:mm
-    private static int historyCountCourier = 10;
+    private LocalDate birthDate; // Format: yyyy-MM-dd
+    private static int historyCountCourier = 0;
 
-    // Constructor
-    public Courier(int idc, String courierName, String gender, String photo, String birthDate) {
+    // constructor for system (new courier)
+    public Courier(String courierName, String gender, String photo, LocalDate birthDate) {
+        historyCountCourier++;
+        this.idc = historyCountCourier;
+        this.courierName = courierName;
+        this.gender = gender;
+        this.photo = photo;
+        this.birthDate = birthDate;
+        
+    }
+
+    // constructor for file
+    public Courier(int idc, String courierName, String gender, String photo, LocalDate birthDate) {
         this.idc = idc;
         this.courierName = courierName;
         this.gender = gender;
@@ -19,7 +32,7 @@ public class Courier {
     }
 
     // Getter for idc (no setter)
-    public int getIdc() {
+    public int getID() {
         return idc;
     }
 
@@ -51,16 +64,20 @@ public class Courier {
     }
 
     // Getter and Setter for birthDate
-    public String getBirthDate() {
+    public LocalDate getBirthDate() {
         return birthDate;
     }
 
-    public void setBirthDate(String birthDate) {
+    public void setBirthDate(LocalDate birthDate) {
         this.birthDate = birthDate;
     }
 
     // Getter for historyCountCourier
     public int getHistoryCountCourier() {
         return historyCountCourier;
+    }
+    
+    public void setHistoryCountCourier(int num) {
+        historyCountCourier = num;
     }
 }
