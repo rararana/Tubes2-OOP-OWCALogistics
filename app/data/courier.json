@@ -1,0 +1,82 @@
+[
+  {
+    "idc": 1,
+    "courier_name": "Fajar Putra",
+    "gender": "man",
+    "photo": "images/couriers/courier1.jpg",
+    "birth_date": "1989-03-12 16:34",
+    "history_count_courier": 1
+  },
+  {
+    "idc": 2,
+    "courier_name": "Andi Nugraho",
+    "gender": "man",
+    "photo": "images/couriers/courier2.jpg",
+    "birth_date": "1974-04-06 19:29",
+    "history_count_courier": 2
+  },
+  {
+    "idc": 3,
+    "courier_name": "Indah Saputri",
+    "gender": "woman",
+    "photo": "images/couriers/courier3.jpg",
+    "birth_date": "1971-06-01 06:59",
+    "history_count_courier": 3
+  },
+  {
+    "idc": 4,
+    "courier_name": "Elena Putri",
+    "gender": "woman",
+    "photo": "images/couriers/courier4.jpg",
+    "birth_date": "1979-10-01 13:23",
+    "history_count_courier": 4
+  },
+  {
+    "idc": 5,
+    "courier_name": "Ana Wijaya",
+    "gender": "woman",
+    "photo": "images/couriers/courier5.jpg",
+    "birth_date": "1993-09-08 06:17",
+    "history_count_courier": 5
+  },
+  {
+    "idc": 6,
+    "courier_name": "Eka Rahma",
+    "gender": "man",
+    "photo": "images/couriers/courier6.jpg",
+    "birth_date": "1985-09-21 08:49",
+    "history_count_courier": 6
+  },
+  {
+    "idc": 7,
+    "courier_name": "Wati Susanti",
+    "gender": "woman",
+    "photo": "images/couriers/courier7.jpg",
+    "birth_date": "1991-01-19 15:53",
+    "history_count_courier": 7
+  },
+  {
+    "idc": 8,
+    "courier_name": "Gita Citata",
+    "gender": "woman",
+    "photo": "images/couriers/courier8.jpg",
+    "birth_date": "1981-06-27 20:16",
+    "history_count_courier": 8
+  },
+  {
+    "idc": 9,
+    "courier_name": "Dewi Yuliani",
+    "gender": "woman",
+    "photo": "images/couriers/courier9.jpg",
+    "birth_date": "1999-09-29 23:36",
+    "history_count_courier": 9
+  },
+  {
+    "idc": 10,
+    "courier_name": "Dewi Rahma",
+    "gender": "woman",
+    "photo": "images/couriers/courier10.jpg",
+    "birth_date": "1984-08-12 01:37",
+    "history_count_courier": 10
+  }
+]
