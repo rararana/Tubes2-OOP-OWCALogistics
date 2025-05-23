@@ -1,7 +1,7 @@
 [
   {
     "type": "domestic",
-    "ids": 1,
+    "id": 1,
     "destination": "Jakarta",
     "currStatus": "Proceed",
     "remainingStatus": ["WaitingCourier", "Sent", "Arrived", "Failed"],
@@ -20,7 +20,7 @@
   },
   {
     "type": "international",
-    "ids": 2,
+    "id": 2,
     "destination": "Singapore",
     "currStatus": "Sent",
     "remainingStatus": ["Arrived", "Failed"],
@@ -41,7 +41,7 @@
   },
   {
     "type": "domestic",
-    "ids": 3,
+    "id": 3,
     "destination": "Bandung",
     "currStatus": "Arrived",
     "remainingStatus": [],
@@ -63,7 +63,7 @@
   },
   {
     "type": "international",
-    "ids": 4,
+    "id": 4,
     "destination": "Tokyo",
     "currStatus": "WaitingCourier",
     "remainingStatus": ["Sent", "Arrived", "Failed"],
@@ -83,7 +83,7 @@
   },
   {
     "type": "domestic",
-    "ids": 5,
+    "id": 5,
     "destination": "Yogyakarta",
     "currStatus": "Failed",
     "remainingStatus": [],
@@ -104,7 +104,7 @@
 
   {
     "type": "domestic",
-    "ids": 6,
+    "id": 6,
     "destination": "Surabaya",
     "currStatus": "WaitingCourier",
     "remainingStatus": ["Sent", "Arrived", "Failed"],
@@ -124,7 +124,7 @@
   },
   {
     "type": "international",
-    "ids": 7,
+    "id": 7,
     "destination": "New York",
     "currStatus": "WaitingConfirm",
     "remainingStatus": ["Proceed", "WaitingCourier", "Sent", "Arrived", "Failed"],
@@ -142,7 +142,7 @@
   },
   {
     "type": "domestic",
-    "ids": 8,
+    "id": 8,
     "destination": "Semarang",
     "currStatus": "Proceed",
     "remainingStatus": ["WaitingCourier", "Sent", "Arrived", "Failed"],
@@ -161,7 +161,7 @@
   },
   {
     "type": "international",
-    "ids": 9,
+    "id": 9,
     "destination": "Seoul",
     "currStatus": "Sent",
     "remainingStatus": ["Arrived", "Failed"],
@@ -181,7 +181,7 @@
   },
   {
     "type": "domestic",
-    "ids": 10,
+    "id": 10,
     "destination": "Denpasar",
     "currStatus": "Arrived",
     "remainingStatus": [],
@@ -203,7 +203,7 @@
   },
   {
     "type": "domestic",
-    "ids": 11,
+    "id": 11,
     "destination": "Jakarta",
     "currStatus": "Sent",
     "remainingStatus": ["Arrived", "Failed"],
@@ -224,7 +224,7 @@
   },
   {
     "type": "domestic",
-    "ids": 12,
+    "id": 12,
     "destination": "Surabaya",
     "currStatus": "WaitingCourier",
     "remainingStatus": ["Sent", "Arrived", "Failed"],
@@ -244,7 +244,7 @@
   },
   {
     "type": "domestic",
-    "ids": 13,
+    "id": 13,
     "destination": "Medan",
     "currStatus": "Proceed",
     "remainingStatus": ["WaitingCourier", "Sent", "Arrived", "Failed"],
@@ -263,7 +263,7 @@
   },
   {
     "type": "domestic",
-    "ids": 14,
+    "id": 14,
     "destination": "Bandung",
     "currStatus": "WaitingConfirm",
     "remainingStatus": ["Proceed", "WaitingCourier", "Sent", "Arrived", "Failed"],
@@ -281,7 +281,7 @@
   },
   {
     "type": "domestic",
-    "ids": 15,
+    "id": 15,
     "destination": "Yogyakarta",
     "currStatus": "Arrived",
     "remainingStatus": [],

@@ -1,72 +1,67 @@
-[
-  {
-    "idc": 1,
-    "courierName": "Fajar Putra",
-    "gender": "Man",
-    "photo": "images/couriers/courier1.jpg",
-    "birthDate": "1989-03-12"
-  },
-  {
-    "idc": 2,
-    "courierName": "Andi Nugraho",
-    "gender": "Man",
-    "photo": "images/couriers/courier2.jpg",
-    "birthDate": "1974-04-06"
-  },
-  {
-    "idc": 3,
-    "courierName": "Aura Saputri",
-    "gender": "Woman",
-    "photo": "images/couriers/courier3.jpg",
-    "birthDate": "1971-06-01"
-  },
-  {
-    "idc": 4,
-    "courierName": "Elena Putri",
-    "gender": "Woman",
-    "photo": "images/couriers/courier4.jpg",
-    "birthDate": "1979-10-01"
-  },
-  {
-    "idc": 5,
-    "courierName": "Ana Wijaya",
-    "gender": "Woman",
-    "photo": "images/couriers/courier5.jpg",
-    "birthDate": "1993-09-08"
-  },
-  {
-    "idc": 6,
-    "courierName": "Eka Rahma",
-    "gender": "Man",
-    "photo": "images/couriers/courier6.jpg",
-    "birthDate": "1985-09-21"
-  },
-  {
-    "idc": 7,
-    "courierName": "Wati Susanti",
-    "gender": "Woman",
-    "photo": "images/couriers/courier7.jpg",
-    "birthDate": "1991-01-19"
-  },
-  {
-    "idc": 8,
-    "courierName": "Gita Citata",
-    "gender": "Woman",
-    "photo": "images/couriers/courier8.jpg",
-    "birthDate": "1981-06-27"
-  },
-  {
-    "idc": 9,
-    "courierName": "Dewi Yuliani",
-    "gender": "Woman",
-    "photo": "images/couriers/courier9.jpg",
-    "birthDate": "1999-09-29"
-  },
-  {
-    "idc": 10,
-    "courierName": "Dewi Rahma",
-    "gender": "Woman",
-    "photo": "images/couriers/courier10.jpg",
-    "birthDate": "1984-08-12"
-  }
-]
+[ {
+  "id" : 1,
+  "courierName" : "Fajar Putra",
+  "gender" : "Man",
+  "photo" : "images/couriers/courier1.jpg",
+  "birthDate" : [ 1989, 3, 12 ]
+}, {
+  "id" : 2,
+  "courierName" : "Andi Nugraho",
+  "gender" : "Man",
+  "photo" : "images/couriers/courier2.jpg",
+  "birthDate" : [ 1974, 4, 6 ]
+}, {
+  "id" : 3,
+  "courierName" : "Aura Saputri",
+  "gender" : "Woman",
+  "photo" : "images/couriers/courier3.jpg",
+  "birthDate" : [ 1971, 6, 1 ]
+}, {
+  "id" : 4,
+  "courierName" : "Elena Putri",
+  "gender" : "Woman",
+  "photo" : "images/couriers/courier4.jpg",
+  "birthDate" : [ 1979, 10, 1 ]
+}, {
+  "id" : 5,
+  "courierName" : "Ana Wijaya",
+  "gender" : "Woman",
+  "photo" : "images/couriers/courier5.jpg",
+  "birthDate" : [ 1993, 9, 8 ]
+}, {
+  "id" : 6,
+  "courierName" : "Eka Rahma",
+  "gender" : "Man",
+  "photo" : "images/couriers/courier6.jpg",
+  "birthDate" : [ 1985, 9, 21 ]
+}, {
+  "id" : 7,
+  "courierName" : "Wati Susanti",
+  "gender" : "Woman",
+  "photo" : "images/couriers/courier7.jpg",
+  "birthDate" : [ 1991, 1, 19 ]
+}, {
+  "id" : 8,
+  "courierName" : "Gita Citata",
+  "gender" : "Woman",
+  "photo" : "images/couriers/courier8.jpg",
+  "birthDate" : [ 1981, 6, 27 ]
+}, {
+  "id" : 9,
+  "courierName" : "Dewi Yuliani",
+  "gender" : "Woman",
+  "photo" : "images/couriers/courier9.jpg",
+  "birthDate" : [ 1999, 9, 29 ]
+}, {
+  "id" : 10,
+  "courierName" : "Dewi Rahma",
+  "gender" : "Woman",
+  "photo" : "images/couriers/courier10.jpg",
+  "birthDate" : [ 1984, 8, 12 ]
+}, {
+  "id" : 11,
+  "courierName" : "Kelompok OOPS",
+  "gender" : "Woman",
+  "photo" : "images/couriers/courier11.jpg",
+  "birthDate" : [ 2005, 6, 8 ]
+} ]
