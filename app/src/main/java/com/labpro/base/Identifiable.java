@@ -1,5 +1,6 @@
 package com.labpro.base;
 
 public interface Identifiable<ID> {
-    ID getID();
+    ID getId();
+    void setId(ID newID);
 }
