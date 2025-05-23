@@ -54,6 +54,6 @@ public class Repository<T extends Identifiable<ID>, ID> {
 
     public ID getLastID() throws IOException {
         ArrayList<T> list = dataStore.readList(type);
-        return list.getLast().getId();
+        return list.get(list.size()-1).getId();
     }
 }
