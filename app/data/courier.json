@@ -1,72 +1,72 @@
 [
   {
     "idc": 1,
-    "courier_name": "Fajar Putra",
-    "gender": "man",
+    "courierName": "Fajar Putra",
+    "gender": "Man",
     "photo": "images/couriers/courier1.jpg",
-    "birth_date": "1989-03-12 16:34"
+    "birthDate": "1989-03-12"
   },
   {
     "idc": 2,
-    "courier_name": "Andi Nugraho",
-    "gender": "man",
+    "courierName": "Andi Nugraho",
+    "gender": "Man",
     "photo": "images/couriers/courier2.jpg",
-    "birth_date": "1974-04-06 19:29"
+    "birthDate": "1974-04-06"
   },
   {
     "idc": 3,
-    "courier_name": "Aura Saputri",
-    "gender": "woman",
+    "courierName": "Aura Saputri",
+    "gender": "Woman",
     "photo": "images/couriers/courier3.jpg",
-    "birth_date": "1971-06-01 06:59"
+    "birthDate": "1971-06-01"
   },
   {
     "idc": 4,
-    "courier_name": "Elena Putri",
-    "gender": "woman",
+    "courierName": "Elena Putri",
+    "gender": "Woman",
     "photo": "images/couriers/courier4.jpg",
-    "birth_date": "1979-10-01 13:23"
+    "birthDate": "1979-10-01"
   },
   {
     "idc": 5,
-    "courier_name": "Ana Wijaya",
-    "gender": "woman",
+    "courierName": "Ana Wijaya",
+    "gender": "Woman",
     "photo": "images/couriers/courier5.jpg",
-    "birth_date": "1993-09-08 06:17"
+    "birthDate": "1993-09-08"
   },
   {
     "idc": 6,
-    "courier_name": "Eka Rahma",
-    "gender": "man",
+    "courierName": "Eka Rahma",
+    "gender": "Man",
     "photo": "images/couriers/courier6.jpg",
-    "birth_date": "1985-09-21 08:49"
+    "birthDate": "1985-09-21"
   },
   {
     "idc": 7,
-    "courier_name": "Wati Susanti",
-    "gender": "woman",
+    "courierName": "Wati Susanti",
+    "gender": "Woman",
     "photo": "images/couriers/courier7.jpg",
-    "birth_date": "1991-01-19 15:53"
+    "birthDate": "1991-01-19"
   },
   {
     "idc": 8,
-    "courier_name": "Gita Citata",
-    "gender": "woman",
+    "courierName": "Gita Citata",
+    "gender": "Woman",
     "photo": "images/couriers/courier8.jpg",
-    "birth_date": "1981-06-27 20:16"
+    "birthDate": "1981-06-27"
   },
   {
     "idc": 9,
-    "courier_name": "Dewi Yuliani",
-    "gender": "woman",
+    "courierName": "Dewi Yuliani",
+    "gender": "Woman",
     "photo": "images/couriers/courier9.jpg",
-    "birth_date": "1999-09-29 23:36"
+    "birthDate": "1999-09-29"
   },
   {
     "idc": 10,
-    "courier_name": "Dewi Rahma",
-    "gender": "woman",
+    "courierName": "Dewi Rahma",
+    "gender": "Woman",
     "photo": "images/couriers/courier10.jpg",
-    "birth_date": "1984-08-12 01:37"
+    "birthDate": "1984-08-12"
   }
 ]
