@@ -1,66 +1,60 @@
 package com.labpro.model;
 
-public class Courier {
-    private int idc;
-    private String courierName;
-    private String gender;
-    private String photo;
-    private String birthDate; // Format: yyyy-MM-dd HH:mm
-    private static int historyCountCourier = 10;
+import com.labpro.base.Identifiable;
+import com.labpro.enums.Gender;
 
-    // Constructor
-    public Courier(int idc, String courierName, String gender, String photo, String birthDate) {
-        this.idc = idc;
+import java.time.LocalDate;
+
+public class Courier implements Identifiable<Integer> {
+    private Integer id;
+    private String courierName;
+    private Gender gender;
+    private String photo;
+    private LocalDate birthDate; // Format: yyyy-MM-dd
+
+    public Courier() {}
+
+    // constructor for system (new courier)
+    public Courier(String courierName, Gender gender, String photo, LocalDate birthDate) {
         this.courierName = courierName;
         this.gender = gender;
         this.photo = photo;
         this.birthDate = birthDate;
-        historyCountCourier++;
+        
     }
 
-    // Getter for idc (no setter)
-    public int getIdc() {
-        return idc;
-    }
+    public void setId(Integer newId){ this.id = newId;}
+    public Integer getId() { return id; }
 
-    // Getter and Setter for courierName
     public String getCourierName() {
         return courierName;
     }
-
     public void setCourierName(String courierName) {
         this.courierName = courierName;
     }
 
-    // Getter and Setter for gender
-    public String getGender() {
+    public Gender getGender() {
         return gender;
     }
-
-    public void setGender(String gender) {
+    public void setGender(Gender gender) {
         this.gender = gender;
     }
 
-    // Getter and Setter for photo
     public String getPhoto() {
         return photo;
     }
-
     public void setPhoto(String photo) {
         this.photo = photo;
     }
 
-    // Getter and Setter for birthDate
-    public String getBirthDate() {
+    public LocalDate getBirthDate() {
         return birthDate;
     }
-
-    public void setBirthDate(String birthDate) {
+    public void setBirthDate(LocalDate birthDate) {
         this.birthDate = birthDate;
     }
 
-    // Getter for historyCountCourier
-    public int getHistoryCountCourier() {
-        return historyCountCourier;
+    public String toString(){
+        return id + ", " + courierName + ", " + gender.toString() + ", " + photo + ", " + birthDate.toString();
     }
 }
