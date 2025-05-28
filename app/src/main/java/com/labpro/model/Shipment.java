@@ -64,7 +64,7 @@ public class Shipment implements Identifiable<Integer> {
         setUpdateDate();
     }
 
-    public Status getcurrStatus() {
+    public Status getCurrStatus() {
         return this.currStatus;
     }
     public void setCurrStatus(Status newStatus) { this.currStatus = newStatus; }
