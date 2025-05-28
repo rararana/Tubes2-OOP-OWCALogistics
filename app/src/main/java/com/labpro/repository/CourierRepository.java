@@ -1,12 +1,11 @@
 package com.labpro.repository;
 
-import com.labpro.model.Courier;
-import com.labpro.model.Parcel;
-
 import java.io.IOException;
 
+import com.labpro.model.Courier;
+
 public class CourierRepository extends Repository<Courier, Integer> {
-    public CourierRepository(){
+    public CourierRepository() {
         super("app/data/courier.json", Courier.class);
     }
 
@@ -14,7 +13,7 @@ public class CourierRepository extends Repository<Courier, Integer> {
     public void addItem(Courier item) throws IOException {
         Integer lastId = getLastID();
         Integer newId = lastId + 1;
-        item.setId(newId);
+        item.setID(newId);
         super.addItem(item);
     }
 }

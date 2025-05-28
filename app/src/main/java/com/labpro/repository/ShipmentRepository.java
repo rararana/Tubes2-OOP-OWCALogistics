@@ -13,7 +13,7 @@ public class ShipmentRepository extends Repository<Shipment, Integer> {
     public void addItem(Shipment item) throws IOException {
         Integer lastId = getLastID();
         Integer newId = lastId + 1;
-        item.setId(newId);
+        item.setID(newId);
         super.addItem(item);
     }
 }

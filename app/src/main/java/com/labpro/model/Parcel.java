@@ -23,8 +23,8 @@ public class Parcel implements Identifiable<Integer> {
         dimension.put("height", height);
     }
 
-    public void setId(Integer newID){ this.id = newID; }
-    public Integer getId() {
+    public void setID(Integer newID){ this.id = newID; }
+    public Integer getID() {
         return id;
     }
 
