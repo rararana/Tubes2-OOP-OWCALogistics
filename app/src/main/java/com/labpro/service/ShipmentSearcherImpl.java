@@ -4,10 +4,8 @@ import com.labpro.model.Shipment;
 import com.labpro.model.DomesticShipment;
 import com.labpro.model.InternationalShipment;
 import com.labpro.model.SearchCriteria;
-import com.labpro.repository.ShipmentRepository;
 import java.util.*;
 import java.util.stream.Collectors;
-
 
 public class ShipmentSearcherImpl<T extends Shipment> implements ShipmentSearcher<T> {
     private final List<T> shipments;
@@ -29,7 +27,7 @@ public class ShipmentSearcherImpl<T extends Shipment> implements ShipmentSearche
         if (criteria.getKeyword() != null && !criteria.getKeyword().isEmpty()) {
             String keyword = criteria.getKeyword().toLowerCase();
             matches &= s.getDestination().toLowerCase().contains(keyword)
-                    || String.valueOf(s.getId()).contains(keyword)
+                    || String.valueOf(s.getID()).contains(keyword)
                     || s.getSenderName().toLowerCase().contains(keyword)
                     || s.getReceiverName().toLowerCase().contains(keyword);
         }
