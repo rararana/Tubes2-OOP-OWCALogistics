@@ -1,9 +1,9 @@
 package com.labpro.repository;
 
-import com.labpro.model.Courier;
-import com.labpro.model.Parcel;
-
 import java.io.IOException;
+import java.util.List;
+
+import com.labpro.model.Courier;
 
 public class CourierRepository extends Repository<Courier, Integer> {
     public CourierRepository(){
@@ -16,5 +16,9 @@ public class CourierRepository extends Repository<Courier, Integer> {
         Integer newId = lastId + 1;
         item.setId(newId);
         super.addItem(item);
+    }
+
+    public List<Courier> getAllCouriers() throws IOException {
+        return super.findAll();
     }
 }
