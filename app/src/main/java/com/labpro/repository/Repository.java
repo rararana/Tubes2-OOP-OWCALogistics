@@ -2,6 +2,7 @@ package com.labpro.repository;
 
 import com.labpro.base.Identifiable;
 import com.labpro.util.DataStore;
+import javafx.collections.ObservableList;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -40,7 +41,7 @@ public class Repository<T extends Identifiable<ID>, ID> {
                 .orElse(null);
     }
 
-    public List<T> findAll() throws IOException {
+    public ObservableList<T> findAll() throws IOException {
         return dataStore.readList(type);
     }
 
@@ -53,7 +54,7 @@ public class Repository<T extends Identifiable<ID>, ID> {
     }
 
     public ID getLastID() throws IOException {
-        ArrayList<T> list = dataStore.readList(type);
+        ObservableList<T> list = dataStore.readList(type);
         return list.get(list.size()-1).getId();
     }
 }

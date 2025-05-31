@@ -64,5 +64,16 @@
   "gender" : "Woman",
   "photo" : "images/couriers/courier11.jpg",
   "birthDate" : [ 2005, 6, 8 ]
-}
-]
+}, {
+  "id" : 12,
+  "courierName" : "Kelompok OOPS",
+  "gender" : "Woman",
+  "photo" : "images/couriers/courier11.jpg",
+  "birthDate" : [ 2005, 6, 8 ]
+}, {
+  "id" : 13,
+  "courierName" : "Kelompok OOPS",
+  "gender" : "Woman",
+  "photo" : "images/couriers/courier11.jpg",
+  "birthDate" : [ 2005, 6, 8 ]
+} ]

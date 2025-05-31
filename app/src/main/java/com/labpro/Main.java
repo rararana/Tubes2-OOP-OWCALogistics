@@ -7,6 +7,8 @@ import com.labpro.model.Shipment;
 import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
+import javafx.beans.Observable;
+import javafx.collections.ObservableList;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -27,7 +29,7 @@ public class Main {
 
             System.out.println("===============================");
 
-            List<Shipment> shipments = shipmentRepo.findAll();
+            ObservableList<Shipment> shipments = shipmentRepo.findAll();
             for (Shipment s : shipments) {
                 System.out.println(s.getClass().toString());
                 System.out.println(s);
