@@ -1,0 +1,264 @@
+package com.labpro;
+
+import com.labpro.model.Shipment;
+import com.labpro.repository.ShipmentRepository;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.shape.Circle;
+import javafx.util.Duration;
+
+import java.io.IOException;
+import java.net.URL;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ResourceBundle;
+
+public class OverviewController implements Initializable {
+
+    @FXML
+    private Label totalShipmentLabel;
+
+    @FXML
+    private Label totalCourierLabel;
+
+    @FXML
+    private Label totalParcelLabel;
+
+    @FXML
+    private Label currentTimeLabel;
+
+    @FXML
+    private Circle userAvatar;
+
+    @FXML
+    private VBox shipmentCard;
+
+    @FXML
+    private VBox courierCard;
+
+    @FXML
+    private VBox parcelCard;
+
+    @FXML
+    private VBox timeCard;
+
+    @FXML
+    private VBox recentShipmentList;
+
+    // Menu Items
+    @FXML
+    private HBox overviewMenuItem;
+
+    @FXML
+    private HBox shipmentMenuItem;
+
+    @FXML
+    private HBox courierMenuItem;
+
+    @FXML
+    private HBox parcelMenuItem;
+
+    @FXML
+    private HBox profileMenuItem;
+
+    @FXML
+    private HBox settingsMenuItem;
+
+    @FXML
+    private HBox logoutMenuItem;
+
+    // Data properties
+    private int totalShipments;
+    private int totalCouriers;
+    private int totalParcels;
+    private Timeline clockTimeline;
+
+    // Sample data for recent shipments
+    private ObservableList<Shipment> recentShipments;
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        initializeData();
+
+        // Set up real-time clock
+        setupClock();
+
+        // Load recent shipments
+        loadRecentShipments();
+
+        // Set up card hover effects (optional)
+        setupCardEffects();
+
+        // Set up menu hover effects
+        setupMenuHoverEffects();
+    }
+
+    private void initializeData() {
+        // Ganti dari database nanti
+        totalShipments = 100;
+        totalCouriers = 125;
+        totalParcels = 350;
+        updateStatistics();
+    }
+
+    private void setupClock() {
+        clockTimeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> updateTime()));
+        clockTimeline.setCycleCount(Animation.INDEFINITE);
+        clockTimeline.play();
+        updateTime();
+    }
+
+    private void updateTime() {
+        LocalTime now = LocalTime.now();
+        String timeString = now.format(DateTimeFormatter.ofPattern("HH:mm"));
+        currentTimeLabel.setText(timeString);
+    }
+
+    private void loadRecentShipments() {
+        try{
+            ShipmentRepository shipmentRepo = new ShipmentRepository();
+            recentShipments = shipmentRepo.findAll();
+
+            // Update recent shipment list UI would be handled here
+            // The FXML already contains the static list items
+        } catch (IOException exception) {
+            System.out.println(exception.getMessage());
+        }
+    }
+
+    private void setupCardEffects() {
+        // Add hover effects to cards (optional enhancement)
+        addHoverEffect(shipmentCard);
+        addHoverEffect(courierCard);
+        addHoverEffect(parcelCard);
+        addHoverEffect(timeCard);
+    }
+
+    private void setupMenuHoverEffects() {
+        // Add hover effects to menu items
+        addMenuHoverEffect(shipmentMenuItem);
+        addMenuHoverEffect(courierMenuItem);
+        addMenuHoverEffect(parcelMenuItem);
+        addMenuHoverEffect(profileMenuItem);
+        addMenuHoverEffect(settingsMenuItem);
+        addMenuHoverEffect(logoutMenuItem);
+    }
+
+    private void addMenuHoverEffect(HBox menuItem) {
+        if (menuItem == null) return;
+
+        menuItem.setOnMouseEntered(e -> {
+            if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
+                menuItem.setStyle(menuItem.getStyle() + "; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;");
+            }
+        });
+
+        menuItem.setOnMouseExited(e -> {
+            if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
+                String style = menuItem.getStyle();
+                if (style.contains("; -fx-background-color: rgba(255,255,255,0.05)")) {
+                    style = style.replace("; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;", "");
+                    menuItem.setStyle(style);
+                }
+            }
+        });
+    }
+
+    private void addHoverEffect(VBox card) {
+        card.setOnMouseEntered(e -> {
+            card.setStyle(card.getStyle() + "; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0.5, 0, 2);");
+        });
+
+        card.setOnMouseExited(e -> {
+            String style = card.getStyle();
+            if (style.contains("; -fx-effect:")) {
+                style = style.substring(0, style.indexOf("; -fx-effect:"));
+                card.setStyle(style);
+            }
+        });
+    }
+
+    public void updateStatistics() {
+        totalShipmentLabel.setText(String.valueOf(totalShipments));
+        totalCourierLabel.setText(String.valueOf(totalCouriers));
+        totalParcelLabel.setText(String.valueOf(totalParcels));
+    }
+
+    public void setTotalShipments(int count) {
+        this.totalShipments = count;
+        totalShipmentLabel.setText(String.valueOf(count));
+    }
+
+    public void setTotalCouriers(int count) {
+        this.totalCouriers = count;
+        totalCourierLabel.setText(String.valueOf(count));
+    }
+
+    public void setTotalParcels(int count) {
+        this.totalParcels = count;
+        totalParcelLabel.setText(String.valueOf(count));
+    }
+
+    public void refreshData() {
+        // Update data, ntar sesuaikan sama database
+        updateStatistics();
+        loadRecentShipments();
+    }
+
+    public void cleanup() {
+        if (clockTimeline != null) {
+            clockTimeline.stop();
+        }
+    }
+
+    @FXML
+    private void handleOverviewClick(MouseEvent event) {
+        System.out.println("Overview clicked");
+    }
+
+    @FXML
+    private void handleShipmentClick(MouseEvent event) {
+        System.out.println("Shipment clicked");
+        // Navigate to shipment page
+    }
+
+    @FXML
+    private void handleCourierClick(MouseEvent event) {
+        System.out.println("Courier clicked");
+        // Navigate to courier page
+    }
+
+    @FXML
+    private void handleParcelClick(MouseEvent event) {
+        System.out.println("Parcel clicked");
+        // Navigate to parcel page
+    }
+
+    @FXML
+    private void handleProfileClick(MouseEvent event) {
+        System.out.println("Profile clicked");
+        // Navigate to profile page
+    }
+
+    @FXML
+    private void handleSettingsClick(MouseEvent event) {
+        System.out.println("Settings clicked");
+        // Navigate to settings page
+    }
+
+    @FXML
+    private void handleLogoutClick(MouseEvent event) {
+        System.out.println("Logout clicked");
+        // Handle logout logic
+        // You might want to show a confirmation dialog
+    }
+}

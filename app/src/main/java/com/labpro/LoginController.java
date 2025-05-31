@@ -255,7 +255,7 @@ public class LoginController implements Initializable {
 
     private void navigateToMainApplication() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/overview.fxml"));
             Parent root = loader.load();
 
             Stage currentStage = (Stage) loginButton.getScene().getWindow();
@@ -265,7 +265,7 @@ public class LoginController implements Initializable {
 
             Scene mainScene = new Scene(root, width,height);
             currentStage.setScene(mainScene);
-            currentStage.setTitle("Delivora - Shipment Management");
+            currentStage.setTitle("Delivora - Overview");
 
             // Add fade transition
             FadeTransition fadeTransition = new FadeTransition(Duration.millis(500), root);
