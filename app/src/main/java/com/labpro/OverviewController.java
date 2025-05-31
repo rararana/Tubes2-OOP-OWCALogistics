@@ -3,17 +3,25 @@ package com.labpro;
 import com.labpro.model.Shipment;
 import com.labpro.repository.ShipmentRepository;
 import javafx.animation.Animation;
+import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
+import javafx.stage.Screen;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.IOException;
@@ -227,8 +235,50 @@ public class OverviewController implements Initializable {
 
     @FXML
     private void handleShipmentClick(MouseEvent event) {
-        System.out.println("Shipment clicked");
-        // Navigate to shipment page
+        System.out.println("Shipment clicked - Navigating to shipment page");
+        navigateToShipment(event);
+    }
+
+    private void navigateToShipment(MouseEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader();
+            URL fxmlLocation = getClass().getResource("/fxml/shipment.fxml");
+
+            loader.setLocation(fxmlLocation);
+            Parent root = loader.load();
+
+            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene shipmentScene = new Scene(root, width, height);
+            currentStage.setScene(shipmentScene);
+            currentStage.setTitle("Delivora - Shipment Management");
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+            cleanup();
+            System.out.println("Successfully navigated to shipment page");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showError("Navigation Error", "Gagal memuat halaman shipment: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
+        }
+    }
+
+    private void showError(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
     @FXML

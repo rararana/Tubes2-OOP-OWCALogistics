@@ -255,10 +255,10 @@
                         <!-- Current Time Card -->
                         <VBox fx:id="timeCard" alignment="CENTER" minHeight="102.0" prefHeight="244.0" prefWidth="317.0" spacing="10.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 50;">
                             <children>
-                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <HBox alignment="CENTER_LEFT" prefHeight="20.0" prefWidth="254.0" spacing="10.0">
                                     <children>
                                         <Region prefHeight="24.0" prefWidth="24.0" style="-fx-background-color: #334EAC; -fx-background-radius: 5;" />
-                                        <Label prefHeight="20.0" prefWidth="110.0" text="CURRENT TIME" textFill="#1c1c1cbf">
+                                        <Label prefHeight="20.0" prefWidth="155.0" text="CURRENT TIME" textFill="#1c1c1cbf">
                                  <font>
                                     <Font name="System Bold" size="14.0" />
                                  </font>
