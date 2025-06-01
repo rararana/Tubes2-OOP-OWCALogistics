@@ -273,6 +273,40 @@ public class OverviewController implements Initializable {
         }
     }
 
+    private void navigateToCourier(MouseEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader();
+            URL fxmlLocation = getClass().getResource("/fxml/courier.fxml");
+
+            loader.setLocation(fxmlLocation);
+            Parent root = loader.load();
+
+            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene shipmentScene = new Scene(root, width, height);
+            currentStage.setScene(shipmentScene);
+            currentStage.setTitle("Delivora - Courier Management");
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+            cleanup();
+            System.out.println("Successfully navigated to courier page");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showError("Navigation Error", "Gagal memuat halaman courier: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
+        }
+    }
+
     private void showError(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(title);
@@ -283,8 +317,8 @@ public class OverviewController implements Initializable {
 
     @FXML
     private void handleCourierClick(MouseEvent event) {
-        System.out.println("Courier clicked");
-        // Navigate to courier page
+        System.out.println("Courier clicked - Navigating to courier page");
+        navigateToCourier(event);
     }
 
     @FXML
