@@ -1,0 +1,260 @@
+package com.labpro;
+
+import javafx.animation.FadeTransition;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.shape.Circle;
+import javafx.stage.DirectoryChooser;
+import javafx.stage.Screen;
+import javafx.stage.Stage;
+import javafx.stage.FileChooser;
+import javafx.util.Duration;
+
+import java.io.File;
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class SettingsController implements Initializable {
+
+    // FXML Components
+    @FXML private ScrollPane mainScrollPane;
+    @FXML private Circle userAvatar;
+
+    // Settings Components
+    @FXML private TextField fileStorageField;
+    @FXML private Button browseBtn;
+    @FXML private ComboBox<String> fileFormatComboBox;
+    @FXML private Button loadPluginBtn;
+    @FXML private Button removePluginBtn;
+
+    // Menu Items
+    @FXML private HBox overviewMenuItem;
+    @FXML private HBox shipmentMenuItem;
+    @FXML private HBox courierMenuItem;
+    @FXML private HBox parcelMenuItem;
+    @FXML private HBox profileMenuItem;
+    @FXML private HBox settingsMenuItem;
+    @FXML private HBox logoutMenuItem;
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        // Initialize file format options
+        initializeFileFormats();
+
+        // Setup hover effects for menu items
+        setupMenuHoverEffects();
+    }
+
+    private void initializeFileFormats() {
+        fileFormatComboBox.getItems().addAll(
+                "PDF (.pdf)",
+                "Excel (.xlsx)",
+                "CSV (.csv)",
+                "JSON (.json)",
+                "XML (.xml)",
+                "Text (.txt)"
+        );
+    }
+
+    private void setupMenuHoverEffects() {
+        setupMenuItemHover(overviewMenuItem);
+        setupMenuItemHover(shipmentMenuItem);
+        setupMenuItemHover(courierMenuItem);
+        setupMenuItemHover(parcelMenuItem);
+        setupMenuItemHover(profileMenuItem);
+        setupMenuItemHover(logoutMenuItem);
+    }
+
+    private void setupMenuItemHover(HBox menuItem) {
+        menuItem.setOnMouseEntered(e -> {
+            if (!menuItem.equals(settingsMenuItem)) { // Don't apply hover to active item
+                menuItem.setStyle(menuItem.getStyle() + "; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;");
+            }
+        });
+
+        menuItem.setOnMouseExited(e -> {
+            if (!menuItem.equals(settingsMenuItem)) { // Don't remove style from active item
+                String currentStyle = menuItem.getStyle();
+                menuItem.setStyle(currentStyle.replace("; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;", ""));
+            }
+        });
+    }
+
+    // Settings Action Handlers
+    @FXML
+    private void handleBrowse() {
+        DirectoryChooser directoryChooser = new DirectoryChooser();
+        directoryChooser.setTitle("Select Storage Directory");
+
+        // Set initial directory if the current path exists
+        String currentPath = fileStorageField.getText();
+        if (currentPath != null && !currentPath.isEmpty()) {
+            File currentDir = new File(currentPath);
+            if (currentDir.exists() && currentDir.isDirectory()) {
+                directoryChooser.setInitialDirectory(currentDir.getParentFile());
+            }
+        }
+
+        Stage stage = (Stage) browseBtn.getScene().getWindow();
+        File selectedDirectory = directoryChooser.showDialog(stage);
+
+        if (selectedDirectory != null) {
+            fileStorageField.setText(selectedDirectory.getAbsolutePath());
+            showSuccessAlert("Directory Updated", "Storage directory has been updated successfully.");
+        }
+    }
+
+    @FXML
+    private void handleLoadPlugin() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Select Plugin File");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("JAR Files", "*.jar"),
+                new FileChooser.ExtensionFilter("All Files", "*.*")
+        );
+
+        Stage stage = (Stage) loadPluginBtn.getScene().getWindow();
+        File selectedFile = fileChooser.showOpenDialog(stage);
+
+        if (selectedFile != null) {
+            // Here you would implement the actual plugin loading logic
+            showSuccessAlert("Plugin Loaded", "Plugin '" + selectedFile.getName() + "' has been loaded successfully.");
+        }
+    }
+
+    @FXML
+    private void handleRemovePlugin() {
+        // Here you would implement plugin removal logic
+        // For now, just show a confirmation dialog
+        showInfoAlert("Remove Plugin", "Plugin removal functionality will be implemented here.");
+    }
+
+    private void navigateToPage(MouseEvent event, String pageName) {
+        try {
+            FXMLLoader loader = new FXMLLoader();
+            URL fxmlLocation = getClass().getResource("/fxml/" + pageName);
+
+            loader.setLocation(fxmlLocation);
+            Parent root = loader.load();
+
+            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene shipmentScene = new Scene(root, width, height);
+            currentStage.setScene(shipmentScene);
+            currentStage.setTitle("Delivora");
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+            System.out.println("Successfully navigated to page");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showError("Navigation Error", "Gagal memuat halaman: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
+        }
+    }
+
+    private void showError(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    // Navigation Handlers
+    @FXML
+    private void handleOverviewClick(MouseEvent event) {
+        navigateToPage(event, "overview.fxml");
+    }
+
+    @FXML
+    private void handleShipmentClick(MouseEvent event) {
+        navigateToPage(event, "shipment.fxml");
+    }
+
+    @FXML
+    private void handleCourierClick(MouseEvent event) {
+        navigateToPage(event, "courier.fxml");
+    }
+
+    @FXML
+    private void handleParcelClick(MouseEvent event) {
+        navigateToPage(event, "parcel.fxml");
+    }
+
+    @FXML
+    private void handleProfileClick(MouseEvent event) {
+        navigateToPage(event, "profile.fxml");
+    }
+
+    @FXML
+    private void handleSettingsClick() {
+        // Already on settings page, do nothing or refresh
+    }
+
+    @FXML
+    private void handleLogoutClick(MouseEvent event) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Logout");
+        alert.setHeaderText("Confirm Logout");
+        alert.setContentText("Are you sure you want to logout?");
+
+        alert.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+                System.out.println("User logged out");
+                navigateToPage(event, "login.fxml");
+                //System.exit(0);
+            }
+        });
+    }
+
+    private void showSuccessAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    private void showInfoAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    private void showConfirmationAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    // Getters for accessing components (if needed by other classes)
+    public TextField getFileStorageField() {
+        return fileStorageField;
+    }
+
+    public ComboBox<String> getFileFormatComboBox() {
+        return fileFormatComboBox;
+    }
+}

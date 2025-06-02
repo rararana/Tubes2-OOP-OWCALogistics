@@ -123,7 +123,6 @@ public class LoginController implements Initializable {
     }
 
     private void showSuccess() {
-        loginButton.setText("Login Successful!");
         loginButton.setStyle("-fx-background-color: linear-gradient(to right, #2ecc71, #27ae60); -fx-text-fill: white; -fx-background-radius: 25; -fx-font-weight: bold; -fx-font-size: 16;");
         loginButton.setDisable(true);
     }

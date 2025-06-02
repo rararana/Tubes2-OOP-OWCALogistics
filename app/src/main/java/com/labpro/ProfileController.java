@@ -247,6 +247,14 @@ public class ProfileController implements Initializable {
         System.out.println("Profile Image Path: " + currentProfileImagePath);
     }
 
+    private void showError(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
     private void navigateToOverview(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader();
@@ -280,10 +288,10 @@ public class ProfileController implements Initializable {
         }
     }
 
-    private void navigateToOverview(MouseEvent event) {
+    private void navigateToPage(MouseEvent event, String pageName) {
         try {
             FXMLLoader loader = new FXMLLoader();
-            URL fxmlLocation = getClass().getResource("/fxml/overview.fxml");
+            URL fxmlLocation = getClass().getResource("/fxml/" + pageName);
 
             loader.setLocation(fxmlLocation);
             Parent root = loader.load();
@@ -295,154 +303,47 @@ public class ProfileController implements Initializable {
 
             Scene shipmentScene = new Scene(root, width, height);
             currentStage.setScene(shipmentScene);
-            currentStage.setTitle("Delivora - Courier Management");
+            currentStage.setTitle("Delivora");
 
             FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
             fadeTransition.setFromValue(0.0);
             fadeTransition.setToValue(1.0);
             fadeTransition.play();
 
-            System.out.println("Successfully navigated to courier page");
+            System.out.println("Successfully navigated to profile page");
 
         } catch (IOException e) {
             e.printStackTrace();
-            showError("Navigation Error", "Gagal memuat halaman courier: " + e.getMessage());
+            showError("Navigation Error", "Gagal memuat halaman profile: " + e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
             showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
         }
-    }
-
-    private void navigateToShipment(MouseEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader();
-            URL fxmlLocation = getClass().getResource("/fxml/shipment.fxml");
-
-            loader.setLocation(fxmlLocation);
-            Parent root = loader.load();
-
-            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
-            double width = screenBounds.getWidth() * 0.99;
-            double height = screenBounds.getHeight() * 0.96;
-
-            Scene shipmentScene = new Scene(root, width, height);
-            currentStage.setScene(shipmentScene);
-            currentStage.setTitle("Delivora - Shipment Management");
-
-            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
-            fadeTransition.setFromValue(0.0);
-            fadeTransition.setToValue(1.0);
-            fadeTransition.play();
-
-            System.out.println("Successfully navigated to shipment page");
-
-        } catch (IOException e) {
-            e.printStackTrace();
-            showError("Navigation Error", "Gagal memuat halaman shipment: " + e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
-        }
-    }
-
-    private void navigateToCourier(MouseEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader();
-            URL fxmlLocation = getClass().getResource("/fxml/courier.fxml");
-
-            loader.setLocation(fxmlLocation);
-            Parent root = loader.load();
-
-            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
-            double width = screenBounds.getWidth() * 0.99;
-            double height = screenBounds.getHeight() * 0.96;
-
-            Scene shipmentScene = new Scene(root, width, height);
-            currentStage.setScene(shipmentScene);
-            currentStage.setTitle("Delivora - Courier Management");
-
-            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
-            fadeTransition.setFromValue(0.0);
-            fadeTransition.setToValue(1.0);
-            fadeTransition.play();
-
-            System.out.println("Successfully navigated to courier page");
-
-        } catch (IOException e) {
-            e.printStackTrace();
-            showError("Navigation Error", "Gagal memuat halaman courier: " + e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
-        }
-    }
-
-    private void navigateToParcel(MouseEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader();
-            URL fxmlLocation = getClass().getResource("/fxml/parcel.fxml");
-
-            loader.setLocation(fxmlLocation);
-            Parent root = loader.load();
-
-            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
-            double width = screenBounds.getWidth() * 0.99;
-            double height = screenBounds.getHeight() * 0.96;
-
-            Scene shipmentScene = new Scene(root, width, height);
-            currentStage.setScene(shipmentScene);
-            currentStage.setTitle("Delivora - Parcel Management");
-
-            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
-            fadeTransition.setFromValue(0.0);
-            fadeTransition.setToValue(1.0);
-            fadeTransition.play();
-
-            System.out.println("Successfully navigated to parcel page");
-
-        } catch (IOException e) {
-            e.printStackTrace();
-            showError("Navigation Error", "Gagal memuat halaman parcel: " + e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
-        }
-    }
-
-    private void showError(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
     }
 
     // Navigation handlers
     @FXML
     private void handleOverviewClick(MouseEvent event) {
         System.out.println("Navigate to Overview");
-        navigateToOverview(event);
+        navigateToPage(event, "overview.fxml");
     }
 
     @FXML
     private void handleShipmentClick(MouseEvent event) {
         System.out.println("Navigate to Shipment");
-        navigateToShipment(event);
+        navigateToPage(event, "shipment.fxml");
     }
 
     @FXML
     private void handleCourierClick(MouseEvent event) {
         System.out.println("Navigate to Courier");
-        navigateToCourier(event);
+        navigateToPage(event, "courier.fxml");
     }
 
     @FXML
     private void handleParcelClick(MouseEvent event) {
         System.out.println("Navigate to Parcel");
-        navigateToParcel(event);
+        navigateToPage(event, "parcel.fxml");
     }
 
     @FXML
@@ -451,28 +352,23 @@ public class ProfileController implements Initializable {
     }
 
     @FXML
-    private void handleSettingsClick() {
+    private void handleSettingsClick(MouseEvent event) {
         System.out.println("Navigate to Settings");
-        // Add navigation logic here
+        navigateToPage(event, "settings.fxml");
     }
 
     @FXML
-    private void handleLogoutClick() {
-        handleLogout(null);
-    }
-
-    @FXML
-    private void handleLogout(ActionEvent event) {
-        // Show confirmation dialog
+    private void handleLogoutClick(MouseEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Logout Confirmation");
-        alert.setHeaderText("Are you sure you want to logout?");
-        alert.setContentText("You will be redirected to the login screen.");
+        alert.setTitle("Logout");
+        alert.setHeaderText("Confirm Logout");
+        alert.setContentText("Are you sure you want to logout?");
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                // Perform logout logic
-                performLogout();
+                System.out.println("User logged out");
+                navigateToPage(event, "login.fxml");
+                //System.exit(0);
             }
         });
     }
