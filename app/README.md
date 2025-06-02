@@ -17,7 +17,8 @@
    ```
 
 2. **Unzip JavaFX SDK**
-
+   > Pastikan sudah menginstal unzip, jika belum `sudo apt install unzip`
+   
    Setelah download berhasil, unzip sdk.
 
    ```bash
