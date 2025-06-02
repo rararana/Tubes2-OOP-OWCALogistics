@@ -1,10 +1,5 @@
 package com.labpro.model;
 
-import com.labpro.enums.Status;
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Map;
-
 public class DomesticShipment extends Shipment {
     public DomesticShipment(){
         super();

@@ -1,12 +1,18 @@
 package com.labpro.model;
 
-import com.labpro.base.Identifiable;
-import com.labpro.enums.Status;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Queue;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.labpro.base.Identifiable;
+import com.labpro.enums.Status;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
@@ -47,12 +53,12 @@ public class Shipment implements Identifiable<Integer> {
         this.logs = new HashMap<>();
         this.parcels = new ArrayList<>();
         remainingStatus = new LinkedList<>(Arrays.asList(Status.values())); // copy enums of currStatus ke remaining currStatus
-        updatecurrStatus(); // otomatis add log waiting confirm
+        updateCurrStatus(); // otomatis add log waiting confirm
         // idc default is null
     }
 
-    public void setId(Integer newId) { this.id = newId; }
-    public Integer getId() {
+    public void setID(Integer newID) { this.id = newID; }
+    public Integer getID() {
         return this.id;
     }
 
@@ -64,12 +70,12 @@ public class Shipment implements Identifiable<Integer> {
         setUpdateDate();
     }
 
-    public Status getcurrStatus() {
+    public Status getCurrStatus() {
         return this.currStatus;
     }
     public void setCurrStatus(Status newStatus) { this.currStatus = newStatus; }
     // set currStatus gabisa rewind/balik -- masi ditanya di QnA apkh mode kurir ja atau admin jga
-    public void updatecurrStatus() {
+    public void updateCurrStatus() {
         this.currStatus = remainingStatus.poll();
         logs.put(currStatus, LocalDateTime.now());
         setUpdateDate();
@@ -127,13 +133,13 @@ public class Shipment implements Identifiable<Integer> {
 
     public void setParcels(List<Integer> parcels){ this.parcels = parcels; }
 
-    public void setIdc(int newIdc) { this.idc = newIdc; }
-    public int getIDC() { return this.idc; }
-    public void setIIDCourier(int idCourier) {
+    //public void setIDCourier(int newIDc) { this.idc = newIDc; }
+    public int getIDCourier() { return this.idc; }
+    public void setIDCourier(int idCourier) {
         this.idc = idCourier;
         assert remainingStatus.peek() != null;
         if (remainingStatus.peek().equals(Status.Proceed)) {
-            updatecurrStatus(); // klo dia pertama kali assign kurir (otw ke proceed), update currStatus
+            updateCurrStatus(); // klo dia pertama kali assign kurir (otw ke proceed), update currStatus
             return;
         }
         // klo dia ganti kurir di tengah2
