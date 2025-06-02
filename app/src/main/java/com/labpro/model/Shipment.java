@@ -27,6 +27,7 @@ import com.labpro.enums.Status;
 public class Shipment implements Identifiable<Integer> {
     protected Integer id;
     protected String destination;
+    protected String receiptNumber;
     protected Status currStatus;
     protected Queue<Status> remainingStatus; // remaining currStatus (queue)
     protected LocalDateTime createDate;
@@ -65,8 +66,16 @@ public class Shipment implements Identifiable<Integer> {
     public String getDestination() {
         return this.destination;
     }
-    public void setDestination(String newDest) {
+    public void setDestination(String newDest) { this.destination = newDest;}
+    public void updateDestination(String newDest) {
         this.destination = newDest;
+        setUpdateDate();
+    }
+
+    public String getReceiptNumber() {return this.receiptNumber;}
+    public void setReceiptNumber(String receiptNumber) { this.receiptNumber = receiptNumber; }
+    public void updateReceiptNumber(String receiptNumber) {
+        this.receiptNumber = receiptNumber;
         setUpdateDate();
     }
 
@@ -92,7 +101,8 @@ public class Shipment implements Identifiable<Integer> {
     }
 
     public String getSenderName() { return this.senderName; }
-    public void setSenderName(String newSenderName) {
+    public void setSenderName(String newSenderName) { this.senderName = newSenderName; }
+    public void updateSenderName(String newSenderName) {
         this.senderName = newSenderName;
         setUpdateDate();
     }
@@ -100,7 +110,8 @@ public class Shipment implements Identifiable<Integer> {
     public String getSenderTelp() {
         return this.senderTelp;
     }
-    public void setSenderTelp(String newSenderTelp) {
+    public void setSenderTelp(String newSenderTelp) { this.senderTelp = newSenderTelp; }
+    public void updateSenderTelp(String newSenderTelp) {
         this.senderTelp = newSenderTelp;
         setUpdateDate();
     }
@@ -108,7 +119,8 @@ public class Shipment implements Identifiable<Integer> {
     public String getReceiverName() {
         return this.receiverName;
     }
-    public void setReceiverName(String newReceiverName) {
+    public void setReceiverName(String newReceiverName) { this.receiverName = newReceiverName; }
+    public void updateReceiverName(String newReceiverName) {
         this.receiverName = newReceiverName;
         setUpdateDate();
     }
@@ -116,7 +128,8 @@ public class Shipment implements Identifiable<Integer> {
     public String getReceiverTelp() {
         return this.receiverTelp;
     }
-    public void setReceiverTelp(String newReceiverTelp) {
+    public void setReceiverTelp(String newReceiverTelp) { this.receiverTelp = newReceiverTelp; }
+    public void updateReceiverTelp(String newReceiverTelp) {
         this.receiverTelp = newReceiverTelp;
         setUpdateDate();
     }
@@ -133,9 +146,9 @@ public class Shipment implements Identifiable<Integer> {
 
     public void setParcels(List<Integer> parcels){ this.parcels = parcels; }
 
-    //public void setIDCourier(int newIDc) { this.idc = newIDc; }
+    public void setIdc(int newIdc) { this.idc = newIdc; } // buat load data dari database
     public int getIDCourier() { return this.idc; }
-    public void setIDCourier(int idCourier) {
+    public void updateIDCourier(int idCourier) {
         this.idc = idCourier;
         assert remainingStatus.peek() != null;
         if (remainingStatus.peek().equals(Status.Proceed)) {
@@ -149,6 +162,6 @@ public class Shipment implements Identifiable<Integer> {
     }
 
     public String toString() {
-        return id + ", " + senderName + " " + senderTelp + " to " + receiverName + " " + receiverTelp + " - " + currStatus.toString() + " created at " + createDate.toString();
+        return id + ", " + receiptNumber + " sent by " + senderName + " " + senderTelp + " to " + receiverName + " " + receiverTelp + " - " + currStatus.toString() + " created at " + createDate.toString() + " updated at " + updateDate.toString();
     }
 }

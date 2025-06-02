@@ -44,6 +44,7 @@ public class Repository<T extends Identifiable<ID>, ID extends Comparable<ID>> {
         try {
             return dataStore.readList(type);
         } catch (IOException e) {
+            System.out.println("Error in reading file " + e);
             return new ArrayList<>();
         }
     }
