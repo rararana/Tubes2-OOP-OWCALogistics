@@ -2,6 +2,7 @@ package com.labpro.repository;
 
 import com.labpro.base.Identifiable;
 import com.labpro.util.DataStore;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.io.IOException;
@@ -28,7 +29,7 @@ public class Repository<T extends Identifiable<ID>, ID> {
     public void update(T item) throws IOException {
         List<T> list = dataStore.readList(type);
         List<T> updated = list.stream()
-                .map(existing -> existing.getId().equals(item.getId()) ? item : existing)
+                .map(existing -> existing.getID().equals(item.getID()) ? item : existing)
                 .collect(Collectors.toList());
         dataStore.writeList(updated);
     }
@@ -36,25 +37,48 @@ public class Repository<T extends Identifiable<ID>, ID> {
     public T findByID(ID id) throws IOException {
         List<T> list = dataStore.readList(type);
         return list.stream()
-                .filter(item -> item.getId().equals(id))
+                .filter(item -> item.getID().equals(id))
                 .findFirst()
                 .orElse(null);
     }
 
     public ObservableList<T> findAll() throws IOException {
-        return dataStore.readList(type);
+        try {
+            return dataStore.readList(type);
+        } catch (IOException e) {
+            System.out.println("Error in reading file " + e);
+            return FXCollections.observableArrayList();
+        }
     }
 
-    public void delete(ID id) throws IOException {
-        List<T> list = dataStore.readList(type);
-        List<T> updated  = list.stream()
-                .filter(item -> item.getId().equals(id))
+    public boolean delete(ID id) throws IOException {
+        List<T> data = dataStore.readList(type);
+        List<T> updated = data.stream()
+                .filter(item -> !item.getID().equals(id))
                 .collect(Collectors.toList());
-        dataStore.writeList(updated);
+        boolean deleted = updated.size() != data.size();
+        if (deleted) {
+            dataStore.writeList(updated);
+        }
+        return deleted;
     }
 
-    public ID getLastID() throws IOException {
-        ObservableList<T> list = dataStore.readList(type);
-        return list.get(list.size()-1).getId();
+    public void saveAll(List <T> list) throws IOException {
+        dataStore.writeList(list);
+    }
+
+    public ID getLastID() {
+        try {
+            ObservableList<T> list = dataStore.readList(type);
+            if (list.isEmpty()) return null;
+            return list.stream()
+                    .max((a, b) -> {
+                        return ((Comparable<ID>) a.getID()).compareTo(b.getID());
+                    })
+                    .get()
+                    .getID();
+        } catch (IOException e) {
+            return null;
+        }
     }
 }

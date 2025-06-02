@@ -1,18 +1,29 @@
 package com.labpro.model;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
-import com.labpro.enums.Status;
 
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Map;
-
+@JsonTypeName("international")
 public class InternationalShipment extends Shipment {
-    public InternationalShipment(){
+    private CustomsInfo customsInfo;
+
+    public InternationalShipment() {
         super();
+        this.customsInfo = new CustomsInfo("", "");
     }
 
-    // constructor for system (new shipment)
-    public InternationalShipment(String destination, String senderName, String senderTelp, String receiverName, String receiverTelp) {
+    public InternationalShipment(String destination, String senderName, String senderTelp,
+                                 String receiverName, String receiverTelp,
+                                 CustomsInfo customsInfo) {
         super(destination, senderName, senderTelp, receiverName, receiverTelp);
+        this.customsInfo = customsInfo;
     }
+
+    public CustomsInfo getCustomsInfo() {
+        return customsInfo;
+    }
+    public void setCustomsInfo(CustomsInfo customsInfo) {
+        this.customsInfo = customsInfo;
+    }
+
+    public String getType() { return "international"; }
 }

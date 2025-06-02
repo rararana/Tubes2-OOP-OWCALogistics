@@ -3,17 +3,21 @@ package com.labpro.repository;
 import com.labpro.model.Shipment;
 
 import java.io.IOException;
+import java.util.List;
 
 public class ShipmentRepository extends Repository<Shipment, Integer> {
     public ShipmentRepository(){
-        super("app/data/shipment.json", Shipment.class);
+        super("data/shipment.json", Shipment.class);
     }
 
     @Override
     public void addItem(Shipment item) throws IOException {
         Integer lastId = getLastID();
         Integer newId = lastId + 1;
-        item.setId(newId);
+        String padded = String.format("%05d", newId);
+        String newReceiptNumber = "LM".concat(padded);
+        item.setReceiptNumber(newReceiptNumber);
+        item.setID(newId);
         super.addItem(item);
     }
 }

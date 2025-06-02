@@ -1,14 +1,24 @@
 package com.labpro;
 
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.List;
+
 import com.labpro.enums.Gender;
 import com.labpro.model.Courier;
+import com.labpro.model.DomesticShipment;
 import com.labpro.model.Parcel;
 import com.labpro.model.Shipment;
+import com.labpro.model.InternationalShipment;
 import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 import javafx.beans.Observable;
 import javafx.collections.ObservableList;
+import com.labpro.service.ParcelManager;
+import com.labpro.service.ShipmentManager;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -22,19 +32,31 @@ public class Main {
             CourierRepository courierRepo = new CourierRepository();
             ShipmentRepository shipmentRepo = new ShipmentRepository();
 
-            System.out.println(System.getProperty("user.dir"));
+            // Managers
+            ShipmentManager shipmentManager = new ShipmentManager();
+            ParcelManager parcelManager = new ParcelManager();
 
-            List<Parcel> parcels = parcelRepo.findAll();
-            parcels.forEach(System.out::println);
-
+            // ====================== Print Existing Data ======================
+            System.out.println("== Current Parcels ==");
+            parcelRepo.findAll().forEach(System.out::println);
             System.out.println("===============================");
 
+            System.out.println("\n== Current Couriers ==");
+            courierRepo.findAll().forEach(System.out::println);
+            System.out.println("===============================");
+            System.out.println("\n== Current Shipments ==");
             ObservableList<Shipment> shipments = shipmentRepo.findAll();
+
             for (Shipment s : shipments) {
                 System.out.println(s.getClass().toString());
                 System.out.println(s);
                 System.out.print("Log: ");
                 s.getLogs().forEach((key,val) -> System.out.println(key.toString() +"-" + val.toString()));
+                if (s instanceof InternationalShipment) {
+                    System.out.println("Tax code: " + ((InternationalShipment) s).getCustomsInfo().getTaxCode());
+                    System.out.print("Doc path: " + ((InternationalShipment) s).getCustomsInfo().getDocumentPath());
+                    System.out.println();
+                }
                 System.out.println();
 
             }

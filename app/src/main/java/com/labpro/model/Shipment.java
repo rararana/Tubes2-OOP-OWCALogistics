@@ -3,10 +3,18 @@ package com.labpro.model;
 import com.labpro.base.Identifiable;
 import com.labpro.enums.Status;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Queue;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.labpro.base.Identifiable;
+import com.labpro.enums.Status;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
@@ -21,6 +29,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 public class Shipment implements Identifiable<Integer> {
     protected Integer id;
     protected String destination;
+    protected String receiptNumber;
     protected Status currStatus;
     protected Queue<Status> remainingStatus; // remaining currStatus (queue)
     protected LocalDateTime createDate;
@@ -47,20 +56,28 @@ public class Shipment implements Identifiable<Integer> {
         this.logs = new HashMap<>();
         this.parcels = new ArrayList<>();
         remainingStatus = new LinkedList<>(Arrays.asList(Status.values())); // copy enums of currStatus ke remaining currStatus
-        updatecurrStatus(); // otomatis add log waiting confirm
+        updateCurrStatus(); // otomatis add log waiting confirm
         // idc default is null
     }
 
-    public void setId(Integer newId) { this.id = newId; }
-    public Integer getId() {
+    public void setID(Integer newID) { this.id = newID; }
+    public Integer getID() {
         return this.id;
     }
 
     public String getDestination() {
         return this.destination;
     }
-    public void setDestination(String newDest) {
+    public void setDestination(String newDest) { this.destination = newDest;}
+    public void updateDestination(String newDest) {
         this.destination = newDest;
+        setUpdateDate();
+    }
+
+    public String getReceiptNumber() {return this.receiptNumber;}
+    public void setReceiptNumber(String receiptNumber) { this.receiptNumber = receiptNumber; }
+    public void updateReceiptNumber(String receiptNumber) {
+        this.receiptNumber = receiptNumber;
         setUpdateDate();
     }
 
@@ -69,7 +86,7 @@ public class Shipment implements Identifiable<Integer> {
     }
     public void setCurrStatus(Status newStatus) { this.currStatus = newStatus; }
     // set currStatus gabisa rewind/balik -- masi ditanya di QnA apkh mode kurir ja atau admin jga
-    public void updatecurrStatus() {
+    public void updateCurrStatus() {
         this.currStatus = remainingStatus.poll();
         logs.put(currStatus, LocalDateTime.now());
         setUpdateDate();
@@ -86,7 +103,8 @@ public class Shipment implements Identifiable<Integer> {
     }
 
     public String getSenderName() { return this.senderName; }
-    public void setSenderName(String newSenderName) {
+    public void setSenderName(String newSenderName) { this.senderName = newSenderName; }
+    public void updateSenderName(String newSenderName) {
         this.senderName = newSenderName;
         setUpdateDate();
     }
@@ -94,7 +112,8 @@ public class Shipment implements Identifiable<Integer> {
     public String getSenderTelp() {
         return this.senderTelp;
     }
-    public void setSenderTelp(String newSenderTelp) {
+    public void setSenderTelp(String newSenderTelp) { this.senderTelp = newSenderTelp; }
+    public void updateSenderTelp(String newSenderTelp) {
         this.senderTelp = newSenderTelp;
         setUpdateDate();
     }
@@ -102,7 +121,8 @@ public class Shipment implements Identifiable<Integer> {
     public String getReceiverName() {
         return this.receiverName;
     }
-    public void setReceiverName(String newReceiverName) {
+    public void setReceiverName(String newReceiverName) { this.receiverName = newReceiverName; }
+    public void updateReceiverName(String newReceiverName) {
         this.receiverName = newReceiverName;
         setUpdateDate();
     }
@@ -110,12 +130,13 @@ public class Shipment implements Identifiable<Integer> {
     public String getReceiverTelp() {
         return this.receiverTelp;
     }
-    public void setReceiverTelp(String newReceiverTelp) {
+    public void setReceiverTelp(String newReceiverTelp) { this.receiverTelp = newReceiverTelp; }
+    public void updateReceiverTelp(String newReceiverTelp) {
         this.receiverTelp = newReceiverTelp;
         setUpdateDate();
     }
 
-    public List<Integer> getIDParcels() { return this.parcels; }
+    public List<Integer> getParcels() { return this.parcels; }
     public void addIDParcel(Integer idParcel) {
         parcels.add(idParcel);
         setUpdateDate();
@@ -127,13 +148,13 @@ public class Shipment implements Identifiable<Integer> {
 
     public void setParcels(List<Integer> parcels){ this.parcels = parcels; }
 
-    public void setIdc(int newIdc) { this.idc = newIdc; }
-    public int getIDC() { return this.idc; }
-    public void setIIDCourier(int idCourier) {
+    public void setIdc(int newIdc) { this.idc = newIdc; } // buat load data dari database
+    public int getIdc() { return this.idc; }
+    public void updateIDCourier(int idCourier) {
         this.idc = idCourier;
         assert remainingStatus.peek() != null;
         if (remainingStatus.peek().equals(Status.Proceed)) {
-            updatecurrStatus(); // klo dia pertama kali assign kurir (otw ke proceed), update currStatus
+            updateCurrStatus(); // klo dia pertama kali assign kurir (otw ke proceed), update currStatus
             return;
         }
         // klo dia ganti kurir di tengah2
@@ -143,6 +164,6 @@ public class Shipment implements Identifiable<Integer> {
     }
 
     public String toString() {
-        return id + ", " + senderName + " " + senderTelp + " to " + receiverName + " " + receiverTelp + " - " + currStatus.toString() + " created at " + createDate.toString();
+        return id + ", " + receiptNumber + " sent by " + senderName + " " + senderTelp + " to " + receiverName + " " + receiverTelp + " - " + currStatus.toString() + " created at " + createDate.toString() + " updated at " + updateDate.toString();
     }
 }

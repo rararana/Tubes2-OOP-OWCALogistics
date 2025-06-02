@@ -1,0 +1,85 @@
+package com.labpro.service;
+
+import com.labpro.model.Courier;
+import com.labpro.repository.CourierRepository;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class CourierManager {
+    private final CourierRepository courierRepo;
+
+    public CourierManager() {
+        this.courierRepo = new CourierRepository();
+    }
+
+    public boolean createCourier(Courier courier) throws IOException {
+        if (!isValidCourier(courier)) return false;
+        courier.setDeleted(false);
+        courierRepo.addItem(courier);
+        return true;
+    }
+
+    // get all couriers (bisa include deleted or not)
+    public List<Courier> getAllCouriers(boolean includeDeleted) throws IOException {
+        List<Courier> all = courierRepo.findAll();
+        return includeDeleted ? all : all.stream()
+                .filter(c -> !c.getDeleted())
+                .collect(Collectors.toList());
+    }
+
+    public Courier getCourierByID(int id) throws IOException {
+        return courierRepo.findByID(id);
+    }
+
+    public boolean updateCourier(Courier courier) throws IOException {
+        if (!isValidCourier(courier)) return false;
+        List<Courier> all = courierRepo.findAll();
+        for (int i = 0; i < all.size(); i++) {
+            if (all.get(i).getID().equals(courier.getID())) {
+                all.set(i, courier);
+                courierRepo.saveAll(all);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean softDeleteCourier(int id) throws IOException {
+        List<Courier> all = courierRepo.findAll();
+        for (Courier c : all) {
+            if (c.getID() == id) {
+                c.setDeleted(true);
+                courierRepo.saveAll(all);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isValidCourier(Courier courier) {
+        if (courier.getCourierName() == null || courier.getCourierName().length() < 3) return false;
+        if (courier.getGender() == null) return false;
+        return true;
+    }
+
+    public void printAllCouriers(boolean includeDeleted) throws IOException {
+        List<Courier> couriers = getAllCouriers(includeDeleted);
+
+        if (couriers.isEmpty()) {
+            System.out.println("No couriers found.");
+            return;
+        }
+
+        for (Courier c : couriers) {
+            System.out.println("=== Courier ID: " + c.getID() + " ===");
+            System.out.println("Name: " + c.getCourierName());
+            System.out.println("Gender: " + c.getGender());
+            System.out.println("Birth Date: " + c.getBirthDate());
+            System.out.println("Photo Path: " + c.getPhoto());
+            System.out.println("Deleted: " + (c.getDeleted() ? "Yes" : "No"));
+            System.out.println();
+        }
+    }
+}
