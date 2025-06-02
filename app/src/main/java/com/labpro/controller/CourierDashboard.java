@@ -1,14 +1,9 @@
 package com.labpro.controller;
 
-import java.io.IOError;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-
-import com.google.gwt.user.client.rpc.core.java.util.ArrayList_CustomFieldSerializer;
 import com.labpro.enums.Role;
 import com.labpro.enums.Status;
 import com.labpro.model.Parcel;
@@ -18,6 +13,9 @@ import com.labpro.repository.CourierRepository;
 import com.labpro.service.ParcelManager;
 import com.labpro.service.SessionManager;
 import com.labpro.service.ShipmentManager;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class CourierDashboard implements Dashboard{
     private final CourierRepository courierRepo = new CourierRepository();
