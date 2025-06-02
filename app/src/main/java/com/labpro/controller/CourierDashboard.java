@@ -1,10 +1,14 @@
 package com.labpro.controller;
 
+import java.io.IOError;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.Collections.ObservableList;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
+import com.google.gwt.user.client.rpc.core.java.util.ArrayList_CustomFieldSerializer;
 import com.labpro.enums.Role;
 import com.labpro.enums.Status;
 import com.labpro.model.Parcel;
@@ -39,23 +43,39 @@ public class CourierDashboard implements Dashboard{
         return getCurrentUser().getRole();
     }
 
-    public List<Shipment> getShipmentsByCourierId(){
+    public ObservableList<ShipmentSummary> getSummaryByCourierId(int courierId) throws IOException {
+        List<Shipment> shipmentsOfCourier = getShipmentsByCourierId();
+        List<ShipmentSummary> summaryRows = new ArrayList<>();
+
+        for (Shipment shipment : shipmentsOfCourier) {
+            if (shipment.getIdc() == courierId) {
+                summaryRows.add(new ShipmentSummary(shipment.getID(), shipment.getReceiverName(), shipment.getDestination(), shipment.getCurrStatus().toString()
+                ));
+            }
+        }
+
+        return FXCollections.observableArrayList(summaryRows);
+    }
+
+    public List<Shipment> getShipmentsByCourierId() throws IOException {
         List<Shipment> allShipments = shipmentMgr.getAllShipments();
-        List<Shipment> shipments = new Arraylist<>();
+        List<Shipment> shipments = new ArrayList<>();
         for (Shipment shipment : allShipments) {
             if (shipment.getIdc() == courierId) {
                 shipments.add(shipment);
             }
         }
+        return shipments;
     }
 
-    public List<Parcel> getParcelsByCourierId(){
+    public List<Parcel> getParcelsByCourierId() throws IOException {
         List<Shipment> allShipments = shipmentMgr.getAllShipments();
         List<Parcel> parcels = new ArrayList<>();
+        List<Integer> parcelsId = new ArrayList<>();
 
         for (Shipment shipment : allShipments) {
             if (shipment.getIdc() == courierId) {
-                parcels.add(shipment.getParcels());
+                parcelsId.addAll(shipment.getParcels());
             }
         }
         return parcels;
