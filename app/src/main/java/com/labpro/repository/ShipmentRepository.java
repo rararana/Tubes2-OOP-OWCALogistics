@@ -7,7 +7,7 @@ import java.util.List;
 
 public class ShipmentRepository extends Repository<Shipment, Integer> {
     public ShipmentRepository(){
-        super("data/shipment.json", Shipment.class);
+        super("app/data/shipment.json", Shipment.class);
     }
 
     @Override

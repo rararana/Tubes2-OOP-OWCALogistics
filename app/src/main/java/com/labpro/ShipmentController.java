@@ -1,5 +1,9 @@
 package com.labpro;
 
+import com.labpro.model.DomesticShipment;
+import com.labpro.model.InternationalShipment;
+import com.labpro.model.Shipment;
+import com.labpro.repository.ShipmentRepository;
 import javafx.animation.FadeTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -22,6 +26,7 @@ import javafx.util.Duration;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class ShipmentController implements Initializable {
@@ -39,23 +44,12 @@ public class ShipmentController implements Initializable {
     @FXML private Button avatarBtn;
 
     // Menu Items
-    @FXML
-    private HBox overviewMenuItem;
-
-    @FXML
-    private HBox courierMenuItem;
-
-    @FXML
-    private HBox parcelMenuItem;
-
-    @FXML
-    private HBox profileMenuItem;
-
-    @FXML
-    private HBox settingsMenuItem;
-
-    @FXML
-    private HBox logoutMenuItem;
+    @FXML private HBox overviewMenuItem;
+    @FXML private HBox courierMenuItem;
+    @FXML private HBox parcelMenuItem;
+    @FXML private HBox profileMenuItem;
+    @FXML private HBox settingsMenuItem;
+    @FXML private HBox logoutMenuItem;
 
     // Control elements
     @FXML private TextField searchField;
@@ -78,9 +72,13 @@ public class ShipmentController implements Initializable {
     @FXML private Label pageLabel;
     @FXML private Button prevBtn;
     @FXML private Button nextBtn;
+    private int currentPage = 1;
+    private final int ITEMS_PER_PAGE = 10;
+    private int totalPages = 1;
 
-    // Data
+    // Data - Fixed: Using proper generic type
     private ObservableList<Shipment> shipmentData;
+
 
     // Model class for shipment data
     public static class Shipment {
@@ -182,17 +180,45 @@ public class ShipmentController implements Initializable {
 
                 deleteBtn.setOnMouseEntered(e -> deleteBtn.setStyle("-fx-background-color: #ffebee; -fx-border-color: #f44336; -fx-border-radius: 4; -fx-min-width: 30; -fx-min-height: 25;"));
                 deleteBtn.setOnMouseExited(e -> deleteBtn.setStyle("-fx-background-color: transparent; -fx-border-color: #ddd; -fx-border-radius: 4; -fx-min-width: 30; -fx-min-height: 25;"));
-
-                // Add action handlers
-                viewBtn.setOnAction(e -> handleView(getTableRow().getItem()));
-                editBtn.setOnAction(e -> handleEdit(getTableRow().getItem()));
-                deleteBtn.setOnAction(e -> handleDelete(getTableRow().getItem()));
             }
 
             @Override
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
-                setGraphic(empty ? null : buttons);
+
+                if (empty || getIndex() < 0) {
+                    setGraphic(null);
+                } else {
+                    // PERBAIKAN: Set action handlers di updateItem untuk mendapatkan data yang benar
+                    // Hapus event handlers lama dulu untuk menghindari multiple listeners
+                    viewBtn.setOnAction(null);
+                    editBtn.setOnAction(null);
+                    deleteBtn.setOnAction(null);
+
+                    // Set event handlers baru dengan data yang tepat
+                    viewBtn.setOnAction(e -> {
+                        Shipment shipment = getTableView().getItems().get(getIndex());
+                        if (shipment != null) {
+                            handleView(shipment);
+                        }
+                    });
+
+                    editBtn.setOnAction(e -> {
+                        Shipment shipment = getTableView().getItems().get(getIndex());
+                        if (shipment != null) {
+                            handleEdit(shipment);
+                        }
+                    });
+
+                    deleteBtn.setOnAction(e -> {
+                        Shipment shipment = getTableView().getItems().get(getIndex());
+                        if (shipment != null) {
+                            handleDelete(shipment);
+                        }
+                    });
+
+                    setGraphic(buttons);
+                }
             }
         });
     }
@@ -205,7 +231,7 @@ public class ShipmentController implements Initializable {
                 if (event.getClickCount() == 2 && (!row.isEmpty())) {
                     // Double click to navigate to tracking
                     Shipment selectedShipment = row.getItem();
-                    navigateToTracking(event, selectedShipment);
+                    navigateToTracking(selectedShipment);
                 } else if (event.getClickCount() == 1 && (!row.isEmpty())) {
                     // Single click to select row (optional visual feedback)
                     shipmentTable.getSelectionModel().select(row.getItem());
@@ -258,48 +284,131 @@ public class ShipmentController implements Initializable {
     }
 
     private void loadData() {
-        shipmentData = FXCollections.observableArrayList();
+        try {
+            ShipmentRepository shipmentRepo = new ShipmentRepository();
+            ObservableList<com.labpro.model.Shipment> repoShipments = shipmentRepo.findAll();
+            shipmentData = FXCollections.observableArrayList();
 
-        // Add sample data
-        shipmentData.add(new Shipment("SH001", "Jakarta", "Express", "2024-05-29 10:30", "2024-05-30 08:15"));
-        shipmentData.add(new Shipment("SH002", "Surabaya", "Regular", "2024-05-29 14:20", "2024-05-30 09:45"));
-        shipmentData.add(new Shipment("SH003", "Bandung", "Express", "2024-05-29 16:45", "2024-05-30 11:20"));
-        shipmentData.add(new Shipment("SH004", "Medan", "Regular", "2024-05-29 09:15", "2024-05-30 07:30"));
-        shipmentData.add(new Shipment("SH005", "Bali", "Express", "2024-05-29 13:30", "2024-05-30 10:10"));
-        shipmentData.add(new Shipment("SH006", "Makassar", "Regular", "2024-05-29 11:45", "2024-05-30 12:15"));
-        shipmentData.add(new Shipment("SH007", "Yogyakarta", "Express", "2024-05-29 15:20", "2024-05-30 13:45"));
+            for (com.labpro.model.Shipment repoShipment : repoShipments) {
+                String type;
+                if (repoShipment instanceof InternationalShipment) {
+                    type = ((InternationalShipment) repoShipment).getType();
+                } else if (repoShipment instanceof DomesticShipment) {
+                    type = ((DomesticShipment) repoShipment).getType();
+                } else {
+                    type = "UNKNOWN";
+                }
 
-        shipmentTable.setItems(shipmentData);
+                Shipment uiShipment = new Shipment(
+                        String.valueOf(repoShipment.getID()),
+                        repoShipment.getDestination(),
+                        type,
+                        repoShipment.getCreateDate() != null ? repoShipment.getCreateDate().toString() : "",
+                        repoShipment.getUpdateDate() != null ? repoShipment.getUpdateDate().toString() : ""
+                );
+                shipmentData.add(uiShipment);
+            }
+
+            System.out.println("Loaded " + shipmentData.size() + " shipments"); // Debug log
+
+        } catch (IOException exception) {
+            System.err.println("Error loading shipment data: " + exception.getMessage());
+            exception.printStackTrace();
+            shipmentData = FXCollections.observableArrayList();
+        }
+
+        calculateTotalPages();
+        updateTableData();
+        updatePaginationControls();
     }
 
-    // Navigation method to tracking page
-    private void navigateToTracking(MouseEvent event, Shipment shipment) {
+    private void calculateTotalPages() {
+        totalPages = (int) Math.ceil((double) shipmentData.size() / ITEMS_PER_PAGE);
+        if (totalPages == 0) totalPages = 1;
+        System.out.println("Total pages: " + totalPages); // Debug log
+    }
+
+    private void updateTableData() {
+        if (shipmentData == null || shipmentData.isEmpty()) {
+            shipmentTable.setItems(FXCollections.observableArrayList());
+            return;
+        }
+
+        int startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        int endIndex = Math.min(startIndex + ITEMS_PER_PAGE, shipmentData.size());
+
+        ObservableList<Shipment> pageData = FXCollections.observableArrayList();
+
+        if (startIndex < shipmentData.size()) {
+            pageData.addAll(shipmentData.subList(startIndex, endIndex));
+        }
+
+        System.out.println("Page " + currentPage + ": Showing " + pageData.size() + " items");
+
+        // Set items tanpa refresh
+        shipmentTable.setItems(pageData);
+
+        // JANGAN panggil shipmentTable.refresh() di sini!
+    }
+
+    private void updatePaginationControls() {
+        if (pageLabel != null) {
+            pageLabel.setText("Page " + currentPage + " of " + totalPages);
+        }
+        if (prevBtn != null) {
+            prevBtn.setDisable(currentPage <= 1);
+        }
+        if (nextBtn != null) {
+            nextBtn.setDisable(currentPage >= totalPages);
+        }
+    }
+
+    private void navigateToTracking(Shipment shipment) {
         try {
-            FXMLLoader loader = new FXMLLoader();
+            System.out.println("Attempting to navigate to tracking page for shipment: " + shipment.getId());
+
+            // Use getClass().getResource() to get the URL
             URL fxmlLocation = getClass().getResource("/fxml/tracking.fxml");
 
             if (fxmlLocation == null) {
-                showError("Navigation Error", "File tracking.fxml tidak ditemukan di /fxml/tracking.fxml");
-                return;
+                System.err.println("FXML file not found: /fxml/tracking.fxml");
+                // Try alternative paths
+                fxmlLocation = getClass().getResource("/tracking.fxml");
+                if (fxmlLocation == null) {
+                    fxmlLocation = getClass().getResource("tracking.fxml");
+                }
+
+                if (fxmlLocation == null) {
+                    showError("Navigation Error", "File tracking.fxml tidak ditemukan. Pastikan file ada di folder resources/fxml/");
+                    return;
+                }
             }
 
-            loader.setLocation(fxmlLocation);
+            System.out.println("Found FXML at: " + fxmlLocation.toString());
+
+            FXMLLoader loader = new FXMLLoader(fxmlLocation);
             Parent root = loader.load();
 
             // Get the tracking controller and pass the shipment data
             Object controller = loader.getController();
             if (controller != null) {
+                System.out.println("Controller found: " + controller.getClass().getName());
                 // Assuming the tracking controller has a method to set shipment data
-                // You'll need to create this method in your TrackingController
                 try {
                     controller.getClass().getMethod("setShipmentData", Shipment.class).invoke(controller, shipment);
+                    System.out.println("Successfully passed shipment data to tracking controller");
+                } catch (NoSuchMethodException e) {
+                    System.out.println("Warning: setShipmentData method not found in tracking controller");
                 } catch (Exception e) {
                     System.out.println("Warning: Could not pass shipment data to tracking controller: " + e.getMessage());
-                    // Continue with navigation even if data passing fails
                 }
+            } else {
+                System.out.println("Warning: No controller found for tracking.fxml");
             }
 
-            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            // Get current stage from the table
+            Stage currentStage = (Stage) shipmentTable.getScene().getWindow();
+
             Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
             double width = screenBounds.getWidth() * 0.99;
             double height = screenBounds.getHeight() * 0.96;
@@ -308,6 +417,7 @@ public class ShipmentController implements Initializable {
             currentStage.setScene(trackingScene);
             currentStage.setTitle("Delivora - Tracking Detail: " + shipment.getId());
 
+            // Add fade transition
             FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
             fadeTransition.setFromValue(0.0);
             fadeTransition.setToValue(1.0);
@@ -316,9 +426,11 @@ public class ShipmentController implements Initializable {
             System.out.println("Successfully navigated to tracking page for shipment: " + shipment.getId());
 
         } catch (IOException e) {
+            System.err.println("IOException during navigation: " + e.getMessage());
             e.printStackTrace();
             showError("Navigation Error", "Gagal memuat halaman tracking: " + e.getMessage());
         } catch (Exception e) {
+            System.err.println("Unexpected error during navigation: " + e.getMessage());
             e.printStackTrace();
             showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
         }
@@ -359,8 +471,7 @@ public class ShipmentController implements Initializable {
         if (shipment != null) {
             System.out.println("View shipment: " + shipment.getId());
             // Navigate to tracking page when view button is clicked
-            MouseEvent dummyEvent = new MouseEvent(MouseEvent.MOUSE_CLICKED, 0, 0, 0, 0, null, 1, false, false, false, false, false, false, false, false, false, false, null);
-            navigateToTracking(dummyEvent, shipment);
+            navigateToTracking(shipment);
         }
     }
 
@@ -383,6 +494,9 @@ public class ShipmentController implements Initializable {
             alert.showAndWait().ifPresent(response -> {
                 if (response == ButtonType.OK) {
                     shipmentData.remove(shipment);
+                    calculateTotalPages();
+                    updateTableData();
+                    updatePaginationControls();
                 }
             });
         }
@@ -391,12 +505,20 @@ public class ShipmentController implements Initializable {
     // Pagination handlers
     @FXML
     private void handlePrevious() {
-        System.out.println("Previous page clicked");
+        if (currentPage > 1) {
+            currentPage--;
+            updateTableData();
+            updatePaginationControls();
+        }
     }
 
     @FXML
     private void handleNext() {
-        System.out.println("Next page clicked");
+        if (currentPage < totalPages) {
+            currentPage++;
+            updateTableData();
+            updatePaginationControls();
+        }
     }
 
     // Helper methods
@@ -452,10 +574,24 @@ public class ShipmentController implements Initializable {
 
     private void navigateToPage(MouseEvent event, String pageName) {
         try {
-            FXMLLoader loader = new FXMLLoader();
-            URL fxmlLocation = getClass().getResource("/fxml/" + pageName);
+            System.out.println("Attempting to navigate to: " + pageName);
 
-            loader.setLocation(fxmlLocation);
+            URL fxmlLocation = getClass().getResource("/fxml/" + pageName);
+            if (fxmlLocation == null) {
+                System.err.println("FXML file not found: /fxml/" + pageName);
+                // Try alternative paths
+                fxmlLocation = getClass().getResource("/" + pageName);
+                if (fxmlLocation == null) {
+                    fxmlLocation = getClass().getResource(pageName);
+                }
+
+                if (fxmlLocation == null) {
+                    showError("Navigation Error", "File " + pageName + " tidak ditemukan");
+                    return;
+                }
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlLocation);
             Parent root = loader.load();
 
             Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
@@ -463,8 +599,8 @@ public class ShipmentController implements Initializable {
             double width = screenBounds.getWidth() * 0.99;
             double height = screenBounds.getHeight() * 0.96;
 
-            Scene shipmentScene = new Scene(root, width, height);
-            currentStage.setScene(shipmentScene);
+            Scene scene = new Scene(root, width, height);
+            currentStage.setScene(scene);
             currentStage.setTitle("Delivora");
 
             FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
@@ -472,12 +608,14 @@ public class ShipmentController implements Initializable {
             fadeTransition.setToValue(1.0);
             fadeTransition.play();
 
-            System.out.println("Successfully navigated to profile page");
+            System.out.println("Successfully navigated to " + pageName);
 
         } catch (IOException e) {
+            System.err.println("IOException during navigation to " + pageName + ": " + e.getMessage());
             e.printStackTrace();
-            showError("Navigation Error", "Gagal memuat halaman profile: " + e.getMessage());
+            showError("Navigation Error", "Gagal memuat halaman: " + e.getMessage());
         } catch (Exception e) {
+            System.err.println("Unexpected error during navigation to " + pageName + ": " + e.getMessage());
             e.printStackTrace();
             showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
         }
@@ -486,7 +624,7 @@ public class ShipmentController implements Initializable {
     @FXML
     private void handleShipmentClick(MouseEvent event) {
         System.out.println("Shipment clicked");
-        // Navigate to shipment page
+        // Already on shipment page, no navigation needed
     }
 
     @FXML
@@ -524,7 +662,6 @@ public class ShipmentController implements Initializable {
             if (response == ButtonType.OK) {
                 System.out.println("User logged out");
                 navigateToPage(event, "login.fxml");
-                //System.exit(0);
             }
         });
     }
