@@ -424,6 +424,39 @@ public class TrackingController implements Initializable {
         }
     }
 
+    private void navigateToProfile(MouseEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader();
+            URL fxmlLocation = getClass().getResource("/fxml/profile.fxml");
+
+            loader.setLocation(fxmlLocation);
+            Parent root = loader.load();
+
+            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene shipmentScene = new Scene(root, width, height);
+            currentStage.setScene(shipmentScene);
+            currentStage.setTitle("Delivora - Profile");
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+            System.out.println("Successfully navigated to profile page");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showError("Navigation Error", "Gagal memuat halaman profile: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
+        }
+    }
+
     // Menu navigation handlers
     @FXML
     private void handleOverviewClick(MouseEvent event) {
@@ -452,7 +485,7 @@ public class TrackingController implements Initializable {
     @FXML
     private void handleProfileClick(MouseEvent event) {
         System.out.println("Navigate to Profile");
-        // Implementation for navigation to profile page
+        navigateToProfile(event);
     }
 
     @FXML

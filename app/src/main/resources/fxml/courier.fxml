@@ -173,7 +173,7 @@
                                 </Label>
                             </children>
                         </VBox>
-                        <Button fx:id="avatarBtn" mnemonicParsing="false" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 20; -fx-min-width: 40; -fx-min-height: 40;">
+                        <Button fx:id="avatarBtn" mnemonicParsing="false" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 20; -fx-min-width: 40; -fx-min-height: 40;" onMouseClicked="#handleProfileClick">
                             <HBox.margin>
                                 <Insets left="10.0" />
                             </HBox.margin>

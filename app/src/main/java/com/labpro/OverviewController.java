@@ -103,9 +103,6 @@ public class OverviewController implements Initializable {
         // Load recent shipments
         loadRecentShipments();
 
-        // Set up card hover effects (optional)
-        setupCardEffects();
-
         // Set up menu hover effects
         setupMenuHoverEffects();
     }
@@ -143,14 +140,6 @@ public class OverviewController implements Initializable {
         }
     }
 
-    private void setupCardEffects() {
-        // Add hover effects to cards (optional enhancement)
-        addHoverEffect(shipmentCard);
-        addHoverEffect(courierCard);
-        addHoverEffect(parcelCard);
-        addHoverEffect(timeCard);
-    }
-
     private void setupMenuHoverEffects() {
         // Add hover effects to menu items
         addMenuHoverEffect(shipmentMenuItem);
@@ -177,20 +166,6 @@ public class OverviewController implements Initializable {
                     style = style.replace("; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;", "");
                     menuItem.setStyle(style);
                 }
-            }
-        });
-    }
-
-    private void addHoverEffect(VBox card) {
-        card.setOnMouseEntered(e -> {
-            card.setStyle(card.getStyle() + "; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0.5, 0, 2);");
-        });
-
-        card.setOnMouseExited(e -> {
-            String style = card.getStyle();
-            if (style.contains("; -fx-effect:")) {
-                style = style.substring(0, style.indexOf("; -fx-effect:"));
-                card.setStyle(style);
             }
         });
     }
@@ -341,6 +316,40 @@ public class OverviewController implements Initializable {
         }
     }
 
+    private void navigateToProfile(MouseEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader();
+            URL fxmlLocation = getClass().getResource("/fxml/profile.fxml");
+
+            loader.setLocation(fxmlLocation);
+            Parent root = loader.load();
+
+            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene shipmentScene = new Scene(root, width, height);
+            currentStage.setScene(shipmentScene);
+            currentStage.setTitle("Delivora - Profile");
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+            cleanup();
+            System.out.println("Successfully navigated to profile page");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showError("Navigation Error", "Gagal memuat halaman profile: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
+        }
+    }
+
     private void showError(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(title);
@@ -364,7 +373,7 @@ public class OverviewController implements Initializable {
     @FXML
     private void handleProfileClick(MouseEvent event) {
         System.out.println("Profile clicked");
-        // Navigate to profile page
+        navigateToProfile(event);
     }
 
     @FXML

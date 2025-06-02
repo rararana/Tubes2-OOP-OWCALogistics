@@ -175,7 +175,7 @@
                             </children>
                         </VBox>
                         <!-- User Avatar -->
-                        <Circle fx:id="userAvatar" fill="#629fcc" radius="20.0" stroke="#ffffff00" strokeWidth="2.0">
+                        <Circle fx:id="userAvatar" fill="#629fcc" radius="20.0" stroke="#ffffff00" strokeWidth="2.0" onMouseClicked="#handleProfileClick">
                             <HBox.margin>
                                 <Insets left="15.0" />
                             </HBox.margin>
