@@ -3,6 +3,7 @@
     "type": "domestic",
     "id": 1,
     "destination": "Jakarta",
+    "receiptNumber" : "LM00001",
     "currStatus": "Proceed",
     "remainingStatus": ["WaitingCourier", "Sent", "Arrived", "Failed"],
     "createDate": "2025-05-01T08:00:00",
@@ -21,6 +22,7 @@
   {
     "type": "international",
     "id": 2,
+    "receiptNumber" : "LM00002",
     "destination": "Singapore",
     "currStatus": "Sent",
     "remainingStatus": ["Arrived", "Failed"],
@@ -46,6 +48,7 @@
   {
     "type": "domestic",
     "id": 3,
+    "receiptNumber" : "LM00003",
     "destination": "Bandung",
     "currStatus": "Arrived",
     "remainingStatus": [],
@@ -68,6 +71,7 @@
   {
     "type": "international",
     "id": 4,
+    "receiptNumber" : "LM00004",
     "destination": "Tokyo",
     "currStatus": "WaitingCourier",
     "remainingStatus": ["Sent", "Arrived", "Failed"],
@@ -92,6 +96,7 @@
   {
     "type": "domestic",
     "id": 5,
+    "receiptNumber" : "LM00005",
     "destination": "Yogyakarta",
     "currStatus": "Failed",
     "remainingStatus": [],
@@ -113,6 +118,7 @@
   {
     "type": "domestic",
     "id": 6,
+    "receiptNumber" : "LM00006",
     "destination": "Surabaya",
     "currStatus": "WaitingCourier",
     "remainingStatus": ["Sent", "Arrived", "Failed"],
@@ -133,6 +139,7 @@
   {
     "type": "international",
     "id": 7,
+    "receiptNumber" : "LM00007",
     "destination": "New York",
     "currStatus": "WaitingConfirm",
     "remainingStatus": ["Proceed", "WaitingCourier", "Sent", "Arrived", "Failed"],
@@ -155,6 +162,7 @@
   {
     "type": "domestic",
     "id": 8,
+    "receiptNumber" : "LM00008",
     "destination": "Semarang",
     "currStatus": "Proceed",
     "remainingStatus": ["WaitingCourier", "Sent", "Arrived", "Failed"],
@@ -174,6 +182,7 @@
   {
     "type": "international",
     "id": 9,
+    "receiptNumber" : "LM00009",
     "destination": "Seoul",
     "currStatus": "Sent",
     "remainingStatus": ["Arrived", "Failed"],
@@ -198,6 +207,7 @@
   {
     "type": "domestic",
     "id": 10,
+    "receiptNumber" : "LM00010",
     "destination": "Denpasar",
     "currStatus": "Arrived",
     "remainingStatus": [],
@@ -220,6 +230,7 @@
   {
     "type": "domestic",
     "id": 11,
+    "receiptNumber" : "LM00011",
     "destination": "Jakarta",
     "currStatus": "Sent",
     "remainingStatus": ["Arrived", "Failed"],
@@ -241,6 +252,7 @@
   {
     "type": "domestic",
     "id": 12,
+    "receiptNumber" : "LM00012",
     "destination": "Surabaya",
     "currStatus": "WaitingCourier",
     "remainingStatus": ["Sent", "Arrived", "Failed"],
@@ -261,6 +273,7 @@
   {
     "type": "domestic",
     "id": 13,
+    "receiptNumber" : "LM00013",
     "destination": "Medan",
     "currStatus": "Proceed",
     "remainingStatus": ["WaitingCourier", "Sent", "Arrived", "Failed"],
@@ -280,6 +293,7 @@
   {
     "type": "domestic",
     "id": 14,
+    "receiptNumber" : "LM00014",
     "destination": "Bandung",
     "currStatus": "WaitingConfirm",
     "remainingStatus": ["Proceed", "WaitingCourier", "Sent", "Arrived", "Failed"],
@@ -298,6 +312,7 @@
   {
     "type": "domestic",
     "id": 15,
+    "receiptNumber" : "LM00015",
     "destination": "Yogyakarta",
     "currStatus": "Arrived",
     "remainingStatus": [],
