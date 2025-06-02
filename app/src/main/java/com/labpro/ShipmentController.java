@@ -119,6 +119,7 @@ public class ShipmentController implements Initializable {
         setupSidebarHoverEffects();
         loadSampleData();
         setupMenuHoverEffects();
+        setupTableRowClickHandler();
     }
 
     private void setupMenuHoverEffects() {
@@ -196,6 +197,36 @@ public class ShipmentController implements Initializable {
         });
     }
 
+    // New method to setup table row click handler
+    private void setupTableRowClickHandler() {
+        shipmentTable.setRowFactory(tv -> {
+            TableRow<Shipment> row = new TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (event.getClickCount() == 2 && (!row.isEmpty())) {
+                    // Double click to navigate to tracking
+                    Shipment selectedShipment = row.getItem();
+                    navigateToTracking(event, selectedShipment);
+                } else if (event.getClickCount() == 1 && (!row.isEmpty())) {
+                    // Single click to select row (optional visual feedback)
+                    shipmentTable.getSelectionModel().select(row.getItem());
+                }
+            });
+
+            // Add hover effect for rows
+            row.setOnMouseEntered(e -> {
+                if (!row.isEmpty()) {
+                    row.setStyle("-fx-background-color: rgba(74, 144, 226, 0.1);");
+                }
+            });
+
+            row.setOnMouseExited(e -> {
+                row.setStyle("");
+            });
+
+            return row;
+        });
+    }
+
     private void setupSidebarHoverEffects() {
         // Add hover effects to sidebar buttons (except active shipment button)
         // Using correct field names and adding null checks
@@ -239,6 +270,58 @@ public class ShipmentController implements Initializable {
         shipmentData.add(new Shipment("SH007", "Yogyakarta", "Express", "2024-05-29 15:20", "2024-05-30 13:45"));
 
         shipmentTable.setItems(shipmentData);
+    }
+
+    // Navigation method to tracking page
+    private void navigateToTracking(MouseEvent event, Shipment shipment) {
+        try {
+            FXMLLoader loader = new FXMLLoader();
+            URL fxmlLocation = getClass().getResource("/fxml/tracking.fxml");
+
+            if (fxmlLocation == null) {
+                showError("Navigation Error", "File tracking.fxml tidak ditemukan di /fxml/tracking.fxml");
+                return;
+            }
+
+            loader.setLocation(fxmlLocation);
+            Parent root = loader.load();
+
+            // Get the tracking controller and pass the shipment data
+            Object controller = loader.getController();
+            if (controller != null) {
+                // Assuming the tracking controller has a method to set shipment data
+                // You'll need to create this method in your TrackingController
+                try {
+                    controller.getClass().getMethod("setShipmentData", Shipment.class).invoke(controller, shipment);
+                } catch (Exception e) {
+                    System.out.println("Warning: Could not pass shipment data to tracking controller: " + e.getMessage());
+                    // Continue with navigation even if data passing fails
+                }
+            }
+
+            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene trackingScene = new Scene(root, width, height);
+            currentStage.setScene(trackingScene);
+            currentStage.setTitle("Delivora - Tracking Detail: " + shipment.getId());
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+            System.out.println("Successfully navigated to tracking page for shipment: " + shipment.getId());
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showError("Navigation Error", "Gagal memuat halaman tracking: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
+        }
     }
 
     // Sidebar action handlers
@@ -316,7 +399,9 @@ public class ShipmentController implements Initializable {
     private void handleView(Shipment shipment) {
         if (shipment != null) {
             System.out.println("View shipment: " + shipment.getId());
-            // Add view logic here
+            // Navigate to tracking page when view button is clicked
+            MouseEvent dummyEvent = new MouseEvent(MouseEvent.MOUSE_CLICKED, 0, 0, 0, 0, null, 1, false, false, false, false, false, false, false, false, false, false, null);
+            navigateToTracking(dummyEvent, shipment);
         }
     }
 
@@ -405,7 +490,6 @@ public class ShipmentController implements Initializable {
         alert.setContentText(message);
         alert.showAndWait();
     }
-
 
     private void navigateToOverview(MouseEvent event) {
         try {
