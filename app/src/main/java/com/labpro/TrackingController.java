@@ -1,15 +1,24 @@
 package com.labpro;
 
+import javafx.animation.FadeTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Screen;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -46,7 +55,6 @@ public class TrackingController implements Initializable {
 
     // Menu items
     @FXML private HBox overviewMenuItem;
-    @FXML private HBox shipmentMenuItem;
     @FXML private HBox courierMenuItem;
     @FXML private HBox parcelMenuItem;
     @FXML private HBox profileMenuItem;
@@ -72,6 +80,37 @@ public class TrackingController implements Initializable {
         setupLogTable();
         loadSampleData();
         updatePagination();
+        setupMenuHoverEffects();
+    }
+
+    private void setupMenuHoverEffects() {
+        // Add hover effects to menu items
+        addMenuHoverEffect(overviewMenuItem);
+        addMenuHoverEffect(courierMenuItem);
+        addMenuHoverEffect(parcelMenuItem);
+        addMenuHoverEffect(profileMenuItem);
+        addMenuHoverEffect(settingsMenuItem);
+        addMenuHoverEffect(logoutMenuItem);
+    }
+
+    private void addMenuHoverEffect(HBox menuItem) {
+        if (menuItem == null) return;
+
+        menuItem.setOnMouseEntered(e -> {
+            if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
+                menuItem.setStyle(menuItem.getStyle() + "; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;");
+            }
+        });
+
+        menuItem.setOnMouseExited(e -> {
+            if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
+                String style = menuItem.getStyle();
+                if (style.contains("; -fx-background-color: rgba(255,255,255,0.05)")) {
+                    style = style.replace("; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;", "");
+                    menuItem.setStyle(style);
+                }
+            }
+        });
     }
 
     private void setupParcelTable() {
@@ -245,29 +284,169 @@ public class TrackingController implements Initializable {
         });
     }
 
+    private void showError(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    private void navigateToOverview(MouseEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader();
+            URL fxmlLocation = getClass().getResource("/fxml/overview.fxml");
+
+            loader.setLocation(fxmlLocation);
+            Parent root = loader.load();
+
+            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene shipmentScene = new Scene(root, width, height);
+            currentStage.setScene(shipmentScene);
+            currentStage.setTitle("Delivora - Courier Management");
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+            System.out.println("Successfully navigated to courier page");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showError("Navigation Error", "Gagal memuat halaman courier: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
+        }
+    }
+
+    private void navigateToShipment(MouseEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader();
+            URL fxmlLocation = getClass().getResource("/fxml/shipment.fxml");
+
+            loader.setLocation(fxmlLocation);
+            Parent root = loader.load();
+
+            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene shipmentScene = new Scene(root, width, height);
+            currentStage.setScene(shipmentScene);
+            currentStage.setTitle("Delivora - Shipment Management");
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+            System.out.println("Successfully navigated to shipment page");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showError("Navigation Error", "Gagal memuat halaman shipment: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
+        }
+    }
+
+    private void navigateToCourier(MouseEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader();
+            URL fxmlLocation = getClass().getResource("/fxml/courier.fxml");
+
+            loader.setLocation(fxmlLocation);
+            Parent root = loader.load();
+
+            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene shipmentScene = new Scene(root, width, height);
+            currentStage.setScene(shipmentScene);
+            currentStage.setTitle("Delivora - Courier Management");
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+            System.out.println("Successfully navigated to courier page");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showError("Navigation Error", "Gagal memuat halaman courier: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
+        }
+    }
+
+    private void navigateToParcel(MouseEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader();
+            URL fxmlLocation = getClass().getResource("/fxml/parcel.fxml");
+
+            loader.setLocation(fxmlLocation);
+            Parent root = loader.load();
+
+            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene shipmentScene = new Scene(root, width, height);
+            currentStage.setScene(shipmentScene);
+            currentStage.setTitle("Delivora - Parcel Management");
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+            System.out.println("Successfully navigated to parcel page");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showError("Navigation Error", "Gagal memuat halaman parcel: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
+        }
+    }
+
     // Menu navigation handlers
     @FXML
     private void handleOverviewClick(MouseEvent event) {
         System.out.println("Navigate to Overview");
-        // Implementation for navigation to overview page
+        navigateToOverview(event);
     }
 
     @FXML
     private void handleShipmentClick(MouseEvent event) {
         System.out.println("Navigate to Shipment");
-        // Implementation for navigation to shipment page
+        //navigateToShipment(event);
     }
 
     @FXML
     private void handleCourierClick(MouseEvent event) {
         System.out.println("Navigate to Courier");
-        // Implementation for navigation to courier page
+        navigateToCourier(event);
     }
 
     @FXML
     private void handleParcelClick(MouseEvent event) {
         System.out.println("Navigate to Parcel");
-        // Implementation for navigation to parcel page
+        navigateToParcel(event);
     }
 
     @FXML
