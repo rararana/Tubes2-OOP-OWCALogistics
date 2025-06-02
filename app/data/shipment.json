@@ -37,7 +37,11 @@
       "WaitingCourier": "2025-04-30T11:00:00",
       "Sent": "2025-05-01T12:00:00"
     },
-    "parcels": [3]
+    "parcels": [3],
+    "customsInfo": {
+      "taxCode": "3421",
+      "documentPath": "document/intship1.pdf"
+    }
   },
   {
     "type": "domestic",
@@ -79,7 +83,11 @@
       "Proceed": "2025-05-11T09:00:00",
       "WaitingCourier": "2025-05-12T10:00:00"
     },
-    "parcels": [9,10,11,12,13,14]
+    "parcels": [9,10,11,12,13,14],
+    "customsInfo": {
+      "taxCode": "1234",
+      "documentPath": "document/intship2.pdf"
+    }
   },
   {
     "type": "domestic",
@@ -138,7 +146,11 @@
     "logs": {
       "WaitingConfirm": "2025-05-10T10:00:00"
     },
-    "parcels": [21]
+    "parcels": [21],
+        "customsInfo": {
+      "taxCode": "0978",
+      "documentPath": "document/intship3.jpg"
+    }
   },
   {
     "type": "domestic",
@@ -177,7 +189,11 @@
       "Proceed": "2025-04-21T09:00:00",
       "Sent": "2025-04-22T15:00:00"
     },
-    "parcels": [23,24]
+    "parcels": [23,24],
+    "customsInfo": {
+      "taxCode": "3344",
+      "documentPath": "document/intship4.jpg"
+    }
   },
   {
     "type": "domestic",
