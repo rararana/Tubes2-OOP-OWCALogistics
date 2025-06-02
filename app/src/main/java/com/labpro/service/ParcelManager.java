@@ -65,7 +65,7 @@ public class ParcelManager {
         try {
             List<Shipment> shipments = shipmentRepo.findAll();
             for (Shipment shipment : shipments) {
-                if (shipment.getIDParcels().contains(parcel.getID())) {
+                if (shipment.getParcels().contains(parcel.getID())) {
                     return shipment.getCurrStatus().toString();
                 }
             }

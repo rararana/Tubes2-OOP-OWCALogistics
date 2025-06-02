@@ -1,304 +1,372 @@
-[
-  {
-    "type": "domestic",
-    "id": 1,
-    "destination": "Jakarta",
-    "currStatus": "Proceed",
-    "remainingStatus": ["WaitingCourier", "Sent", "Arrived", "Failed"],
-    "createDate": "2025-05-01T08:00:00",
-    "updateDate": "2025-05-02T09:00:00",
-    "senderName": "Alice",
-    "senderTelp": "081234567890",
-    "receiverName": "Bob",
-    "receiverTelp": "082345678901",
-    "idc": 1001,
-    "logs": {
-      "WaitingConfirm": "2025-05-01T08:00:00",
-      "Proceed": "2025-05-02T09:00:00"
-    },
-    "parcels": [1, 2]
+[ {
+  "id" : 1,
+  "destination" : "Jakarta",
+  "receiptNumber" : "LM00001",
+  "currStatus" : "Proceed",
+  "remainingStatus" : [ "WaitingCourier", "Sent", "Arrived", "Failed" ],
+  "createDate" : [ 2025, 5, 1, 8, 0 ],
+  "updateDate" : [ 2025, 5, 2, 9, 0 ],
+  "senderName" : "Alice",
+  "senderTelp" : "081234567890",
+  "receiverName" : "Bob",
+  "receiverTelp" : "082345678901",
+  "idc" : 1,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 5, 1, 8, 0 ],
+    "Proceed" : [ 2025, 5, 2, 9, 0 ]
   },
-  {
-    "type": "international",
-    "id": 2,
-    "destination": "Singapore",
-    "currStatus": "Sent",
-    "remainingStatus": ["Arrived", "Failed"],
-    "createDate": "2025-04-28T10:00:00",
-    "updateDate": "2025-05-01T12:00:00",
-    "senderName": "Charlie",
-    "senderTelp": "+6281234567890",
-    "receiverName": "David",
-    "receiverTelp": "+6598765432",
-    "idc": 1002,
-    "logs": {
-      "WaitingConfirm": "2025-04-28T10:00:00",
-      "Proceed": "2025-04-29T15:00:00",
-      "WaitingCourier": "2025-04-30T11:00:00",
-      "Sent": "2025-05-01T12:00:00"
-    },
-    "parcels": [3]
+  "parcels" : [ 1, 2 ],
+  "type" : "domestic"
+}, {
+  "id" : 2,
+  "destination" : "Singapore",
+  "receiptNumber" : "LM00002",
+  "currStatus" : "Sent",
+  "remainingStatus" : [ "Arrived", "Failed" ],
+  "createDate" : [ 2025, 4, 28, 10, 0 ],
+  "updateDate" : [ 2025, 5, 1, 12, 0 ],
+  "senderName" : "Charlie",
+  "senderTelp" : "+6281234567890",
+  "receiverName" : "David",
+  "receiverTelp" : "+6598765432",
+  "idc" : 2,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 4, 28, 10, 0 ],
+    "Proceed" : [ 2025, 4, 29, 15, 0 ],
+    "WaitingCourier" : [ 2025, 4, 30, 11, 0 ],
+    "Sent" : [ 2025, 5, 1, 12, 0 ]
   },
-  {
-    "type": "domestic",
-    "id": 3,
-    "destination": "Bandung",
-    "currStatus": "Arrived",
-    "remainingStatus": [],
-    "createDate": "2025-03-15T09:00:00",
-    "updateDate": "2025-03-20T18:00:00",
-    "senderName": "Eka",
-    "senderTelp": "081222334455",
-    "receiverName": "Fajar",
-    "receiverTelp": "082111223344",
-    "idc": 1003,
-    "logs": {
-      "WaitingConfirm": "2025-03-15T09:00:00",
-      "Proceed": "2025-03-16T13:00:00",
-      "WaitingCourier": "2025-03-17T10:00:00",
-      "Sent": "2025-03-19T14:00:00",
-      "Arrived": "2025-03-20T18:00:00"
-    },
-    "parcels": [4,5,6,7,8]
+  "parcels" : [ 3 ],
+  "customsInfo" : {
+    "taxCode" : "3421",
+    "documentPath" : "document/intship1.pdf"
   },
-  {
-    "type": "international",
-    "id": 4,
-    "destination": "Tokyo",
-    "currStatus": "WaitingCourier",
-    "remainingStatus": ["Sent", "Arrived", "Failed"],
-    "createDate": "2025-05-10T12:00:00",
-    "updateDate": "2025-05-12T10:00:00",
-    "senderName": "Gilang",
-    "senderTelp": "089123456789",
-    "receiverName": "Haruto",
-    "receiverTelp": "+81345678900",
-    "idc": 1004,
-    "logs": {
-      "WaitingConfirm": "2025-05-10T12:00:00",
-      "Proceed": "2025-05-11T09:00:00",
-      "WaitingCourier": "2025-05-12T10:00:00"
-    },
-    "parcels": [9,10,11,12,13,14]
+  "type" : "international"
+}, {
+  "id" : 3,
+  "destination" : "Bandung",
+  "receiptNumber" : "LM00003",
+  "currStatus" : "Arrived",
+  "remainingStatus" : [ ],
+  "createDate" : [ 2025, 3, 15, 9, 0 ],
+  "updateDate" : [ 2025, 3, 20, 18, 0 ],
+  "senderName" : "Eka",
+  "senderTelp" : "081222334455",
+  "receiverName" : "Fajar",
+  "receiverTelp" : "082111223344",
+  "idc" : 4,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 3, 15, 9, 0 ],
+    "Proceed" : [ 2025, 3, 16, 13, 0 ],
+    "WaitingCourier" : [ 2025, 3, 17, 10, 0 ],
+    "Sent" : [ 2025, 3, 19, 14, 0 ],
+    "Arrived" : [ 2025, 3, 20, 18, 0 ]
   },
-  {
-    "type": "domestic",
-    "id": 5,
-    "destination": "Yogyakarta",
-    "currStatus": "Failed",
-    "remainingStatus": [],
-    "createDate": "2025-04-01T07:00:00",
-    "updateDate": "2025-04-05T10:30:00",
-    "senderName": "Hana",
-    "senderTelp": "081987654321",
-    "receiverName": "Ilham",
-    "receiverTelp": "082998877665",
-    "idc": 1005,
-    "logs": {
-      "WaitingConfirm": "2025-04-01T07:00:00",
-      "Proceed": "2025-04-02T08:00:00",
-      "Failed": "2025-04-05T10:30:00"
-    },
-    "parcels": [15,16,17]
+  "parcels" : [ 4, 5, 6, 7, 8 ],
+  "type" : "domestic"
+}, {
+  "id" : 4,
+  "destination" : "Tokyo",
+  "receiptNumber" : "LM00004",
+  "currStatus" : "WaitingCourier",
+  "remainingStatus" : [ "Sent", "Arrived", "Failed" ],
+  "createDate" : [ 2025, 5, 10, 12, 0 ],
+  "updateDate" : [ 2025, 5, 12, 10, 0 ],
+  "senderName" : "Gilang",
+  "senderTelp" : "089123456789",
+  "receiverName" : "Haruto",
+  "receiverTelp" : "+81345678900",
+  "idc" : 4,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 5, 10, 12, 0 ],
+    "Proceed" : [ 2025, 5, 11, 9, 0 ],
+    "WaitingCourier" : [ 2025, 5, 12, 10, 0 ]
   },
-
-  {
-    "type": "domestic",
-    "id": 6,
-    "destination": "Surabaya",
-    "currStatus": "WaitingCourier",
-    "remainingStatus": ["Sent", "Arrived", "Failed"],
-    "createDate": "2025-05-15T08:15:00",
-    "updateDate": "2025-05-16T09:00:00",
-    "senderName": "Joko",
-    "senderTelp": "081112223333",
-    "receiverName": "Kiki",
-    "receiverTelp": "082334455667",
-    "idc": 1006,
-    "logs": {
-      "WaitingConfirm": "2025-05-15T08:15:00",
-      "Proceed": "2025-05-15T12:30:00",
-      "WaitingCourier": "2025-05-16T09:00:00"
-    },
-    "parcels": [18,19,20]
+  "parcels" : [ 9, 10, 11, 12, 13, 14 ],
+  "customsInfo" : {
+    "taxCode" : "1234",
+    "documentPath" : "document/intship2.pdf"
   },
-  {
-    "type": "international",
-    "id": 7,
-    "destination": "New York",
-    "currStatus": "WaitingConfirm",
-    "remainingStatus": ["Proceed", "WaitingCourier", "Sent", "Arrived", "Failed"],
-    "createDate": "2025-05-10T10:00:00",
-    "updateDate": "2025-05-10T10:00:00",
-    "senderName": "Lia",
-    "senderTelp": "085567788990",
-    "receiverName": "Mika",
-    "receiverTelp": "+12129876543",
-    "idc": 1007,
-    "logs": {
-      "WaitingConfirm": "2025-05-10T10:00:00"
-    },
-    "parcels": [21]
+  "type" : "international"
+}, {
+  "id" : 5,
+  "destination" : "Yogyakarta",
+  "receiptNumber" : "LM00005",
+  "currStatus" : "Failed",
+  "remainingStatus" : [ ],
+  "createDate" : [ 2025, 4, 1, 7, 0 ],
+  "updateDate" : [ 2025, 4, 5, 10, 30 ],
+  "senderName" : "Hana",
+  "senderTelp" : "081987654321",
+  "receiverName" : "Ilham",
+  "receiverTelp" : "082998877665",
+  "idc" : 4,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 4, 1, 7, 0 ],
+    "Proceed" : [ 2025, 4, 2, 8, 0 ],
+    "Failed" : [ 2025, 4, 5, 10, 30 ]
   },
-  {
-    "type": "domestic",
-    "id": 8,
-    "destination": "Semarang",
-    "currStatus": "Proceed",
-    "remainingStatus": ["WaitingCourier", "Sent", "Arrived", "Failed"],
-    "createDate": "2025-05-05T09:00:00",
-    "updateDate": "2025-05-05T11:00:00",
-    "senderName": "Nina",
-    "senderTelp": "081234444444",
-    "receiverName": "Omar",
-    "receiverTelp": "082567878787",
-    "idc": 1008,
-    "logs": {
-      "WaitingConfirm": "2025-05-05T09:00:00",
-      "Proceed": "2025-05-05T11:00:00"
-    },
-    "parcels": [22]
+  "parcels" : [ 15, 16, 17 ],
+  "type" : "domestic"
+}, {
+  "id" : 6,
+  "destination" : "Surabaya",
+  "receiptNumber" : "LM00006",
+  "currStatus" : "WaitingCourier",
+  "remainingStatus" : [ "Sent", "Arrived", "Failed" ],
+  "createDate" : [ 2025, 5, 15, 8, 15 ],
+  "updateDate" : [ 2025, 5, 16, 9, 0 ],
+  "senderName" : "Joko",
+  "senderTelp" : "081112223333",
+  "receiverName" : "Kiki",
+  "receiverTelp" : "082334455667",
+  "idc" : 2,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 5, 15, 8, 15 ],
+    "Proceed" : [ 2025, 5, 15, 12, 30 ],
+    "WaitingCourier" : [ 2025, 5, 16, 9, 0 ]
   },
-  {
-    "type": "international",
-    "id": 9,
-    "destination": "Seoul",
-    "currStatus": "Sent",
-    "remainingStatus": ["Arrived", "Failed"],
-    "createDate": "2025-04-20T07:00:00",
-    "updateDate": "2025-04-22T15:00:00",
-    "senderName": "Putra",
-    "senderTelp": "081333322211",
-    "receiverName": "Qori",
-    "receiverTelp": "+821012345678",
-    "idc": 1009,
-    "logs": {
-      "WaitingConfirm": "2025-04-20T07:00:00",
-      "Proceed": "2025-04-21T09:00:00",
-      "Sent": "2025-04-22T15:00:00"
-    },
-    "parcels": [23,24]
+  "parcels" : [ 18, 19, 20 ],
+  "type" : "domestic"
+}, {
+  "id" : 7,
+  "destination" : "New York",
+  "receiptNumber" : "LM00007",
+  "currStatus" : "WaitingConfirm",
+  "remainingStatus" : [ "Proceed", "WaitingCourier", "Sent", "Arrived", "Failed" ],
+  "createDate" : [ 2025, 5, 10, 10, 0 ],
+  "updateDate" : [ 2025, 5, 10, 10, 0 ],
+  "senderName" : "Lia",
+  "senderTelp" : "085567788990",
+  "receiverName" : "Mika",
+  "receiverTelp" : "+12129876543",
+  "idc" : 2,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 5, 10, 10, 0 ]
   },
-  {
-    "type": "domestic",
-    "id": 10,
-    "destination": "Denpasar",
-    "currStatus": "Arrived",
-    "remainingStatus": [],
-    "createDate": "2025-03-01T08:00:00",
-    "updateDate": "2025-03-05T17:00:00",
-    "senderName": "Rina",
-    "senderTelp": "081666677778",
-    "receiverName": "Sinta",
-    "receiverTelp": "082777788899",
-    "idc": 1010,
-    "logs": {
-      "WaitingConfirm": "2025-03-01T08:00:00",
-      "Proceed": "2025-03-02T09:30:00",
-      "WaitingCourier": "2025-03-03T10:00:00",
-      "Sent": "2025-03-04T13:00:00",
-      "Arrived": "2025-03-05T17:00:00"
-    },
-    "parcels": [25, 26]
+  "parcels" : [ 21 ],
+  "customsInfo" : {
+    "taxCode" : "0978",
+    "documentPath" : "document/intship3.jpg"
   },
-  {
-    "type": "domestic",
-    "id": 11,
-    "destination": "Jakarta",
-    "currStatus": "Sent",
-    "remainingStatus": ["Arrived", "Failed"],
-    "createDate": "2025-04-10T09:15:00",
-    "updateDate": "2025-04-12T14:20:00",
-    "senderName": "Andi",
-    "senderTelp": "081234567890",
-    "receiverName": "Dewi",
-    "receiverTelp": "082345678901",
-    "idc": 1011,
-    "logs": {
-      "WaitingConfirm": "2025-04-10T09:15:00",
-      "Proceed": "2025-04-11T11:00:00",
-      "WaitingCourier": "2025-04-11T15:30:00",
-      "Sent": "2025-04-12T14:20:00"
-    },
-    "parcels": [27,28]
+  "type" : "international"
+}, {
+  "id" : 8,
+  "destination" : "Semarang",
+  "receiptNumber" : "LM00008",
+  "currStatus" : "Proceed",
+  "remainingStatus" : [ "WaitingCourier", "Sent", "Arrived", "Failed" ],
+  "createDate" : [ 2025, 5, 5, 9, 0 ],
+  "updateDate" : [ 2025, 5, 5, 11, 0 ],
+  "senderName" : "Nina",
+  "senderTelp" : "081234444444",
+  "receiverName" : "Omar",
+  "receiverTelp" : "082567878787",
+  "idc" : 7,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 5, 5, 9, 0 ],
+    "Proceed" : [ 2025, 5, 5, 11, 0 ]
   },
-  {
-    "type": "domestic",
-    "id": 12,
-    "destination": "Surabaya",
-    "currStatus": "WaitingCourier",
-    "remainingStatus": ["Sent", "Arrived", "Failed"],
-    "createDate": "2025-04-15T07:00:00",
-    "updateDate": "2025-04-16T08:45:00",
-    "senderName": "Budi",
-    "senderTelp": "081987654321",
-    "receiverName": "Tina",
-    "receiverTelp": "082112233445",
-    "idc": 1012,
-    "logs": {
-      "WaitingConfirm": "2025-04-15T07:00:00",
-      "Proceed": "2025-04-15T12:00:00",
-      "WaitingCourier": "2025-04-16T08:45:00"
-    },
-    "parcels": [29,30,31,32]
+  "parcels" : [ 22 ],
+  "type" : "domestic"
+}, {
+  "id" : 9,
+  "destination" : "Seoul",
+  "receiptNumber" : "LM00009",
+  "currStatus" : "Sent",
+  "remainingStatus" : [ "Arrived", "Failed" ],
+  "createDate" : [ 2025, 4, 20, 7, 0 ],
+  "updateDate" : [ 2025, 4, 22, 15, 0 ],
+  "senderName" : "Putra",
+  "senderTelp" : "081333322211",
+  "receiverName" : "Qori",
+  "receiverTelp" : "+821012345678",
+  "idc" : 8,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 4, 20, 7, 0 ],
+    "Proceed" : [ 2025, 4, 21, 9, 0 ],
+    "Sent" : [ 2025, 4, 22, 15, 0 ]
   },
-  {
-    "type": "domestic",
-    "id": 13,
-    "destination": "Medan",
-    "currStatus": "Proceed",
-    "remainingStatus": ["WaitingCourier", "Sent", "Arrived", "Failed"],
-    "createDate": "2025-05-01T10:00:00",
-    "updateDate": "2025-05-02T11:30:00",
-    "senderName": "Citra",
-    "senderTelp": "081223344556",
-    "receiverName": "Rafi",
-    "receiverTelp": "082998877665",
-    "idc": 1013,
-    "logs": {
-      "WaitingConfirm": "2025-05-01T10:00:00",
-      "Proceed": "2025-05-02T11:30:00"
-    },
-    "parcels": [33]
+  "parcels" : [ 23, 24 ],
+  "customsInfo" : {
+    "taxCode" : "3344",
+    "documentPath" : "document/intship4.jpg"
   },
-  {
-    "type": "domestic",
-    "id": 14,
-    "destination": "Bandung",
-    "currStatus": "WaitingConfirm",
-    "remainingStatus": ["Proceed", "WaitingCourier", "Sent", "Arrived", "Failed"],
-    "createDate": "2025-05-10T14:00:00",
-    "updateDate": "2025-05-10T14:00:00",
-    "senderName": "Eka",
-    "senderTelp": "081556677889",
-    "receiverName": "Lina",
-    "receiverTelp": "082334455667",
-    "idc": 1014,
-    "logs": {
-      "WaitingConfirm": "2025-05-10T14:00:00"
-    },
-    "parcels": [34,35,36,37,38,39]
+  "type" : "international"
+}, {
+  "id" : 10,
+  "destination" : "Denpasar",
+  "receiptNumber" : "LM00010",
+  "currStatus" : "Arrived",
+  "remainingStatus" : [ ],
+  "createDate" : [ 2025, 3, 1, 8, 0 ],
+  "updateDate" : [ 2025, 3, 5, 17, 0 ],
+  "senderName" : "Rina",
+  "senderTelp" : "081666677778",
+  "receiverName" : "Sinta",
+  "receiverTelp" : "082777788899",
+  "idc" : 8,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 3, 1, 8, 0 ],
+    "Proceed" : [ 2025, 3, 2, 9, 30 ],
+    "WaitingCourier" : [ 2025, 3, 3, 10, 0 ],
+    "Sent" : [ 2025, 3, 4, 13, 0 ],
+    "Arrived" : [ 2025, 3, 5, 17, 0 ]
   },
-  {
-    "type": "domestic",
-    "id": 15,
-    "destination": "Yogyakarta",
-    "currStatus": "Arrived",
-    "remainingStatus": [],
-    "createDate": "2025-04-20T09:00:00",
-    "updateDate": "2025-04-24T16:00:00",
-    "senderName": "Fajar",
-    "senderTelp": "081667788990",
-    "receiverName": "Nina",
-    "receiverTelp": "082776655443",
-    "idc": 1015,
-    "logs": {
-      "WaitingConfirm": "2025-04-20T09:00:00",
-      "Proceed": "2025-04-21T10:15:00",
-      "WaitingCourier": "2025-04-22T11:45:00",
-      "Sent": "2025-04-23T12:00:00",
-      "Arrived": "2025-04-24T16:00:00"
-    },
-    "parcels": [40,41]
-  }
-]
+  "parcels" : [ 25, 26 ],
+  "type" : "domestic"
+}, {
+  "id" : 11,
+  "destination" : "Jakarta",
+  "receiptNumber" : "LM00011",
+  "currStatus" : "Sent",
+  "remainingStatus" : [ "Arrived", "Failed" ],
+  "createDate" : [ 2025, 4, 10, 9, 15 ],
+  "updateDate" : [ 2025, 4, 12, 14, 20 ],
+  "senderName" : "Andi",
+  "senderTelp" : "081234567890",
+  "receiverName" : "Dewi",
+  "receiverTelp" : "082345678901",
+  "idc" : 9,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 4, 10, 9, 15 ],
+    "Proceed" : [ 2025, 4, 11, 11, 0 ],
+    "WaitingCourier" : [ 2025, 4, 11, 15, 30 ],
+    "Sent" : [ 2025, 4, 12, 14, 20 ]
+  },
+  "parcels" : [ 27, 28 ],
+  "type" : "domestic"
+}, {
+  "id" : 12,
+  "destination" : "Surabaya",
+  "receiptNumber" : "LM00012",
+  "currStatus" : "WaitingCourier",
+  "remainingStatus" : [ "Sent", "Arrived", "Failed" ],
+  "createDate" : [ 2025, 4, 15, 7, 0 ],
+  "updateDate" : [ 2025, 4, 16, 8, 45 ],
+  "senderName" : "Budi",
+  "senderTelp" : "081987654321",
+  "receiverName" : "Tina",
+  "receiverTelp" : "082112233445",
+  "idc" : 10,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 4, 15, 7, 0 ],
+    "Proceed" : [ 2025, 4, 15, 12, 0 ],
+    "WaitingCourier" : [ 2025, 4, 16, 8, 45 ]
+  },
+  "parcels" : [ 29, 30, 31, 32 ],
+  "type" : "domestic"
+}, {
+  "id" : 13,
+  "destination" : "Medan",
+  "receiptNumber" : "LM00013",
+  "currStatus" : "Proceed",
+  "remainingStatus" : [ "WaitingCourier", "Sent", "Arrived", "Failed" ],
+  "createDate" : [ 2025, 5, 1, 10, 0 ],
+  "updateDate" : [ 2025, 5, 2, 11, 30 ],
+  "senderName" : "Citra",
+  "senderTelp" : "081223344556",
+  "receiverName" : "Rafi",
+  "receiverTelp" : "082998877665",
+  "idc" : 11,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 5, 1, 10, 0 ],
+    "Proceed" : [ 2025, 5, 2, 11, 30 ]
+  },
+  "parcels" : [ 33 ],
+  "type" : "domestic"
+}, {
+  "id" : 14,
+  "destination" : "Bandung",
+  "receiptNumber" : "LM00014",
+  "currStatus" : "WaitingConfirm",
+  "remainingStatus" : [ "Proceed", "WaitingCourier", "Sent", "Arrived", "Failed" ],
+  "createDate" : [ 2025, 5, 10, 14, 0 ],
+  "updateDate" : [ 2025, 5, 10, 14, 0 ],
+  "senderName" : "Eka",
+  "senderTelp" : "081556677889",
+  "receiverName" : "Lina",
+  "receiverTelp" : "082334455667",
+  "idc" : 12,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 5, 10, 14, 0 ]
+  },
+  "parcels" : [ 34, 35, 36, 37, 38, 39 ],
+  "type" : "domestic"
+}, {
+  "id" : 15,
+  "destination" : "Yogyakarta",
+  "receiptNumber" : "LM00015",
+  "currStatus" : "Arrived",
+  "remainingStatus" : [ ],
+  "createDate" : [ 2025, 4, 20, 9, 0 ],
+  "updateDate" : [ 2025, 4, 24, 16, 0 ],
+  "senderName" : "Fajar",
+  "senderTelp" : "081667788990",
+  "receiverName" : "Nina",
+  "receiverTelp" : "082776655443",
+  "idc" : 10,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 4, 20, 9, 0 ],
+    "Proceed" : [ 2025, 4, 21, 10, 15 ],
+    "WaitingCourier" : [ 2025, 4, 22, 11, 45 ],
+    "Sent" : [ 2025, 4, 23, 12, 0 ],
+    "Arrived" : [ 2025, 4, 24, 16, 0 ]
+  },
+  "parcels" : [ 40, 41 ],
+  "type" : "domestic"
+}, {
+  "id" : 16,
+  "destination" : "Jakarta",
+  "receiptNumber" : "LM00016",
+  "currStatus" : "WaitingConfirm",
+  "remainingStatus" : [ "Proceed", "WaitingCourier", "Sent", "Arrived", "Failed" ],
+  "createDate" : [ 2025, 6, 2, 22, 11, 23, 162842700 ],
+  "updateDate" : [ 2025, 6, 2, 22, 11, 23, 163351900 ],
+  "senderName" : "Alice",
+  "senderTelp" : "0811111111",
+  "receiverName" : "Bob",
+  "receiverTelp" : "0822222222",
+  "idc" : 3,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 6, 2, 22, 11, 23, 163351900 ]
+  },
+  "parcels" : [ 56 ],
+  "type" : "domestic"
+}, {
+  "id" : 17,
+  "destination" : "Jakarta",
+  "receiptNumber" : "LM00017",
+  "currStatus" : "WaitingConfirm",
+  "remainingStatus" : [ "Proceed", "WaitingCourier", "Sent", "Arrived", "Failed" ],
+  "createDate" : [ 2025, 6, 2, 22, 11, 28, 667346000 ],
+  "updateDate" : [ 2025, 6, 2, 22, 11, 28, 667346000 ],
+  "senderName" : "Alice",
+  "senderTelp" : "0811111111",
+  "receiverName" : "Bob",
+  "receiverTelp" : "0822222222",
+  "idc" : 4,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 6, 2, 22, 11, 28, 667346000 ]
+  },
+  "parcels" : [ 57 ],
+  "type" : "domestic"
+}, {
+  "id" : 18,
+  "destination" : "Jakarta",
+  "receiptNumber" : "LM00018",
+  "currStatus" : "WaitingConfirm",
+  "remainingStatus" : [ "Proceed", "WaitingCourier", "Sent", "Arrived", "Failed" ],
+  "createDate" : [ 2025, 6, 2, 22, 13, 29, 699001300 ],
+  "updateDate" : [ 2025, 6, 2, 22, 13, 29, 699001300 ],
+  "senderName" : "Alice",
+  "senderTelp" : "0811111111",
+  "receiverName" : "Bob",
+  "receiverTelp" : "0822222222",
+  "idc" : 14,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 6, 2, 22, 13, 29, 699001300 ]
+  },
+  "parcels" : [ 47 ],
+  "type" : "domestic"
+} ]

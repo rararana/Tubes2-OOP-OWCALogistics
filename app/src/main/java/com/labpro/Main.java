@@ -3,11 +3,15 @@ package com.labpro;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Map;
+import java.util.HashMap;
+import java.util.List;
 
 import com.labpro.enums.Gender;
 import com.labpro.model.Courier;
 import com.labpro.model.DomesticShipment;
 import com.labpro.model.Parcel;
+import com.labpro.model.Shipment;
+import com.labpro.model.InternationalShipment;
 import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
@@ -70,41 +74,63 @@ public class Main {
             // ====================== Print Existing Data ======================
             System.out.println("== Current Parcels ==");
             parcelRepo.findAll().forEach(System.out::println);
-
-            System.out.println("\n== Current Shipments ==");
-            shipmentRepo.findAll().forEach(System.out::println);
+            System.out.println("===============================");
 
             System.out.println("\n== Current Couriers ==");
             courierRepo.findAll().forEach(System.out::println);
+            System.out.println("===============================");
 
-            // ====================== Add Sample Parcel ======================
-            Parcel newParcel = new Parcel();
-            newParcel.setWeight(1500);
-            newParcel.setType("Documents");
-            newParcel.setDimension(Map.of("Length", 30.0, "Width", 20.0, "Height", 10.0));
-            parcelRepo.addItem(newParcel);
-            System.out.println("\nAdded Parcel: " + newParcel);
+            System.out.println("\n== Current Shipments ==");
+            List<Shipment> shipments = shipmentRepo.findAll();
+            for (Shipment s : shipments) {
+                System.out.println(s.getClass().toString());
+                System.out.println(s);
+                System.out.print("Log: ");
+                s.getLogs().forEach((key,val) -> System.out.println(key.toString() +"-" + val.toString()));
+                if (s instanceof InternationalShipment) {
+                    System.out.println("Tax code: " + ((InternationalShipment) s).getCustomsInfo().getTaxCode());
+                    System.out.print("Doc path: " + ((InternationalShipment) s).getCustomsInfo().getDocumentPath());
+                    System.out.println();
+                }
+                System.out.println();
 
-            // ====================== Add Sample Courier ======================
-            Courier newCourier = new Courier("John Doe", Gender.Man, "images/couriers/john.jpg", LocalDate.of(1990, 1, 1));
-            courierRepo.addItem(newCourier);
-            System.out.println("Added Courier: " + newCourier);
+            }
 
-            // ====================== Add Sample Shipment ======================
-            DomesticShipment shipment = new DomesticShipment("Jakarta", "Alice", "0811111111", "Bob", "0822222222");
-            shipment.addIDParcel(newParcel.getID());  // Link parcel to shipment
-            shipment.setIDCourier(newCourier.getID()); // Assign courier
-            shipmentRepo.addItem(shipment);
-            System.out.println("Added Shipment: " + shipment);
+            System.out.println("===============================");
 
-            // ====================== Print Shipment Logs ======================
-            System.out.println("\n== Shipment Logs ==");
-            shipment.getLogs().forEach((status, timestamp) ->
-                System.out.println(status + " - " + timestamp));
-
-            // ====================== Print Parcels for This Shipment ======================
-            System.out.println("\n== Parcels in Shipment ID: " + shipment.getID() + " ==");
-            parcelManager.printParcelsForShipment(shipment.getIDParcels());
+//            // ====================== Add Sample Parcel ======================
+//            Parcel newParcel = new Parcel();
+//            newParcel.setWeight(1500);
+//            newParcel.setType("Documents");
+//            Map<String, Double> dimensions = new HashMap<>();
+//            dimensions.put("Length", 30d);
+//            dimensions.put("Width", 20d);
+//            dimensions.put("Height", 10d);
+//            newParcel.setDimension(dimensions);
+//
+//            parcelRepo.addItem(newParcel);
+//            System.out.println("\nAdded Parcel: " + newParcel);
+//
+//            // ====================== Add Sample Courier ======================
+//            Courier newCourier = new Courier("John Doe", Gender.Man, "images/couriers/john.jpg", LocalDate.of(1990, 1, 1));
+//            courierRepo.addItem(newCourier);
+//            System.out.println("Added Courier: " + newCourier);
+//
+//            // ====================== Add Sample Shipment ======================
+//            DomesticShipment shipment = new DomesticShipment("Jakarta", "Alice", "0811111111", "Bob", "0822222222");
+//            shipment.addIDParcel(newParcel.getID());  // Link parcel to shipment
+//            shipment.setIDCourier(newCourier.getID()); // Assign courier
+//            shipmentRepo.addItem(shipment);
+//            System.out.println("Added Shipment: " + shipment);
+//
+//            // ====================== Print Shipment Logs ======================
+//            System.out.println("\n== Shipment Logs ==");
+//            shipment.getLogs().forEach((status, timestamp) ->
+//                System.out.println(status + " - " + timestamp));
+//
+//            // ====================== Print Parcels for This Shipment ======================
+//            System.out.println("\n== Parcels in Shipment ID: " + shipment.getID() + " ==");
+//            parcelManager.printParcelsForShipment(shipment.getIDParcels());
 
         } catch (IOException e) {
             System.out.println("IO Error: " + e.getMessage());
