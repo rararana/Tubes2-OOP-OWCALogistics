@@ -13,10 +13,10 @@ public class ShipmentTracking {
         System.out.println("Current Status: " + shipment.getCurrStatus().getString());
 
         System.out.println("\n-- Parcels --");
-        if (shipment.getIDParcels().isEmpty()) {
+        if (shipment.getParcels().isEmpty()) {
             System.out.println("No parcels have been added.");
         } else {
-            shipment.getIDParcels().forEach(parcelID -> System.out.println("- Parcel ID: " + parcelID));
+            shipment.getParcels().forEach(parcelID -> System.out.println("- Parcel ID: " + parcelID));
         }
 
         System.out.println("\n-- Courier Information --");

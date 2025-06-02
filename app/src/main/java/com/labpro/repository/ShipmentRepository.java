@@ -3,6 +3,7 @@ package com.labpro.repository;
 import com.labpro.model.Shipment;
 
 import java.io.IOException;
+import java.util.List;
 
 public class ShipmentRepository extends Repository<Shipment, Integer> {
     public ShipmentRepository(){

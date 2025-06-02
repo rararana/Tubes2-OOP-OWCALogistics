@@ -63,7 +63,7 @@ public class ShipmentManager {
     public boolean removeParcelFromShipment(int shipmentID, int parcelID) throws IOException {
         Shipment shipment = getShipmentByID(shipmentID);
         if (shipment != null) {
-            boolean removed = shipment.getIDParcels().remove((Integer) parcelID);
+            boolean removed = shipment.getParcels().remove((Integer) parcelID);
             if (removed) {
                 repository.update(shipment);
             }
@@ -86,7 +86,7 @@ public class ShipmentManager {
                 System.out.println("Destination: " + s.getDestination());
                 System.out.println("Parcels:");
 
-                List<Integer> parcelIDs = s.getIDParcels();
+                List<Integer> parcelIDs = s.getParcels();
                 if (parcelIDs.isEmpty()) {
                     System.out.println("- No parcels assigned");
                 } else {

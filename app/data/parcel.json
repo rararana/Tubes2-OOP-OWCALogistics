@@ -403,15 +403,22 @@
   },
   "weight" : 398.9,
   "type" : "other"
-},
-  {
-    "id": 46,
-    "dimension": {
-      "length": 30.0,
-      "width": 20.0,
-      "height": 10.0
-    },
-    "weight": 1500.0,
-    "type": "Documents"
-  }
-  ]
+}, {
+  "id" : 46,
+  "dimension" : {
+    "length" : 30.0,
+    "width" : 20.0,
+    "height" : 10.0
+  },
+  "weight" : 1500.0,
+  "type" : "Documents"
+}, {
+  "id" : 47,
+  "dimension" : {
+    "length" : 30.0,
+    "width" : 20.0,
+    "height" : 10.0
+  },
+  "weight" : 1500.0,
+  "type" : "Documents"
+} ]
