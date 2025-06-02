@@ -134,7 +134,7 @@ public class Shipment implements Identifiable<Integer> {
         setUpdateDate();
     }
 
-    public List<Integer> getIDParcels() { return this.parcels; }
+    public List<Integer> getParcels() { return this.parcels; }
     public void addIDParcel(Integer idParcel) {
         parcels.add(idParcel);
         setUpdateDate();
@@ -147,7 +147,7 @@ public class Shipment implements Identifiable<Integer> {
     public void setParcels(List<Integer> parcels){ this.parcels = parcels; }
 
     public void setIdc(int newIdc) { this.idc = newIdc; } // buat load data dari database
-    public int getIDCourier() { return this.idc; }
+    public int getIdc() { return this.idc; }
     public void updateIDCourier(int idCourier) {
         this.idc = idCourier;
         assert remainingStatus.peek() != null;
