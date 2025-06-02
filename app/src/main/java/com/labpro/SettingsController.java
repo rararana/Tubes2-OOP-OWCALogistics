@@ -40,7 +40,6 @@ public class SettingsController implements Initializable {
     @FXML private HBox shipmentMenuItem;
     @FXML private HBox courierMenuItem;
     @FXML private HBox parcelMenuItem;
-    @FXML private HBox profileMenuItem;
     @FXML private HBox settingsMenuItem;
     @FXML private HBox logoutMenuItem;
 
@@ -69,7 +68,6 @@ public class SettingsController implements Initializable {
         setupMenuItemHover(shipmentMenuItem);
         setupMenuItemHover(courierMenuItem);
         setupMenuItemHover(parcelMenuItem);
-        setupMenuItemHover(profileMenuItem);
         setupMenuItemHover(logoutMenuItem);
     }
 
@@ -197,11 +195,6 @@ public class SettingsController implements Initializable {
     @FXML
     private void handleParcelClick(MouseEvent event) {
         navigateToPage(event, "parcel.fxml");
-    }
-
-    @FXML
-    private void handleProfileClick(MouseEvent event) {
-        navigateToPage(event, "profile.fxml");
     }
 
     @FXML

@@ -323,38 +323,13 @@ public class ProfileController implements Initializable {
 
     // Navigation handlers
     @FXML
-    private void handleOverviewClick(MouseEvent event) {
-        System.out.println("Navigate to Overview");
-        navigateToPage(event, "overview.fxml");
-    }
-
-    @FXML
-    private void handleShipmentClick(MouseEvent event) {
-        System.out.println("Navigate to Shipment");
-        navigateToPage(event, "shipment.fxml");
-    }
-
-    @FXML
-    private void handleCourierClick(MouseEvent event) {
-        System.out.println("Navigate to Courier");
-        navigateToPage(event, "courier.fxml");
-    }
-
-    @FXML
-    private void handleParcelClick(MouseEvent event) {
-        System.out.println("Navigate to Parcel");
-        navigateToPage(event, "parcel.fxml");
+    private void handleDashboardClick(MouseEvent event) {
+        navigateToPage(event, "dashboard.fxml");
     }
 
     @FXML
     private void handleProfileClick() {
         System.out.println("Already on Profile page");
-    }
-
-    @FXML
-    private void handleSettingsClick(MouseEvent event) {
-        System.out.println("Navigate to Settings");
-        navigateToPage(event, "settings.fxml");
     }
 
     @FXML
@@ -371,26 +346,6 @@ public class ProfileController implements Initializable {
                 //System.exit(0);
             }
         });
-    }
-
-    private void performLogout() {
-        // Clear user session data
-        currentUsername = null;
-        currentName = null;
-        currentGender = null;
-        currentBirthDate = null;
-        currentProfileImagePath = null;
-
-        // In a real application, you would:
-        // 1. Clear authentication tokens
-        // 2. Navigate to login screen
-        // 3. Close current session
-
-        System.out.println("User logged out successfully");
-
-        // Example: Close the application or navigate to login
-        Stage stage = (Stage) usernameField.getScene().getWindow();
-        stage.close();
     }
 
     private void showAlert(String title, String message, Alert.AlertType alertType) {

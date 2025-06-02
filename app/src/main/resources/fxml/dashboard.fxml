@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.DashboardController">
+    <left>
+        <!-- Sidebar Menu -->
+        <VBox prefWidth="250.0" spacing="0.0" style="-fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #334EAC, #5D79C0);" BorderPane.alignment="CENTER">
+            <children>
+                <!-- Logo Section -->
+                <VBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-padding: 30 20 40 20;">
+                    <children>
+                        <Label text="Delivora" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="28.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <!-- Menu Section -->
+                <VBox spacing="5.0" style="-fx-padding: 0 20 20 20;">
+                    <children>
+                        <Label style="-fx-padding: 0 0 10 0;" text="MENU" textFill="#A8B3FF">
+                            <font>
+                                <Font name="System Bold" size="12.0" />
+                            </font>
+                        </Label>
+
+                        <!-- Dashboard Menu Item (Active) -->
+                        <HBox fx:id="dashboardMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleDashboardClick" spacing="15.0" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 8; -fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: white; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Dashboard" textFill="WHITE">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+
+                        <!-- Profile Menu Item -->
+                        <HBox fx:id="profileMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleProfileClick" spacing="15.0" style="-fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Profile" textFill="#A8B3FF">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Spacer to push logout to bottom -->
+                <Region VBox.vgrow="ALWAYS" />
+
+                <!-- Logout Section -->
+                <VBox style="-fx-padding: 20;">
+                    <children>
+                        <HBox fx:id="logoutMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleLogoutClick" spacing="15.0" style="-fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Logout" textFill="#A8B3FF">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <!-- Main Content -->
+        <VBox style="-fx-background-color: #F5F7FA;">
+            <padding>
+                <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+            </padding>
+            <children>
+                <!-- Header -->
+                <HBox alignment="CENTER_RIGHT">
+                    <children>
+                        <Label text="Dashboard &gt; Courier" textFill="GRAY">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <VBox alignment="CENTER_RIGHT" spacing="5.0">
+                            <children>
+                                <Label text="Username" textFill="#666666">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                </Label>
+                                <Label text="Courier" style="-fx-text-fill: #334eac;">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+                        <Button fx:id="avatarBtn" mnemonicParsing="false" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 20; -fx-min-width: 40; -fx-min-height: 40;" onMouseClicked="#handleProfileClick">
+                            <HBox.margin>
+                                <Insets left="10.0" />
+                            </HBox.margin>
+                        </Button>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="25.0" />
+                    </VBox.margin>
+                </HBox>
+
+                <!-- Title -->
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <Label prefHeight="30.0" prefWidth="300.0" text="Courier Dashboard" textFill="#2C3E50">
+                            <font>
+                                <Font name="System Bold" size="20.0" />
+                            </font>
+                        </Label>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="25.0" />
+                    </VBox.margin>
+                </HBox>
+
+                <!-- Table -->
+                <TableView fx:id="deliveryTable" prefHeight="400.0" prefWidth="1019.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                    <columns>
+                        <TableColumn fx:id="idsColumn" prefWidth="200.0" text="IDS" />
+                        <TableColumn fx:id="receiverNameColumn" prefWidth="200.0" text="Receiver Name" />
+                        <TableColumn fx:id="destinationColumn" prefWidth="250.0" text="Destination" />
+                        <TableColumn fx:id="statusColumn" prefWidth="200.0" text="Status" />
+                        <TableColumn fx:id="actionsColumn" prefWidth="169.0" text="Action" />
+                    </columns>
+                    <VBox.margin>
+                        <Insets bottom="20.0" />
+                    </VBox.margin>
+                </TableView>
+
+                <!-- Pagination -->
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Label fx:id="pageLabel" text="1 of 2" textFill="GRAY" />
+                        <Button fx:id="prevBtn" mnemonicParsing="false" onAction="#handlePrevious" style="-fx-background-color: #f0f0f0; -fx-border-color: #ddd; -fx-background-radius: 4;" text="❮" />
+                        <Button fx:id="nextBtn" mnemonicParsing="false" onAction="#handleNext" style="-fx-background-color: #f0f0f0; -fx-border-color: #ddd; -fx-background-radius: 4;" text="❯" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

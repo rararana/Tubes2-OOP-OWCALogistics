@@ -23,8 +23,14 @@ public class LoginController implements Initializable {
     @FXML private Button loginButton;
     @FXML private Label errorLabel;
 
-    // Simple authentication - in real app, this would connect to a database
-    private static final String VALID_USERNAME = "admin";
+    // User credentials and roles
+    private static final String ADMIN_USERNAME = "admin";
+    private static final String COURIER_USERNAME = "courier";
+
+    // User roles
+    private enum UserRole {
+        ADMIN, COURIER
+    }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -81,10 +87,11 @@ public class LoginController implements Initializable {
             return;
         }
 
-        // Authenticate user
-        if (authenticateUser(username)) {
+        // Authenticate user and get role
+        UserRole userRole = authenticateUser(username);
+        if (userRole != null) {
             showSuccess();
-            showSuccessPopup(); // Menampilkan pop-up success
+            showSuccessPopup(userRole); // Pass user role to success popup
 
             // Delay navigasi untuk memberikan waktu user melihat pop-up
             javafx.concurrent.Task<Void> delayTask = new javafx.concurrent.Task<Void>() {
@@ -96,7 +103,7 @@ public class LoginController implements Initializable {
 
                 @Override
                 protected void succeeded() {
-                    navigateToMainApplication();
+                    navigateToMainApplication(userRole);
                 }
             };
 
@@ -107,9 +114,14 @@ public class LoginController implements Initializable {
         }
     }
 
-    private boolean authenticateUser(String username) {
+    private UserRole authenticateUser(String username) {
         // Simple authentication - in real app, this would check against database
-        return VALID_USERNAME.equals(username);
+        if (ADMIN_USERNAME.equals(username)) {
+            return UserRole.ADMIN;
+        } else if (COURIER_USERNAME.equals(username)) {
+            return UserRole.COURIER;
+        }
+        return null; // Invalid credentials
     }
 
     private void showError(String message) {
@@ -127,8 +139,8 @@ public class LoginController implements Initializable {
         loginButton.setDisable(true);
     }
 
-    // Method baru untuk menampilkan pop-up success dengan custom design
-    private void showSuccessPopup() {
+    // Method untuk menampilkan pop-up success dengan pesan yang disesuaikan berdasarkan role
+    private void showSuccessPopup(UserRole userRole) {
         Alert alert = new Alert(AlertType.NONE);
         alert.setTitle("");
         alert.setHeaderText(null);
@@ -160,8 +172,18 @@ public class LoginController implements Initializable {
         );
         checkIcon.getChildren().add(checkMark);
 
-        // Text pesan
-        Label message = new Label("Successfully logged in.");
+        // Text pesan berdasarkan role
+        String welcomeMessage = "";
+        switch (userRole) {
+            case ADMIN:
+                welcomeMessage = "Welcome back, Admin!";
+                break;
+            case COURIER:
+                welcomeMessage = "Welcome back, Courier!";
+                break;
+        }
+
+        Label message = new Label(welcomeMessage);
         message.setStyle(
                 "-fx-font-size: 18; " +
                         "-fx-text-fill: #333333; " +
@@ -252,19 +274,34 @@ public class LoginController implements Initializable {
         new Thread(autoCloseTask).start();
     }
 
-    private void navigateToMainApplication() {
+    private void navigateToMainApplication(UserRole userRole) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/overview.fxml"));
+            String fxmlPath = "";
+            String windowTitle = "";
+
+            // Tentukan FXML file dan title berdasarkan role
+            switch (userRole) {
+                case ADMIN:
+                    fxmlPath = "/fxml/overview.fxml";
+                    windowTitle = "Delivora - Overview";
+                    break;
+                case COURIER:
+                    fxmlPath = "/fxml/dashboard.fxml";
+                    windowTitle = "Delivora - Courier Dashboard";
+                    break;
+            }
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent root = loader.load();
 
             Stage currentStage = (Stage) loginButton.getScene().getWindow();
             Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
-            double width = screenBounds.getWidth()*0.99;
-            double height = screenBounds.getHeight()*0.96;
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
 
-            Scene mainScene = new Scene(root, width,height);
+            Scene mainScene = new Scene(root, width, height);
             currentStage.setScene(mainScene);
-            currentStage.setTitle("Delivora - Overview");
+            currentStage.setTitle(windowTitle);
 
             // Add fade transition
             FadeTransition fadeTransition = new FadeTransition(Duration.millis(500), root);

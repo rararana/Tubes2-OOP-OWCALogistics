@@ -77,9 +77,6 @@ public class OverviewController implements Initializable {
     private HBox parcelMenuItem;
 
     @FXML
-    private HBox profileMenuItem;
-
-    @FXML
     private HBox settingsMenuItem;
 
     @FXML
@@ -146,7 +143,6 @@ public class OverviewController implements Initializable {
         addMenuHoverEffect(shipmentMenuItem);
         addMenuHoverEffect(courierMenuItem);
         addMenuHoverEffect(parcelMenuItem);
-        addMenuHoverEffect(profileMenuItem);
         addMenuHoverEffect(settingsMenuItem);
         addMenuHoverEffect(logoutMenuItem);
     }
@@ -267,12 +263,6 @@ public class OverviewController implements Initializable {
     private void handleParcelClick(MouseEvent event) {
         System.out.println("Parcel clicked");
         navigateToPage(event, "parcel.fxml");
-    }
-
-    @FXML
-    private void handleProfileClick(MouseEvent event) {
-        System.out.println("Profile clicked");
-        navigateToPage(event, "profile.fxml");
     }
 
     @FXML
