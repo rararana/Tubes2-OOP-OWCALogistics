@@ -117,7 +117,7 @@ public class ShipmentController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         setupTable();
         setupSidebarHoverEffects();
-        loadSampleData();
+        loadData();
         setupMenuHoverEffects();
         setupTableRowClickHandler();
     }
@@ -257,7 +257,7 @@ public class ShipmentController implements Initializable {
         addHoverEffectSafe(button, "unknown button");
     }
 
-    private void loadSampleData() {
+    private void loadData() {
         shipmentData = FXCollections.observableArrayList();
 
         // Add sample data
@@ -322,47 +322,6 @@ public class ShipmentController implements Initializable {
             e.printStackTrace();
             showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
         }
-    }
-
-    // Sidebar action handlers
-    @FXML
-    private void handleOverview() {
-        System.out.println("Overview clicked");
-        setActiveButton(overviewBtn);
-    }
-
-    @FXML
-    private void handleShipment() {
-        System.out.println("Shipment clicked");
-        setActiveButton(shipmentBtn);
-    }
-
-    @FXML
-    private void handleCourier() {
-        System.out.println("Courier clicked");
-        setActiveButton(courierBtn);
-    }
-
-    @FXML
-    private void handleParcel() {
-        System.out.println("Parcel clicked");
-        setActiveButton(parcelBtn);
-    }
-
-    @FXML
-    private void handleProfile() {
-        System.out.println("Profile clicked");
-    }
-
-    @FXML
-    private void handleSettings() {
-        System.out.println("Settings clicked");
-    }
-
-    @FXML
-    private void handleLogout() {
-        System.out.println("Logout clicked");
-        // Add logout logic here
     }
 
     // Filter action handlers
