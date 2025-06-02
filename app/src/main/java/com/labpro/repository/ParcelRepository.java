@@ -6,7 +6,7 @@ import java.io.IOException;
 
 public class ParcelRepository extends Repository<Parcel, Integer> {
     public ParcelRepository(){
-        super("app/data/parcel.json", Parcel.class);
+        super("data/parcel.json", Parcel.class);
     }
 
     @Override
