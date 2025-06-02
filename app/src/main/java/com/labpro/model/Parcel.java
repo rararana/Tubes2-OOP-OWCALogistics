@@ -1,10 +1,10 @@
 package com.labpro.model;
 
-import com.labpro.base.Identifiable;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import java.util.HashMap;
 import java.util.Map;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.labpro.base.Identifiable;
 
 public class Parcel implements Identifiable<Integer> {
     private Integer id;
@@ -37,21 +37,34 @@ public class Parcel implements Identifiable<Integer> {
     }
 
     public void setLength(double newL) { dimension.put("length", newL);}
+
     public void setWidth(double newW) { dimension.put("width", newW);}
+
     public void setHeight(double newH) { dimension.put("height", newH);}
+
     @JsonIgnore
-    public double getLength() { return dimension.get("length");}
+    public double getLength() {
+        return dimension != null ? dimension.getOrDefault("length", 0.0) : 0.0;
+    }
+
     @JsonIgnore
-    public double getWidth() { return dimension.get("width");}
+    public double getWidth() {
+        return dimension != null ? dimension.getOrDefault("width", 0.0) : 0.0;
+    }
+
     @JsonIgnore
-    public double getHeight() { return dimension.get("height");}
+    public double getHeight() {
+        return dimension != null ? dimension.getOrDefault("height", 0.0) : 0.0;
+    }
 
     public double getWeight() {
-        return weight;
+        return dimension.getOrDefault("weight", 0.0);
     }
+
     public void setWeight(double weight) {
         this.weight = weight;
     }
+
 
     public String getType() {
         return type;
