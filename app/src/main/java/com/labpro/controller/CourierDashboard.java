@@ -68,6 +68,7 @@ public class CourierDashboard implements Dashboard{
 
     public List<Parcel> getParcelsByCourierId() throws IOException {
         List<Shipment> allShipments = shipmentMgr.getAllShipments();
+        List<Parcel> allParcels = parcelMgr.getAllParcels();
         List<Parcel> parcels = new ArrayList<>();
         List<Integer> parcelsId = new ArrayList<>();
 
@@ -76,6 +77,13 @@ public class CourierDashboard implements Dashboard{
                 parcelsId.addAll(shipment.getParcels());
             }
         }
+        
+        for (Parcel parcel : allParcels){
+            if (parcelsId.contains(parcel.getID())){
+                parcels.add(parcel);
+            }
+        }
+
         return parcels;
     }
 
@@ -87,6 +95,7 @@ public class CourierDashboard implements Dashboard{
         Status expectedNextStatus = editedShipment.getRemainingStatus().peek();
         if (expectedNextStatus != null && expectedNextStatus.equals(newStatus)) {
             editedShipment.updateCurrStatus();
+            System.err.println("Update berhasil.");
         } else {
             System.out.println("Status update tidak valid. Harus sesuai urutan.");
         }

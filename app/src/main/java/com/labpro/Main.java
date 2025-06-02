@@ -1,22 +1,19 @@
 package com.labpro;
 
 import java.io.IOException;
-import java.time.LocalDate;
-import java.util.Map;
-import java.util.HashMap;
 import java.util.List;
 
-import com.labpro.enums.Gender;
+import com.labpro.controller.CourierDashboard;
+import com.labpro.controller.ShipmentSummary;
+import com.labpro.enums.Status;
 import com.labpro.model.Courier;
-import com.labpro.model.DomesticShipment;
 import com.labpro.model.Parcel;
 import com.labpro.model.Shipment;
-import com.labpro.model.InternationalShipment;
 import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
-import com.labpro.service.ParcelManager;
-import com.labpro.service.ShipmentManager;
+
+
 
 
 public class Main {
@@ -61,42 +58,42 @@ public class Main {
     // how to run:
     // /usr/bin/env /usr/lib/jvm/java-17-openjdk-amd64/bin/java @/tmp/cp_1pdka5rvf68ptge25ahrbnpia.argfile com.labpro.Main 
     public static void main(String[] args) {
-        try {
-            // Repositories
-            ParcelRepository parcelRepo = new ParcelRepository();
-            CourierRepository courierRepo = new CourierRepository();
-            ShipmentRepository shipmentRepo = new ShipmentRepository();
+        // try {
+        //     // Repositories
+        //     ParcelRepository parcelRepo = new ParcelRepository();
+        //     CourierRepository courierRepo = new CourierRepository();
+        //     ShipmentRepository shipmentRepo = new ShipmentRepository();
 
-            // Managers
-            ShipmentManager shipmentManager = new ShipmentManager();
-            ParcelManager parcelManager = new ParcelManager();
+        //     // Managers
+        //     ShipmentManager shipmentManager = new ShipmentManager();
+        //     ParcelManager parcelManager = new ParcelManager();
 
-            // ====================== Print Existing Data ======================
-            System.out.println("== Current Parcels ==");
-            parcelRepo.findAll().forEach(System.out::println);
-            System.out.println("===============================");
+        //     // ====================== Print Existing Data ======================
+        //     System.out.println("== Current Parcels ==");
+        //     parcelRepo.findAll().forEach(System.out::println);
+        //     System.out.println("===============================");
 
-            System.out.println("\n== Current Couriers ==");
-            courierRepo.findAll().forEach(System.out::println);
-            System.out.println("===============================");
+        //     System.out.println("\n== Current Couriers ==");
+        //     courierRepo.findAll().forEach(System.out::println);
+        //     System.out.println("===============================");
 
-            System.out.println("\n== Current Shipments ==");
-            List<Shipment> shipments = shipmentRepo.findAll();
-            for (Shipment s : shipments) {
-                System.out.println(s.getClass().toString());
-                System.out.println(s);
-                System.out.print("Log: ");
-                s.getLogs().forEach((key,val) -> System.out.println(key.toString() +"-" + val.toString()));
-                if (s instanceof InternationalShipment) {
-                    System.out.println("Tax code: " + ((InternationalShipment) s).getCustomsInfo().getTaxCode());
-                    System.out.print("Doc path: " + ((InternationalShipment) s).getCustomsInfo().getDocumentPath());
-                    System.out.println();
-                }
-                System.out.println();
+        //     System.out.println("\n== Current Shipments ==");
+        //     List<Shipment> shipments = shipmentRepo.findAll();
+        //     for (Shipment s : shipments) {
+        //         System.out.println(s.getClass().toString());
+        //         System.out.println(s);
+        //         System.out.print("Log: ");
+        //         s.getLogs().forEach((key,val) -> System.out.println(key.toString() +"-" + val.toString()));
+        //         if (s instanceof InternationalShipment) {
+        //             System.out.println("Tax code: " + ((InternationalShipment) s).getCustomsInfo().getTaxCode());
+        //             System.out.print("Doc path: " + ((InternationalShipment) s).getCustomsInfo().getDocumentPath());
+        //             System.out.println();
+        //         }
+        //         System.out.println();
 
-            }
+        //     }
 
-            System.out.println("===============================");
+        //     System.out.println("===============================");
 
 //            // ====================== Add Sample Parcel ======================
 //            Parcel newParcel = new Parcel();
@@ -132,8 +129,69 @@ public class Main {
 //            System.out.println("\n== Parcels in Shipment ID: " + shipment.getID() + " ==");
 //            parcelManager.printParcelsForShipment(shipment.getIDParcels());
 
+        // } catch (IOException e) {
+        //     System.out.println("IO Error: " + e.getMessage());
+        // }
+
+        try {
+            ParcelRepository parcelRepo = new ParcelRepository();
+            CourierRepository courierRepo = new CourierRepository();
+            ShipmentRepository shipmentRepo = new ShipmentRepository();
+
+            System.out.println(System.getProperty("user.dir"));
+
+            List<Parcel> parcels = parcelRepo.findAll();
+            parcels.forEach(System.out::println);
+
+            System.out.println("===============================");
+
+            List<Shipment> shipments = shipmentRepo.findAll();
+            for (Shipment s : shipments) {
+                System.out.println(s.getClass().toString());
+                System.out.println(s);
+                System.out.print("Log: ");
+                s.getLogs().forEach((key,val) -> System.out.println(key.toString() +"-" + val.toString()));
+                System.out.println();
+
+            }
+
+            System.out.println("===============================");
+
+            List<Courier> couriers = courierRepo.findAll();
+            couriers.forEach(System.out::println);
+
+            // add
+            // courierRepo.addItem(new Courier("Kelompok OOPS", Gender.Woman, "images/couriers/courier11.jpg", LocalDate.of(2005, 6, 8)));
+
+            // Setup dummy courierId (ganti sesuai data real di repository-mu)
+            int testCourierId = 1;
+
+            // Buat instance dashboard
+            CourierDashboard dashboard = new CourierDashboard(testCourierId);
+
+            // Print shipment summaries
+            System.out.println("== Summary of Shipments ==");
+            for (ShipmentSummary summary : dashboard.getSummaryByCourierId(testCourierId)) {
+                System.out.println(
+                    "ID: " + summary.getId() +
+                    ", Receiver: " + summary.getReceiverName() +
+                    ", Destination: " + summary.getDestination() +
+                    ", Status: " + summary.getStatus()
+                );
+            }
+
+            // Print parcels
+            System.out.println("\n== Parcels of Courier ==");
+            for (Parcel p : dashboard.getParcelsByCourierId()) {
+                System.out.println(p);
+            }
+
+            // Coba update status (misal shipmentId = 1 dan parcelId = 1)
+            System.out.println("\n== Try Update Shipment Status ==");
+            dashboard.handleSave(Status.WaitingCourier, 1, 1); // pastikan status ini benar urutannya
+
         } catch (IOException e) {
-            System.out.println("IO Error: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 }
