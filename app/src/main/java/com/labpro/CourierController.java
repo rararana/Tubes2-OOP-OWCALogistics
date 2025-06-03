@@ -85,7 +85,7 @@ public class CourierController implements Initializable {
     private List<Courier> allCouriers; // Store all courier data
     private int currentPage = 1;
     private int totalPages = 1;
-    private final int itemsPerPage = 6;
+    private final int itemsPerPage = 5;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -158,6 +158,19 @@ public class CourierController implements Initializable {
         photoColumn.setCellValueFactory(new PropertyValueFactory<>("photo"));
         photoColumn.setCellFactory(column -> new TableCell<Courier, String>() {
             private final ImageView imageView = new ImageView();
+            private final Button imageButton = new Button();
+
+            {
+                // Setup button styling
+                imageButton.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
+                imageButton.setOnAction(event -> {
+                    // Get courier data dari current row
+                    Courier courier = getTableView().getItems().get(getIndex());
+                    if (courier != null && courier.getPhoto() != null) {
+                        showFullImage(courier.getPhoto(), courier.getCourierName());
+                    }
+                });
+            }
 
             @Override
             protected void updateItem(String photoPath, boolean empty) {
@@ -167,32 +180,34 @@ public class CourierController implements Initializable {
                     setGraphic(null);
                 } else {
                     try {
-                        // Resolve correct path
                         String actualPath = resolveImagePath(photoPath);
-                        System.out.println("Loading image from: " + actualPath); // Debug
-
                         File imageFile = new File(actualPath);
+
                         if (imageFile.exists()) {
                             Image image = new Image(imageFile.toURI().toString());
                             imageView.setImage(image);
-
-                            // Set ukuran image
                             imageView.setFitWidth(50);
                             imageView.setFitHeight(50);
                             imageView.setPreserveRatio(true);
                             imageView.setSmooth(true);
 
-                            setGraphic(imageView);
+                            // Set image ke button
+                            imageButton.setGraphic(imageView);
+                            imageButton.setPrefSize(55, 55);
+
+                            // Tooltip untuk user guidance
+                            Tooltip tooltip = new Tooltip("Click to view full image");
+                            Tooltip.install(imageButton, tooltip);
+
+                            setGraphic(imageButton);
                         } else {
-                            System.out.println("Image file not found: " + actualPath); // Debug
                             Label noImageLabel = new Label("No Image");
-                            noImageLabel.setStyle("-fx-text-fill: gray; -fx-font-size: 10px;");
+                            noImageLabel.setStyle("-fx-text-fill: gray;");
                             setGraphic(noImageLabel);
                         }
                     } catch (Exception e) {
-                        System.err.println("Error loading image: " + e.getMessage());
                         Label errorLabel = new Label("Error");
-                        errorLabel.setStyle("-fx-text-fill: red; -fx-font-size: 10px;");
+                        errorLabel.setStyle("-fx-text-fill: red;");
                         setGraphic(errorLabel);
                     }
                 }
@@ -249,6 +264,63 @@ public class CourierController implements Initializable {
 
         courierData = FXCollections.observableArrayList();
         courierTable.setItems(courierData);
+    }
+
+    private void showFullImage(String photoPath, String courierName) {
+        if (photoPath == null || photoPath.isEmpty()) {
+            showError("No Image", "No image available for this courier.");
+            return;
+        }
+
+        try {
+            String actualPath = resolveImagePath(photoPath);
+            File imageFile = new File(actualPath);
+
+            if (!imageFile.exists()) {
+                showError("Image Not Found", "Image file not found: " + actualPath);
+                return;
+            }
+
+            Image image = new Image(imageFile.toURI().toString());
+            ImageView fullImageView = new ImageView(image);
+
+            // Calculate optimal size
+            double maxWidth = 600;
+            double maxHeight = 500;
+
+            if (image.getWidth() > maxWidth || image.getHeight() > maxHeight) {
+                fullImageView.setFitWidth(maxWidth);
+                fullImageView.setFitHeight(maxHeight);
+                fullImageView.setPreserveRatio(true);
+            }
+
+            fullImageView.setSmooth(true);
+
+            // Create dialog
+            Dialog<Void> dialog = new Dialog<>();
+            dialog.setTitle("Courier Photo - " + courierName);
+            dialog.setHeaderText(null);
+
+            // Add image to scroll pane for large images
+            ScrollPane scrollPane = new ScrollPane();
+            scrollPane.setContent(fullImageView);
+            scrollPane.setFitToWidth(true);
+            scrollPane.setFitToHeight(true);
+            scrollPane.setPrefSize(Math.min(image.getWidth() + 20, maxWidth + 20),
+                    Math.min(image.getHeight() + 20, maxHeight + 20));
+
+            dialog.getDialogPane().setContent(scrollPane);
+            dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+
+            // Style the dialog
+            dialog.getDialogPane().setStyle("-fx-padding: 10;");
+
+            dialog.showAndWait();
+
+        } catch (Exception e) {
+            System.err.println("Error showing full image: " + e.getMessage());
+            showError("Error", "Cannot display image: " + e.getMessage());
+        }
     }
 
     private void loadData() {
