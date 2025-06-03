@@ -331,18 +331,7 @@ public class CourierController implements Initializable {
             allCouriers = new ArrayList<>();
 
             for (com.labpro.model.Courier repoCourier : repoCouriers) {
-                // Create UI Courier object
-                Courier uiCourier = new Courier(
-                        repoCourier.getCourierName(),
-                        repoCourier.getGender(),
-                        repoCourier.getPhoto(), // path ke image file
-                        repoCourier.getBirthDate()
-                );
-
-                // Set ID jika ada
-                uiCourier.setID(repoCourier.getID());
-
-                allCouriers.add(uiCourier);
+                allCouriers.add(repoCourier);
             }
 
             System.out.println("Loaded " + allCouriers.size() + " couriers");
