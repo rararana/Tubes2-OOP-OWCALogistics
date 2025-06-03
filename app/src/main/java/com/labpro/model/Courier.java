@@ -24,6 +24,13 @@ public class Courier implements Identifiable<Integer> {
         
     }
 
+    public Courier(Courier other) {
+        this.courierName = other.courierName;
+        this.gender = other.gender;
+        this.photo = other.photo;
+        this.birthDate = other.birthDate;
+    }
+
     @Override
     public void setID(Integer newID){ this.id = newID;}
 

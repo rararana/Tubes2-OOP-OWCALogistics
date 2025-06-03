@@ -1,5 +1,16 @@
 package com.labpro;
 
+import java.io.File;
+import java.io.IOException;
+import java.net.URL;
+import java.time.LocalDate;
+import java.util.ResourceBundle;
+
+import com.labpro.enums.Gender;
+import com.labpro.model.Courier;
+import com.labpro.service.CourierManager;
+import com.labpro.service.SessionManager;
+
 import javafx.animation.FadeTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -10,7 +21,12 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -20,22 +36,13 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-import java.io.File;
-import java.io.IOException;
-import java.net.URL;
-import java.time.LocalDate;
-import java.util.ResourceBundle;
-
 public class ProfileController implements Initializable {
-
-    @FXML
-    private TextField usernameField;
 
     @FXML
     private TextField nameField;
 
     @FXML
-    private ComboBox<String> genderComboBox;
+    private ComboBox<Gender> genderComboBox;
 
     @FXML
     private DatePicker birthDatePicker;
@@ -75,11 +82,8 @@ public class ProfileController implements Initializable {
     private HBox logoutMenuItem;
 
     // Sample user data - in real app, this would come from database
-    private String currentUsername = "Lorem Ipsum";
-    private String currentName = "";
-    private String currentGender = "Lorem Ipsum";
-    private LocalDate currentBirthDate = null;
-    private String currentProfileImagePath = null;
+    private Courier currentCourier = SessionManager.getInstance().getCurrentUser().getCourier();
+    private CourierManager courierMgr = new CourierManager();
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -120,31 +124,30 @@ public class ProfileController implements Initializable {
     }
 
     private void setupGenderComboBox() {
-        ObservableList<String> genderOptions = FXCollections.observableArrayList(
-                "Male", "Female"
+        ObservableList<Gender> genderOptions = FXCollections.observableArrayList(
+                Gender.Man, Gender.Woman
         );
         genderComboBox.setItems(genderOptions);
     }
 
     private void loadUserData() {
         // Load current user data into form fields
-        usernameField.setText(currentUsername);
-        nameField.setText(currentName);
+        nameField.setText(currentCourier.getCourierName());
 
-        if (currentGender != null && !currentGender.equals("Lorem Ipsum")) {
-            genderComboBox.setValue(currentGender);
+        if (currentCourier.getGender() != null) {
+            genderComboBox.setValue(currentCourier.getGender());
         }
 
-        if (currentBirthDate != null) {
-            birthDatePicker.setValue(currentBirthDate);
+        if (currentCourier.getBirthDate() != null) {
+            birthDatePicker.setValue(currentCourier.getBirthDate());
         }
     }
 
     private void setupProfileImage() {
         // Set default profile image or load existing one
-        if (currentProfileImagePath != null) {
+        if (currentCourier.getPhoto() != null) {
             try {
-                Image image = new Image("file:" + currentProfileImagePath);
+                Image image = new Image("file:" + currentCourier.getPhoto());
                 profileImageView.setImage(image);
             } catch (Exception e) {
                 setDefaultProfileImage();
@@ -178,7 +181,9 @@ public class ProfileController implements Initializable {
             try {
                 Image image = new Image(file.toURI().toString());
                 profileImageView.setImage(image);
-                currentProfileImagePath = file.getAbsolutePath();
+                Courier c = new Courier(currentCourier);
+                c.setPhoto(file.getAbsolutePath());
+                courierMgr.updateCourier(c);
             } catch (Exception e) {
                 showAlert("Error", "Failed to load the selected image.", Alert.AlertType.ERROR);
             }
@@ -186,14 +191,14 @@ public class ProfileController implements Initializable {
     }
 
     @FXML
-    private void handleSaveChanges(ActionEvent event) {
+    private void handleSaveChanges(ActionEvent event) throws IOException {
         // Validate form data
         if (validateForm()) {
             // Save the changes
-            currentUsername = usernameField.getText().trim();
-            currentName = nameField.getText().trim();
-            currentGender = genderComboBox.getValue();
-            currentBirthDate = birthDatePicker.getValue();
+            currentCourier.setCourierName(nameField.getText().trim());
+            currentCourier.setGender(genderComboBox.getValue());
+            currentCourier.setBirthDate(birthDatePicker.getValue());
+            courierMgr.updateCourier(currentCourier);
 
             // In a real application, you would save this data to a database
             saveUserData();
@@ -205,11 +210,6 @@ public class ProfileController implements Initializable {
 
     private boolean validateForm() {
         StringBuilder errors = new StringBuilder();
-
-        // Validate username
-        if (usernameField.getText() == null || usernameField.getText().trim().isEmpty()) {
-            errors.append("Username is required.\n");
-        }
 
         // Validate name
         if (nameField.getText() == null || nameField.getText().trim().isEmpty()) {
@@ -240,11 +240,10 @@ public class ProfileController implements Initializable {
         // This method would typically interact with a database or API
         // For now, we'll just print the data to console
         System.out.println("Saving user data:");
-        System.out.println("Username: " + currentUsername);
-        System.out.println("Name: " + currentName);
-        System.out.println("Gender: " + currentGender);
-        System.out.println("Birth Date: " + currentBirthDate);
-        System.out.println("Profile Image Path: " + currentProfileImagePath);
+        System.out.println("Name: " + currentCourier.getCourierName());
+        System.out.println("Gender: " + currentCourier.getGender());
+        System.out.println("Birth Date: " + currentCourier.getBirthDate());
+        System.out.println("Profile Image Path: " + currentCourier.getPhoto());
     }
 
     private void showError(String title, String message) {
@@ -357,57 +356,36 @@ public class ProfileController implements Initializable {
     }
 
     // Getter methods for accessing current user data
-    public String getCurrentUsername() {
-        return currentUsername;
-    }
-
-    public String getCurrentName() {
-        return currentName;
-    }
-
-    public String getCurrentGender() {
-        return currentGender;
-    }
 
     public LocalDate getCurrentBirthDate() {
-        return currentBirthDate;
+        return currentCourier.getBirthDate();
     }
 
     public String getCurrentProfileImagePath() {
-        return currentProfileImagePath;
+        return currentCourier.getPhoto();
     }
 
     // Setter methods for initializing user data from external sources
-    public void setCurrentUsername(String username) {
-        this.currentUsername = username;
-        if (usernameField != null) {
-            usernameField.setText(username);
-        }
-    }
 
-    public void setCurrentName(String name) {
-        this.currentName = name;
+    public void setCurrentName() {
         if (nameField != null) {
-            nameField.setText(name);
+            nameField.setText(currentCourier.getCourierName());
         }
     }
 
-    public void setCurrentGender(String gender) {
-        this.currentGender = gender;
+    public void setCurrentGender() {
         if (genderComboBox != null) {
-            genderComboBox.setValue(gender);
+            genderComboBox.setValue(currentCourier.getGender());
         }
     }
 
-    public void setCurrentBirthDate(LocalDate birthDate) {
-        this.currentBirthDate = birthDate;
+    public void setCurrentBirthDate() {
         if (birthDatePicker != null) {
-            birthDatePicker.setValue(birthDate);
+            birthDatePicker.setValue(currentCourier.getBirthDate());
         }
     }
 
-    public void setCurrentProfileImagePath(String imagePath) {
-        this.currentProfileImagePath = imagePath;
+    public void setCurrentProfileImagePath() {
         setupProfileImage();
     }
 }

@@ -1,13 +1,12 @@
 package com.labpro.repository;
 
-import com.labpro.model.Shipment;
-
 import java.io.IOException;
-import java.util.List;
+
+import com.labpro.model.Shipment;
 
 public class ShipmentRepository extends Repository<Shipment, Integer> {
     public ShipmentRepository(){
-        super("app/data/shipment.json", Shipment.class);
+        super("data/shipment.json", Shipment.class);
     }
 
     @Override

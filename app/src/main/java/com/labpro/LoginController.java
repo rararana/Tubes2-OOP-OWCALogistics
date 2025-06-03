@@ -1,5 +1,13 @@
 package com.labpro;
 
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+import com.labpro.enums.Role;
+import com.labpro.service.Authentication;
+import com.labpro.service.SessionManager;
+
 import javafx.animation.FadeTransition;
 import javafx.animation.ScaleTransition;
 import javafx.fxml.FXML;
@@ -8,14 +16,18 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.DialogPane;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-import java.net.URL;
-import java.util.ResourceBundle;
 
 public class LoginController implements Initializable {
 
@@ -23,14 +35,8 @@ public class LoginController implements Initializable {
     @FXML private Button loginButton;
     @FXML private Label errorLabel;
 
-    // User credentials and roles
-    private static final String ADMIN_USERNAME = "admin";
-    private static final String COURIER_USERNAME = "courier";
+    private Authentication auth = new Authentication();
 
-    // User roles
-    private enum UserRole {
-        ADMIN, COURIER
-    }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -87,8 +93,22 @@ public class LoginController implements Initializable {
             return;
         }
 
-        // Authenticate user and get role
-        UserRole userRole = authenticateUser(username);
+        try {
+            auth.login(username);                                   
+        } catch (IOException ex) {
+            Alert alert = new Alert(AlertType.NONE);
+            alert.setHeaderText("Error reading user data");
+            alert.show();
+            return;
+        }
+
+        if (!SessionManager.getInstance().isLoggedIn()) {                   
+            showError("Invalid username");                                 
+            usernameField.clear();
+            return;
+        }
+
+        Role userRole = SessionManager.getInstance().getCurrentUser().getRole();
         if (userRole != null) {
             showSuccess();
             showSuccessPopup(userRole); // Pass user role to success popup
@@ -114,16 +134,6 @@ public class LoginController implements Initializable {
         }
     }
 
-    private UserRole authenticateUser(String username) {
-        // Simple authentication - in real app, this would check against database
-        if (ADMIN_USERNAME.equals(username)) {
-            return UserRole.ADMIN;
-        } else if (COURIER_USERNAME.equals(username)) {
-            return UserRole.COURIER;
-        }
-        return null; // Invalid credentials
-    }
-
     private void showError(String message) {
         errorLabel.setText(message);
         errorLabel.setVisible(true);
@@ -140,7 +150,7 @@ public class LoginController implements Initializable {
     }
 
     // Method untuk menampilkan pop-up success dengan pesan yang disesuaikan berdasarkan role
-    private void showSuccessPopup(UserRole userRole) {
+    private void showSuccessPopup(Role userRole) {
         Alert alert = new Alert(AlertType.NONE);
         alert.setTitle("");
         alert.setHeaderText(null);
@@ -175,10 +185,10 @@ public class LoginController implements Initializable {
         // Text pesan berdasarkan role
         String welcomeMessage = "";
         switch (userRole) {
-            case ADMIN:
+            case Admin:
                 welcomeMessage = "Welcome back, Admin!";
                 break;
-            case COURIER:
+            case Courier:
                 welcomeMessage = "Welcome back, Courier!";
                 break;
         }
@@ -274,18 +284,18 @@ public class LoginController implements Initializable {
         new Thread(autoCloseTask).start();
     }
 
-    private void navigateToMainApplication(UserRole userRole) {
+    private void navigateToMainApplication(Role userRole) {
         try {
             String fxmlPath = "";
             String windowTitle = "";
 
             // Tentukan FXML file dan title berdasarkan role
             switch (userRole) {
-                case ADMIN:
+                case Admin:
                     fxmlPath = "/fxml/overview.fxml";
                     windowTitle = "Delivora - Overview";
                     break;
-                case COURIER:
+                case Courier:
                     fxmlPath = "/fxml/dashboard.fxml";
                     windowTitle = "Delivora - Courier Dashboard";
                     break;

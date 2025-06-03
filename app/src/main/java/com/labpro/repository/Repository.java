@@ -1,14 +1,15 @@
 package com.labpro.repository;
 
-import com.labpro.base.Identifiable;
-import com.labpro.util.DataStore;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-
+import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import com.labpro.base.Identifiable;
+import com.labpro.util.DataStore;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class Repository<T extends Identifiable<ID>, ID> {
     protected final Class<T> type;
@@ -17,6 +18,7 @@ public class Repository<T extends Identifiable<ID>, ID> {
 
     public Repository(String filePath, Class<T> type) {
         this.dataStore = new DataStore(filePath);
+        System.out.println("Loading courier data from: " + new File("data/couriers.json").getAbsolutePath());
         this.type = type;
     }
 
