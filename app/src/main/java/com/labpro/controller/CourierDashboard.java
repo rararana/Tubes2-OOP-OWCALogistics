@@ -34,63 +34,63 @@ public class CourierDashboard implements Dashboard{
     }
 
     public String getCurrentUserName(){
-        return getCurrentUser().getUsername();
+        return getCurrentUser().getCourier().getCourierName();
     }
 
     public Role getCurrentUserRole(){
         return getCurrentUser().getRole();
     }
 
-    public ObservableList<ShipmentSummary> getSummaryByCourierId(int courierId) throws IOException {
-        List<Shipment> shipmentsOfCourier = getShipmentsByCourierId();
+    public ObservableList<ShipmentSummary> getSummaryByCourierId() {
         List<ShipmentSummary> summaryRows = new ArrayList<>();
-
+        List<Shipment> shipmentsOfCourier = getShipmentsByCourierId();
         for (Shipment shipment : shipmentsOfCourier) {
-            if (shipment.getIdc() == courierId) {
-                summaryRows.add(new ShipmentSummary(shipment.getID(), shipment.getReceiverName(), shipment.getDestination(), shipment.getCurrStatus().toString()
-                ));
-            }
+            summaryRows.add(new ShipmentSummary(shipment.getID(), shipment.getReceiverName(), shipment.getDestination(), shipment.getCurrStatus())
+            );
         }
-
         return FXCollections.observableArrayList(summaryRows);
     }
 
-    public List<Shipment> getShipmentsByCourierId() throws IOException {
-        List<Shipment> allShipments = shipmentMgr.getAllShipments();
+    public List<Shipment> getShipmentsByCourierId() {
         List<Shipment> shipments = new ArrayList<>();
-        for (Shipment shipment : allShipments) {
-            if (shipment.getIdc() == courierId) {
-                shipments.add(shipment);
+        try {
+            List<Shipment> allShipments = shipmentMgr.getAllShipments();
+            for (Shipment shipment : allShipments) {
+                if (shipment.getIdc() == courierId) {
+                    shipments.add(shipment);
+                }
             }
+        } catch (IOException e) {
+            e.printStackTrace();
         }
         return shipments;
     }
 
-    public List<Parcel> getParcelsByCourierId() throws IOException {
-        List<Shipment> allShipments = shipmentMgr.getAllShipments();
-        List<Parcel> allParcels = parcelMgr.getAllParcels();
-        List<Parcel> parcels = new ArrayList<>();
-        List<Integer> parcelsId = new ArrayList<>();
 
-        for (Shipment shipment : allShipments) {
-            if (shipment.getIdc() == courierId) {
-                parcelsId.addAll(shipment.getParcels());
-            }
-        }
+    // public List<Parcel> getParcelsByCourierId() {
+    //     List<Shipment> allShipments = shipmentMgr.getAllShipments();
+    //     List<Parcel> allParcels = parcelMgr.getAllParcels();
+    //     List<Parcel> parcels = new ArrayList<>();
+    //     List<Integer> parcelsId = new ArrayList<>();
+
+    //     for (Shipment shipment : allShipments) {
+    //         if (shipment.getIdc() == courierId) {
+    //             parcelsId.addAll(shipment.getParcels());
+    //         }
+    //     }
         
-        for (Parcel parcel : allParcels){
-            if (parcelsId.contains(parcel.getID())){
-                parcels.add(parcel);
-            }
-        }
+    //     for (Parcel parcel : allParcels){
+    //         if (parcelsId.contains(parcel.getID())){
+    //             parcels.add(parcel);
+    //         }
+    //     }
 
-        return parcels;
-    }
+    //     return parcels;
+    // }
 
-    public void handleSave(Status newStatus, int parcelId, int shipmentId) throws IOException {
+    public void handleSave(Status newStatus, int parcelId, int shipmentId) {
         Parcel editedParcel = parcelMgr.getParcelById(parcelId);
         if (editedParcel == null) return;
-
         Shipment editedShipment = shipmentMgr.getShipmentByID(shipmentId);
         Status expectedNextStatus = editedShipment.getRemainingStatus().peek();
         if (expectedNextStatus != null && expectedNextStatus.equals(newStatus)) {

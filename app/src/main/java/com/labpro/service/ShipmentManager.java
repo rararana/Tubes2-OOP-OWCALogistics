@@ -1,14 +1,12 @@
 package com.labpro.service;
 
-import com.labpro.model.Shipment;
-import com.labpro.model.Parcel;
-import com.labpro.model.SearchCriteria;
-import com.labpro.repository.ParcelRepository;
-import com.labpro.repository.ShipmentRepository;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import com.labpro.model.SearchCriteria;
+import com.labpro.model.Shipment;
+import com.labpro.repository.ShipmentRepository;
 
 public class ShipmentManager {
     private final ShipmentRepository repository;
@@ -35,8 +33,13 @@ public class ShipmentManager {
         return false;
     }
 
-    public Shipment getShipmentByID(int id) throws IOException {
-        return repository.findByID(id);
+    public Shipment getShipmentByID(int id) {
+        Shipment s = null;
+        try {
+            s = repository.findByID(id); 
+        } catch (Exception e) {
+        }
+        return s;
     }
 
     public List<Shipment> getAllShipments() throws IOException {
@@ -97,5 +100,21 @@ public class ShipmentManager {
         } catch (IOException e) {
             System.out.println("Error retrieving shipments: " + e.getMessage());
         }
+    }
+
+    public boolean updateShipment(Shipment shipment) {
+        try {
+            List<Shipment> all = repository.findAll();
+            for (int i = 0; i < all.size(); i++) {
+                if (all.get(i).getID().equals(shipment.getID())) {
+                    all.set(i, shipment);
+                    repository.saveAll(all);
+                    return true;
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 }
