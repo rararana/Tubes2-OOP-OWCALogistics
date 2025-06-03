@@ -279,15 +279,10 @@ public class ShipmentController implements Initializable {
     private void loadData() {
         try {
             ShipmentRepository shipmentRepo = new ShipmentRepository();
-
-            // SOLUSI: Langsung ambil data dari repository tanpa menambahkan ulang
             ObservableList<com.labpro.model.Shipment> repoShipments = shipmentRepo.findAll();
 
-            // Clear existing data
             allShipments = new ArrayList<>();
 
-            // PERBAIKAN: Tidak perlu membuat repository baru dan addItem
-            // Langsung copy data dari repository yang sudah ada
             for (com.labpro.model.Shipment repoShipment : repoShipments) {
                 allShipments.add(repoShipment);
             }
