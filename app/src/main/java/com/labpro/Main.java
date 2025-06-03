@@ -3,23 +3,11 @@ package com.labpro;
 import java.io.IOException;
 import java.util.List;
 
-import com.labpro.controller.CourierDashboard;
-import com.labpro.controller.ShipmentSummary;
-import com.labpro.enums.Status;
 import com.labpro.model.Courier;
-import com.labpro.model.Parcel;
-import com.labpro.model.Shipment;
+import com.labpro.model.User;
 import com.labpro.repository.CourierRepository;
-import com.labpro.repository.ParcelRepository;
-import com.labpro.repository.ShipmentRepository;
-import javafx.beans.Observable;
-import javafx.collections.ObservableList;
-import com.labpro.service.ParcelManager;
-import com.labpro.service.ShipmentManager;
-
-import java.io.IOException;
-import java.time.LocalDate;
-import java.util.List;
+import com.labpro.service.Authentication;
+import com.labpro.service.SessionManager;
 
 public class Main {
     // public static void main(String[] args) throws IOException {
@@ -63,6 +51,45 @@ public class Main {
     // how to run:
     // /usr/bin/env /usr/lib/jvm/java-17-openjdk-amd64/bin/java @/tmp/cp_1pdka5rvf68ptge25ahrbnpia.argfile com.labpro.Main 
     public static void main(String[] args) {
+        try {
+            Authentication auth = new Authentication();
+
+            // 1. Coba login sebagai admin
+            System.out.println("=== TEST: Login sebagai admin ===");
+            auth.login(Authentication.adminUsername);
+            System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
+            User current = SessionManager.getInstance().getCurrentUser();
+            System.out.println("User saat ini: " + (current != null ? current.getUsername() + " (" + current.getRole() + ")" : "null"));
+
+            // 2. Logout admin
+            System.out.println("\n=== TEST: Logout admin ===");
+            auth.logout();
+            System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
+
+            // 3. Ambil salah satu courier dari repository untuk di-test login
+            CourierRepository courierRepo = new CourierRepository();
+            List<Courier> allCouriers = courierRepo.findAll();
+            if (!allCouriers.isEmpty()) {
+                String courierName = allCouriers.get(0).getCourierName();
+
+                // 4. Coba login sebagai courier
+                System.out.println("\n=== TEST: Login sebagai courier \"" + courierName + "\" ===");
+                auth.login(courierName);
+                System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
+                current = SessionManager.getInstance().getCurrentUser();
+                System.out.println("User saat ini: " + (current != null ? current.getUsername() + " (" + current.getRole() + ")" : "null"));
+
+                // 5. Logout courier
+                System.out.println("\n=== TEST: Logout courier ===");
+                auth.logout();
+                System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
+            } else {
+                System.err.println("Repository courier kosong. Tambahkan data courier terlebih dahulu untuk menguji login courier.");
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         // try {
         //     // Repositories
         //     ParcelRepository parcelRepo = new ParcelRepository();
@@ -138,65 +165,65 @@ public class Main {
         //     System.out.println("IO Error: " + e.getMessage());
         // }
 
-        try {
-            ParcelRepository parcelRepo = new ParcelRepository();
-            CourierRepository courierRepo = new CourierRepository();
-            ShipmentRepository shipmentRepo = new ShipmentRepository();
+        // try {
+        //     ParcelRepository parcelRepo = new ParcelRepository();
+        //     CourierRepository courierRepo = new CourierRepository();
+        //     ShipmentRepository shipmentRepo = new ShipmentRepository();
 
-            System.out.println(System.getProperty("user.dir"));
+        //     System.out.println(System.getProperty("user.dir"));
 
-            List<Parcel> parcels = parcelRepo.findAll();
-            parcels.forEach(System.out::println);
+        //     List<Parcel> parcels = parcelRepo.findAll();
+        //     parcels.forEach(System.out::println);
 
-            System.out.println("===============================");
+        //     System.out.println("===============================");
 
-            List<Shipment> shipments = shipmentRepo.findAll();
-            for (Shipment s : shipments) {
-                System.out.println(s.getClass().toString());
-                System.out.println(s);
-                System.out.print("Log: ");
-                s.getLogs().forEach((key,val) -> System.out.println(key.toString() +"-" + val.toString()));
-                System.out.println();
+        //     List<Shipment> shipments = shipmentRepo.findAll();
+        //     for (Shipment s : shipments) {
+        //         System.out.println(s.getClass().toString());
+        //         System.out.println(s);
+        //         System.out.print("Log: ");
+        //         s.getLogs().forEach((key,val) -> System.out.println(key.toString() +"-" + val.toString()));
+        //         System.out.println();
 
-            }
+        //     }
 
-            System.out.println("===============================");
+        //     System.out.println("===============================");
 
-            List<Courier> couriers = courierRepo.findAll();
-            couriers.forEach(System.out::println);
+        //     List<Courier> couriers = courierRepo.findAll();
+        //     couriers.forEach(System.out::println);
 
-            // add
-            // courierRepo.addItem(new Courier("Kelompok OOPS", Gender.Woman, "images/couriers/courier11.jpg", LocalDate.of(2005, 6, 8)));
+        //     // add
+        //     // courierRepo.addItem(new Courier("Kelompok OOPS", Gender.Woman, "images/couriers/courier11.jpg", LocalDate.of(2005, 6, 8)));
 
-            // Setup dummy courierId (ganti sesuai data real di repository-mu)
-            int testCourierId = 1;
+        //     // Setup dummy courierId (ganti sesuai data real di repository-mu)
+        //     int testCourierId = 1;
 
-            // Buat instance dashboard
-            CourierDashboard dashboard = new CourierDashboard(testCourierId);
+        //     // Buat instance dashboard
+        //     CourierDashboard dashboard = new CourierDashboard(testCourierId);
 
-            // Print shipment summaries
-            System.out.println("== Summary of Shipments ==");
-            for (ShipmentSummary summary : dashboard.getSummaryByCourierId(testCourierId)) {
-                System.out.println(
-                    "ID: " + summary.getId() +
-                    ", Receiver: " + summary.getReceiverName() +
-                    ", Destination: " + summary.getDestination() +
-                    ", Status: " + summary.getStatus()
-                );
-            }
+        //     // Print shipment summaries
+        //     System.out.println("== Summary of Shipments ==");
+        //     for (ShipmentSummary summary : dashboard.getSummaryByCourierId(testCourierId)) {
+        //         System.out.println(
+        //             "ID: " + summary.getId() +
+        //             ", Receiver: " + summary.getReceiverName() +
+        //             ", Destination: " + summary.getDestination() +
+        //             ", Status: " + summary.getStatus()
+        //         );
+        //     }
 
-            // Print parcels
-            System.out.println("\n== Parcels of Courier ==");
-            for (Parcel p : dashboard.getParcelsByCourierId()) {
-                System.out.println(p);
-            }
+        //     // Print parcels
+        //     System.out.println("\n== Parcels of Courier ==");
+        //     for (Parcel p : dashboard.getParcelsByCourierId()) {
+        //         System.out.println(p);
+        //     }
 
-            // Coba update status (misal shipmentId = 1 dan parcelId = 1)
-            System.out.println("\n== Try Update Shipment Status ==");
-            dashboard.handleSave(Status.WaitingCourier, 1, 1); // pastikan status ini benar urutannya
+        //     // Coba update status (misal shipmentId = 1 dan parcelId = 1)
+        //     System.out.println("\n== Try Update Shipment Status ==");
+        //     dashboard.handleSave(Status.WaitingCourier, 1, 1); // pastikan status ini benar urutannya
 
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        // } catch (IOException e) {
+        //     e.printStackTrace();
+        // }
     }
 }
