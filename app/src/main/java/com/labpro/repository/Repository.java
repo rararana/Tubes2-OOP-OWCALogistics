@@ -21,7 +21,7 @@ public class Repository<T extends Identifiable<ID>, ID> {
     }
 
     public void addItem(T item) throws IOException {
-        List<T> data = dataStore.readList(type);
+        ObservableList<T> data = dataStore.readList(type);
         data.add(item);
         dataStore.writeList(data);
     }

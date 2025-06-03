@@ -5,6 +5,7 @@ import com.labpro.model.InternationalShipment;
 import com.labpro.model.Shipment;
 import com.labpro.repository.ShipmentRepository;
 import javafx.animation.FadeTransition;
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -26,6 +27,7 @@ import javafx.util.Duration;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -78,38 +80,7 @@ public class ShipmentController implements Initializable {
 
     // Data - Fixed: Using proper generic type
     private ObservableList<Shipment> shipmentData;
-
-
-    // Model class for shipment data
-    public static class Shipment {
-        private final SimpleStringProperty id;
-        private final SimpleStringProperty destination;
-        private final SimpleStringProperty type;
-        private final SimpleStringProperty createdAt;
-        private final SimpleStringProperty updatedAt;
-
-        public Shipment(String id, String destination, String type, String createdAt, String updatedAt) {
-            this.id = new SimpleStringProperty(id);
-            this.destination = new SimpleStringProperty(destination);
-            this.type = new SimpleStringProperty(type);
-            this.createdAt = new SimpleStringProperty(createdAt);
-            this.updatedAt = new SimpleStringProperty(updatedAt);
-        }
-
-        // Getters
-        public String getId() { return id.get(); }
-        public String getDestination() { return destination.get(); }
-        public String getType() { return type.get(); }
-        public String getCreatedAt() { return createdAt.get(); }
-        public String getUpdatedAt() { return updatedAt.get(); }
-
-        // Property getters for TableView
-        public SimpleStringProperty idProperty() { return id; }
-        public SimpleStringProperty destinationProperty() { return destination; }
-        public SimpleStringProperty typeProperty() { return type; }
-        public SimpleStringProperty createdAtProperty() { return createdAt; }
-        public SimpleStringProperty updatedAtProperty() { return updatedAt; }
-    }
+    private List<Shipment> allShipments;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -152,13 +123,13 @@ public class ShipmentController implements Initializable {
 
     private void setupTable() {
         // Set up columns
-        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+        idColumn.setCellValueFactory(new PropertyValueFactory<>("iD"));
         destinationColumn.setCellValueFactory(new PropertyValueFactory<>("destination"));
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
-        createdAtColumn.setCellValueFactory(new PropertyValueFactory<>("createdAt"));
-        updatedAtColumn.setCellValueFactory(new PropertyValueFactory<>("updatedAt"));
+        createdAtColumn.setCellValueFactory(new PropertyValueFactory<>("createDate"));
+        updatedAtColumn.setCellValueFactory(new PropertyValueFactory<>("updateDate"));
 
-        // Set up actions column
+        // Set up actions column dengan pola yang benar
         actionsColumn.setCellFactory(param -> new TableCell<Shipment, Void>() {
             private final Button viewBtn = new Button("👁");
             private final Button editBtn = new Button("✏️");
@@ -180,47 +151,70 @@ public class ShipmentController implements Initializable {
 
                 deleteBtn.setOnMouseEntered(e -> deleteBtn.setStyle("-fx-background-color: #ffebee; -fx-border-color: #f44336; -fx-border-radius: 4; -fx-min-width: 30; -fx-min-height: 25;"));
                 deleteBtn.setOnMouseExited(e -> deleteBtn.setStyle("-fx-background-color: transparent; -fx-border-color: #ddd; -fx-border-radius: 4; -fx-min-width: 30; -fx-min-height: 25;"));
+
+                // SOLUSI: Set action handlers dengan validasi yang lebih baik
+                viewBtn.setOnAction(event -> {
+                    // Validasi index dan data
+                    int rowIndex = getIndex();
+                    TableView<Shipment> table = getTableView();
+
+                    if (table != null && table.getItems() != null &&
+                            rowIndex >= 0 && rowIndex < table.getItems().size()) {
+                        Shipment shipment = table.getItems().get(rowIndex);
+                        if (shipment != null) {
+                            handleView(shipment);
+                        }
+                    } else {
+                        System.err.println("Invalid row index or null data in view action: " + rowIndex);
+                    }
+                });
+
+                editBtn.setOnAction(event -> {
+                    // Validasi index dan data
+                    int rowIndex = getIndex();
+                    TableView<Shipment> table = getTableView();
+
+                    if (table != null && table.getItems() != null &&
+                            rowIndex >= 0 && rowIndex < table.getItems().size()) {
+                        Shipment shipment = table.getItems().get(rowIndex);
+                        if (shipment != null) {
+                            handleEdit(shipment);
+                        }
+                    } else {
+                        System.err.println("Invalid row index or null data in edit action: " + rowIndex);
+                    }
+                });
+
+                deleteBtn.setOnAction(event -> {
+                    // Validasi index dan data
+                    int rowIndex = getIndex();
+                    TableView<Shipment> table = getTableView();
+
+                    if (table != null && table.getItems() != null &&
+                            rowIndex >= 0 && rowIndex < table.getItems().size()) {
+                        Shipment shipment = table.getItems().get(rowIndex);
+                        if (shipment != null) {
+                            handleDelete(shipment);
+                        }
+                    } else {
+                        System.err.println("Invalid row index or null data in delete action: " + rowIndex);
+                    }
+                });
             }
 
             @Override
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
-
-                if (empty || getIndex() < 0) {
+                if (empty || getIndex() >= getTableView().getItems().size()) {
                     setGraphic(null);
                 } else {
-                    // PERBAIKAN: Set action handlers di updateItem untuk mendapatkan data yang benar
-                    // Hapus event handlers lama dulu untuk menghindari multiple listeners
-                    viewBtn.setOnAction(null);
-                    editBtn.setOnAction(null);
-                    deleteBtn.setOnAction(null);
-
-                    // Set event handlers baru dengan data yang tepat
-                    viewBtn.setOnAction(e -> {
-                        Shipment shipment = getTableView().getItems().get(getIndex());
-                        if (shipment != null) {
-                            handleView(shipment);
-                        }
-                    });
-
-                    editBtn.setOnAction(e -> {
-                        Shipment shipment = getTableView().getItems().get(getIndex());
-                        if (shipment != null) {
-                            handleEdit(shipment);
-                        }
-                    });
-
-                    deleteBtn.setOnAction(e -> {
-                        Shipment shipment = getTableView().getItems().get(getIndex());
-                        if (shipment != null) {
-                            handleDelete(shipment);
-                        }
-                    });
-
                     setGraphic(buttons);
                 }
             }
         });
+
+        // Initialize table items
+        shipmentTable.setItems(FXCollections.observableArrayList());
     }
 
     // New method to setup table row click handler
@@ -278,7 +272,6 @@ public class ShipmentController implements Initializable {
         button.setOnMouseExited(e -> button.setStyle(originalStyle));
     }
 
-    // Keep the old method for backward compatibility but make it safe
     private void addHoverEffect(Button button) {
         addHoverEffectSafe(button, "unknown button");
     }
@@ -286,69 +279,71 @@ public class ShipmentController implements Initializable {
     private void loadData() {
         try {
             ShipmentRepository shipmentRepo = new ShipmentRepository();
+
+            // SOLUSI: Langsung ambil data dari repository tanpa menambahkan ulang
             ObservableList<com.labpro.model.Shipment> repoShipments = shipmentRepo.findAll();
-            shipmentData = FXCollections.observableArrayList();
 
+            // Clear existing data
+            allShipments = new ArrayList<>();
+
+            // PERBAIKAN: Tidak perlu membuat repository baru dan addItem
+            // Langsung copy data dari repository yang sudah ada
             for (com.labpro.model.Shipment repoShipment : repoShipments) {
-                String type;
-                if (repoShipment instanceof InternationalShipment) {
-                    type = ((InternationalShipment) repoShipment).getType();
-                } else if (repoShipment instanceof DomesticShipment) {
-                    type = ((DomesticShipment) repoShipment).getType();
-                } else {
-                    type = "UNKNOWN";
-                }
-
-                Shipment uiShipment = new Shipment(
-                        String.valueOf(repoShipment.getID()),
-                        repoShipment.getDestination(),
-                        type,
-                        repoShipment.getCreateDate() != null ? repoShipment.getCreateDate().toString() : "",
-                        repoShipment.getUpdateDate() != null ? repoShipment.getUpdateDate().toString() : ""
-                );
-                shipmentData.add(uiShipment);
+                allShipments.add(repoShipment);
             }
 
-            System.out.println("Loaded " + shipmentData.size() + " shipments"); // Debug log
+            System.out.println("Loaded " + allShipments.size() + " shipments from repository");
+            shipmentData = FXCollections.observableArrayList(allShipments);
 
         } catch (IOException exception) {
             System.err.println("Error loading shipment data: " + exception.getMessage());
             exception.printStackTrace();
-            shipmentData = FXCollections.observableArrayList();
+            allShipments = new ArrayList<>();
+            shipmentData = FXCollections.observableArrayList(); // Initialize empty
         }
 
         calculateTotalPages();
-        updateTableData();
         updatePaginationControls();
+        loadCurrentPageData();
+    }
+
+    private void loadCurrentPageData() {
+        // SOLUSI UTAMA: Buat ObservableList baru setiap kali load page
+        ObservableList<Shipment> pageData = FXCollections.observableArrayList();
+
+        int startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        int endIndex = Math.min(startIndex + ITEMS_PER_PAGE, allShipments.size());
+
+        // Add data for current page
+        for (int i = startIndex; i < endIndex; i++) {
+            if (i < allShipments.size()) { // Extra safety check
+                pageData.add(allShipments.get(i));
+            }
+        }
+
+        System.out.println("Page " + currentPage + ": Showing " + pageData.size() + " items (indices " + startIndex + " to " + (endIndex-1) + ")");
+
+        // PENTING: Clear selection sebelum set items baru
+        shipmentTable.getSelectionModel().clearSelection();
+
+        // Set items baru dan refresh table
+        shipmentTable.setItems(pageData);
+        shipmentTable.refresh(); // Force refresh table display
+    }
+
+    // Method tambahan untuk memastikan table di-refresh dengan benar
+    private void refreshTable() {
+        Platform.runLater(() -> {
+            shipmentTable.refresh();
+            shipmentTable.getSelectionModel().clearSelection();
+        });
     }
 
     private void calculateTotalPages() {
-        totalPages = (int) Math.ceil((double) shipmentData.size() / ITEMS_PER_PAGE);
+        // PERBAIKAN: Gunakan allShipments untuk menghitung total pages
+        totalPages = (int) Math.ceil((double) allShipments.size() / ITEMS_PER_PAGE);
         if (totalPages == 0) totalPages = 1;
         System.out.println("Total pages: " + totalPages); // Debug log
-    }
-
-    private void updateTableData() {
-        if (shipmentData == null || shipmentData.isEmpty()) {
-            shipmentTable.setItems(FXCollections.observableArrayList());
-            return;
-        }
-
-        int startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-        int endIndex = Math.min(startIndex + ITEMS_PER_PAGE, shipmentData.size());
-
-        ObservableList<Shipment> pageData = FXCollections.observableArrayList();
-
-        if (startIndex < shipmentData.size()) {
-            pageData.addAll(shipmentData.subList(startIndex, endIndex));
-        }
-
-        System.out.println("Page " + currentPage + ": Showing " + pageData.size() + " items");
-
-        // Set items tanpa refresh
-        shipmentTable.setItems(pageData);
-
-        // JANGAN panggil shipmentTable.refresh() di sini!
     }
 
     private void updatePaginationControls() {
@@ -365,7 +360,7 @@ public class ShipmentController implements Initializable {
 
     private void navigateToTracking(Shipment shipment) {
         try {
-            System.out.println("Attempting to navigate to tracking page for shipment: " + shipment.getId());
+            System.out.println("Attempting to navigate to tracking page for shipment: " + shipment.getID());
 
             // Use getClass().getResource() to get the URL
             URL fxmlLocation = getClass().getResource("/fxml/tracking.fxml");
@@ -415,7 +410,7 @@ public class ShipmentController implements Initializable {
 
             Scene trackingScene = new Scene(root, width, height);
             currentStage.setScene(trackingScene);
-            currentStage.setTitle("Delivora - Tracking Detail: " + shipment.getId());
+            currentStage.setTitle("Delivora - Tracking Detail: " + shipment.getID());
 
             // Add fade transition
             FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
@@ -423,7 +418,7 @@ public class ShipmentController implements Initializable {
             fadeTransition.setToValue(1.0);
             fadeTransition.play();
 
-            System.out.println("Successfully navigated to tracking page for shipment: " + shipment.getId());
+            System.out.println("Successfully navigated to tracking page for shipment: " + shipment.getID());
 
         } catch (IOException e) {
             System.err.println("IOException during navigation: " + e.getMessage());
@@ -469,7 +464,7 @@ public class ShipmentController implements Initializable {
     // Table action handlers
     private void handleView(Shipment shipment) {
         if (shipment != null) {
-            System.out.println("View shipment: " + shipment.getId());
+            System.out.println("View shipment: " + shipment.getID());
             // Navigate to tracking page when view button is clicked
             navigateToTracking(shipment);
         }
@@ -477,25 +472,25 @@ public class ShipmentController implements Initializable {
 
     private void handleEdit(Shipment shipment) {
         if (shipment != null) {
-            System.out.println("Edit shipment: " + shipment.getId());
+            System.out.println("Edit shipment: " + shipment.getID());
             // Add edit logic here
         }
     }
 
     private void handleDelete(Shipment shipment) {
         if (shipment != null) {
-            System.out.println("Delete shipment: " + shipment.getId());
+            System.out.println("Delete shipment: " + shipment.getID());
             // Add confirmation dialog and delete logic here
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle("Delete Shipment");
             alert.setHeaderText("Are you sure you want to delete this shipment?");
-            alert.setContentText("ID: " + shipment.getId() + " - " + shipment.getDestination());
+            alert.setContentText("ID: " + shipment.getID() + " - " + shipment.getDestination());
 
             alert.showAndWait().ifPresent(response -> {
                 if (response == ButtonType.OK) {
                     shipmentData.remove(shipment);
                     calculateTotalPages();
-                    updateTableData();
+                    loadCurrentPageData();
                     updatePaginationControls();
                 }
             });
@@ -507,8 +502,9 @@ public class ShipmentController implements Initializable {
     private void handlePrevious() {
         if (currentPage > 1) {
             currentPage--;
-            updateTableData();
             updatePaginationControls();
+            loadCurrentPageData();
+            System.out.println("Previous page: " + currentPage);
         }
     }
 
@@ -516,8 +512,9 @@ public class ShipmentController implements Initializable {
     private void handleNext() {
         if (currentPage < totalPages) {
             currentPage++;
-            updateTableData();
             updatePaginationControls();
+            loadCurrentPageData();
+            System.out.println("Next page: " + currentPage);
         }
     }
 
