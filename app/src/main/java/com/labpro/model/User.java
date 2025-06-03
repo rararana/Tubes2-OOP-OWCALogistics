@@ -1,27 +1,29 @@
 package com.labpro.model;
+
 import com.labpro.enums.Role;
 
 public class User {
-    private String username;
     private Role role;
+    private Courier courier;
 
     public User(){}
 
-    public User(String username, Role role){
-        this.username = username;
+    public User(Role role, Courier courier){
         this.role = role;
+        this.courier = courier;
+    }
+    public User(Role role){
+        this.role = role;
+        this.courier = null;
     }
 
-    public String getUsername(){
-        return username;
+    public Courier getCourier(){
+        return courier;
     }
 
     public Role getRole(){
         return role;
     }
 
-    public String toString(){
-        return username + " - " + role.getString();
-    }
 }
 
