@@ -1,5 +1,12 @@
 package com.labpro;
 
+import com.labpro.base.Identifiable;
+import com.labpro.enums.Gender;
+import com.labpro.model.DomesticShipment;
+import com.labpro.model.Courier;
+import com.labpro.model.InternationalShipment;
+import com.labpro.repository.CourierRepository;
+import com.labpro.repository.ShipmentRepository;
 import javafx.animation.FadeTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -19,11 +26,13 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
+import javafx.scene.shape.Circle;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 import javafx.util.Duration;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
@@ -76,12 +85,12 @@ public class CourierController implements Initializable {
     private List<Courier> allCouriers; // Store all courier data
     private int currentPage = 1;
     private int totalPages = 1;
-    private final int itemsPerPage = 5;
+    private final int itemsPerPage = 6;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         setupTable();
-        loadSampleData();
+        loadData();
         updatePagination();
         loadCurrentPageData();
         setupMenuHoverEffects();
@@ -117,6 +126,24 @@ public class CourierController implements Initializable {
         });
     }
 
+    private String resolveImagePath(String relativePath) {
+        if (relativePath == null || relativePath.isEmpty()) {
+            return null;
+        }
+
+        // Jika path sudah "images/filename.jpg", tambahkan "data/" di depan
+        if (relativePath.startsWith("images/")) {
+            return "app/data/" + relativePath;
+        }
+
+        // Jika hanya filename, tambahkan full path
+        if (!relativePath.contains("/") && !relativePath.contains("\\")) {
+            return "app/data/images/" + relativePath;
+        }
+
+        return relativePath;
+    }
+
     private void setupTable() {
         // Disable table scrolling
         courierTable.setRowFactory(tv -> {
@@ -127,36 +154,55 @@ public class CourierController implements Initializable {
         // Set table policy to disable scrollbars
         courierTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
-        // Setup Photo column with placeholder image
+        // Setup Photo column with actual image loading
         photoColumn.setCellValueFactory(new PropertyValueFactory<>("photo"));
-        photoColumn.setCellFactory(new Callback<TableColumn<Courier, String>, TableCell<Courier, String>>() {
+        photoColumn.setCellFactory(column -> new TableCell<Courier, String>() {
+            private final ImageView imageView = new ImageView();
+
             @Override
-            public TableCell<Courier, String> call(TableColumn<Courier, String> param) {
-                return new TableCell<Courier, String>() {
-                    @Override
-                    protected void updateItem(String item, boolean empty) {
-                        super.updateItem(item, empty);
-                        if (empty || item == null) {
-                            setGraphic(null);
+            protected void updateItem(String photoPath, boolean empty) {
+                super.updateItem(photoPath, empty);
+
+                if (empty || photoPath == null || photoPath.isEmpty()) {
+                    setGraphic(null);
+                } else {
+                    try {
+                        // Resolve correct path
+                        String actualPath = resolveImagePath(photoPath);
+                        System.out.println("Loading image from: " + actualPath); // Debug
+
+                        File imageFile = new File(actualPath);
+                        if (imageFile.exists()) {
+                            Image image = new Image(imageFile.toURI().toString());
+                            imageView.setImage(image);
+
+                            // Set ukuran image
+                            imageView.setFitWidth(50);
+                            imageView.setFitHeight(50);
+                            imageView.setPreserveRatio(true);
+                            imageView.setSmooth(true);
+
+                            setGraphic(imageView);
                         } else {
-                            // Create a fixed-size placeholder rectangle
-                            Region placeholder = new Region();
-                            placeholder.setPrefSize(40, 40);
-                            placeholder.setMinSize(40, 40);
-                            placeholder.setMaxSize(40, 40);
-                            placeholder.setStyle("-fx-background-color: #C8E6FF; -fx-background-radius: 6;");
-                            setGraphic(placeholder);
+                            System.out.println("Image file not found: " + actualPath); // Debug
+                            Label noImageLabel = new Label("No Image");
+                            noImageLabel.setStyle("-fx-text-fill: gray; -fx-font-size: 10px;");
+                            setGraphic(noImageLabel);
                         }
-                        setAlignment(Pos.CENTER);
+                    } catch (Exception e) {
+                        System.err.println("Error loading image: " + e.getMessage());
+                        Label errorLabel = new Label("Error");
+                        errorLabel.setStyle("-fx-text-fill: red; -fx-font-size: 10px;");
+                        setGraphic(errorLabel);
                     }
-                };
+                }
             }
         });
 
-        // Setup other columns
-        nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        // Setup other columns with correct property names
+        nameColumn.setCellValueFactory(new PropertyValueFactory<>("courierName"));
         genderColumn.setCellValueFactory(new PropertyValueFactory<>("gender"));
-        dateOfBirthColumn.setCellValueFactory(new PropertyValueFactory<>("dateOfBirth"));
+        dateOfBirthColumn.setCellValueFactory(new PropertyValueFactory<>("birthDate"));
 
         // Setup Actions column with Edit and Delete buttons
         actionsColumn.setCellFactory(new Callback<TableColumn<Courier, Void>, TableCell<Courier, Void>>() {
@@ -205,18 +251,45 @@ public class CourierController implements Initializable {
         courierTable.setItems(courierData);
     }
 
-    private void loadSampleData() {
-        allCouriers = new ArrayList<>();
+    private void loadData() {
+        try {
+            CourierRepository courierRepo = new CourierRepository();
+            ObservableList<com.labpro.model.Courier> repoCouriers = courierRepo.findAll();
 
-        // Add sample courier data - more than 5 to test pagination
-        allCouriers.add(new Courier("photo1.jpg", "John Doe", "Man", "1990-01-15"));
-        allCouriers.add(new Courier("photo2.jpg", "Jane Smith", "Woman", "1985-05-20"));
-        allCouriers.add(new Courier("photo3.jpg", "Mike Johnson", "Man", "1992-03-10"));
-        allCouriers.add(new Courier("photo4.jpg", "Sarah Wilson", "Woman", "1988-07-25"));
-        allCouriers.add(new Courier("photo5.jpg", "David Brown", "Man", "1995-11-30"));
-        allCouriers.add(new Courier("photo6.jpg", "Emily Davis", "Woman", "1991-09-18"));
-        allCouriers.add(new Courier("photo7.jpg", "Chris Miller", "Man", "1987-12-05"));
-        allCouriers.add(new Courier("photo8.jpg", "Lisa Garcia", "Woman", "1993-04-22"));
+            allCouriers = new ArrayList<>();
+
+            for (com.labpro.model.Courier repoCourier : repoCouriers) {
+                // Create UI Courier object
+                Courier uiCourier = new Courier(
+                        repoCourier.getCourierName(),
+                        repoCourier.getGender(),
+                        repoCourier.getPhoto(), // path ke image file
+                        repoCourier.getBirthDate()
+                );
+
+                // Set ID jika ada
+                uiCourier.setID(repoCourier.getID());
+
+                allCouriers.add(uiCourier);
+            }
+
+            System.out.println("Loaded " + allCouriers.size() + " couriers");
+
+            // Set data ke table
+            courierData = FXCollections.observableArrayList(allCouriers);
+            courierTable.setItems(courierData); // assuming courierTable is your TableView
+
+        } catch (IOException exception) {
+            System.err.println("Error loading courier data: " + exception.getMessage());
+            exception.printStackTrace();
+
+            // Initialize empty collections
+            allCouriers = new ArrayList<>();
+            courierData = FXCollections.observableArrayList();
+            courierTable.setItems(courierData);
+
+            showError("Error Loading Data", "Failed to load courier data: " + exception.getMessage());
+        }
 
         calculateTotalPages();
     }
@@ -339,16 +412,16 @@ public class CourierController implements Initializable {
     }
 
     private void handleEditCourier(Courier courier) {
-        System.out.println("Edit courier: " + courier.getName());
+        System.out.println("Edit courier: " + courier.getCourierName());
         showEditCourierDialog(courier);
     }
 
     private void handleDeleteCourier(Courier courier) {
-        System.out.println("Delete courier: " + courier.getName());
+        System.out.println("Delete courier: " + courier.getCourierName());
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Delete Courier");
         alert.setHeaderText("Delete Courier Confirmation");
-        alert.setContentText("Are you sure you want to delete " + courier.getName() + "?");
+        alert.setContentText("Are you sure you want to delete " + courier.getCourierName() + "?");
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
@@ -362,7 +435,7 @@ public class CourierController implements Initializable {
 
                 updatePagination();
                 loadCurrentPageData();
-                System.out.println("Courier deleted: " + courier.getName());
+                System.out.println("Courier deleted: " + courier.getCourierName());
             }
         });
     }
@@ -403,8 +476,8 @@ public class CourierController implements Initializable {
         TextField nameField = new TextField();
         nameField.setPromptText("Full Name");
 
-        ComboBox<String> genderComboBox = new ComboBox<>();
-        genderComboBox.getItems().addAll("Man", "Woman");
+        ComboBox<Gender> genderComboBox = new ComboBox<>();
+        genderComboBox.getItems().addAll(Gender.values());
         genderComboBox.setPromptText("Select Gender");
 
         DatePicker dateOfBirthPicker = new DatePicker();
@@ -425,14 +498,13 @@ public class CourierController implements Initializable {
         dialog.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
                 String name = nameField.getText();
-                String gender = genderComboBox.getValue();
+                Gender gender = genderComboBox.getValue();
                 LocalDate dateOfBirth = dateOfBirthPicker.getValue();
 
                 if (name != null && !name.trim().isEmpty() &&
                         gender != null && dateOfBirth != null) {
 
-                    String formattedDate = dateOfBirth.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-                    Courier newCourier = new Courier("default_photo.jpg", name, gender, formattedDate);
+                    Courier newCourier = new Courier(name, gender, "default_photo.jpg", dateOfBirth);
                     allCouriers.add(newCourier);
 
                     calculateTotalPages();
@@ -451,17 +523,17 @@ public class CourierController implements Initializable {
         dialog.setHeaderText("Edit courier information");
 
         // Create form fields with current values
-        TextField nameField = new TextField(courier.getName());
+        TextField nameField = new TextField(courier.getCourierName());
 
-        ComboBox<String> genderComboBox = new ComboBox<>();
-        genderComboBox.getItems().addAll("Man", "Woman");
+        ComboBox<Gender> genderComboBox = new ComboBox<>();
+        genderComboBox.getItems().addAll(Gender.values()); // isi pakai enum-nya langsung
         genderComboBox.setValue(courier.getGender());
 
         DatePicker dateOfBirthPicker = new DatePicker();
         // Parse the current date (assuming YYYY-MM-DD format)
         try {
-            if (!courier.getDateOfBirth().equals("YYYY-MM-DD")) {
-                dateOfBirthPicker.setValue(LocalDate.parse(courier.getDateOfBirth()));
+            if (!courier.getBirthDate().equals("YYYY-MM-DD")) {
+                dateOfBirthPicker.setValue(courier.getBirthDate());
             }
         } catch (Exception e) {
             // Handle parsing error
@@ -482,53 +554,20 @@ public class CourierController implements Initializable {
         dialog.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
                 String name = nameField.getText();
-                String gender = genderComboBox.getValue();
+                Gender gender = genderComboBox.getValue();
                 LocalDate dateOfBirth = dateOfBirthPicker.getValue();
 
                 if (name != null && !name.trim().isEmpty() &&
                         gender != null && dateOfBirth != null) {
 
-                    courier.setName(name);
+                    courier.setCourierName(name);
                     courier.setGender(gender);
-                    courier.setDateOfBirth(dateOfBirth.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+                    courier.setBirthDate(dateOfBirth);
 
                     courierTable.refresh();
                     System.out.println("Courier updated: " + name);
                 }
             }
         });
-    }
-
-    // Inner class for Courier data model
-    public static class Courier {
-        private SimpleStringProperty photo;
-        private SimpleStringProperty name;
-        private SimpleStringProperty gender;
-        private SimpleStringProperty dateOfBirth;
-
-        public Courier(String photo, String name, String gender, String dateOfBirth) {
-            this.photo = new SimpleStringProperty(photo);
-            this.name = new SimpleStringProperty(name);
-            this.gender = new SimpleStringProperty(gender);
-            this.dateOfBirth = new SimpleStringProperty(dateOfBirth);
-        }
-
-        // Getters
-        public String getPhoto() { return photo.get(); }
-        public String getName() { return name.get(); }
-        public String getGender() { return gender.get(); }
-        public String getDateOfBirth() { return dateOfBirth.get(); }
-
-        // Setters
-        public void setPhoto(String photo) { this.photo.set(photo); }
-        public void setName(String name) { this.name.set(name); }
-        public void setGender(String gender) { this.gender.set(gender); }
-        public void setDateOfBirth(String dateOfBirth) { this.dateOfBirth.set(dateOfBirth); }
-
-        // Property getters (for TableView binding)
-        public SimpleStringProperty photoProperty() { return photo; }
-        public SimpleStringProperty nameProperty() { return name; }
-        public SimpleStringProperty genderProperty() { return gender; }
-        public SimpleStringProperty dateOfBirthProperty() { return dateOfBirth; }
     }
 }
