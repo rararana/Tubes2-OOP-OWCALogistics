@@ -1,5 +1,7 @@
 package com.labpro;
 
+import com.labpro.model.Parcel;
+import com.labpro.repository.ParcelRepository;
 import javafx.animation.FadeTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -26,6 +28,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 public class ParcelController implements Initializable {
@@ -74,12 +77,12 @@ public class ParcelController implements Initializable {
     private List<Parcel> allParcels; // Store all parcel data
     private int currentPage = 1;
     private int totalPages = 1;
-    private final int itemsPerPage = 5;
+    private final int itemsPerPage = 10;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         setupTable();
-        loadSampleData();
+        loadData();
         updatePagination();
         loadCurrentPageData();
         setupMenuHoverEffects();
@@ -125,9 +128,18 @@ public class ParcelController implements Initializable {
         // Set table policy to disable scrollbars
         parcelTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
-        // Setup columns
-        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
-        dimensionColumn.setCellValueFactory(new PropertyValueFactory<>("dimension"));
+        // Setup columns - PERBAIKAN: Sesuaikan dengan nama property di model
+        idColumn.setCellValueFactory(new PropertyValueFactory<>("iD"));
+        dimensionColumn.setCellValueFactory(cellData -> {
+            Map<String, Double> dim = cellData.getValue().getDimension();
+            if (dim != null) {
+                String dimensionStr = String.format("%.1f x %.1f x %.1f cm",
+                        dim.get("length"), dim.get("width"), dim.get("height"));
+                return new SimpleStringProperty(dimensionStr);
+            }
+            return new SimpleStringProperty("N/A");
+        });
+
         weightColumn.setCellValueFactory(new PropertyValueFactory<>("weight"));
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
 
@@ -173,25 +185,33 @@ public class ParcelController implements Initializable {
                 };
             }
         });
-
+        
         parcelData = FXCollections.observableArrayList();
         parcelTable.setItems(parcelData);
     }
 
-    private void loadSampleData() {
-        allParcels = new ArrayList<>();
+    private void loadData() {
+        try {
+            ParcelRepository parcelRepo = new ParcelRepository();
+            ObservableList<com.labpro.model.Parcel> repoParcels = parcelRepo.findAll();
 
-        // Add sample parcel data - more than 5 to test pagination
-        allParcels.add(new Parcel("1001", "20x15x10", "500", "Electronics"));
-        allParcels.add(new Parcel("1002", "30x25x15", "1200", "Clothing"));
-        allParcels.add(new Parcel("1003", "15x10x8", "250", "Books"));
-        allParcels.add(new Parcel("1004", "25x20x12", "800", "Food"));
-        allParcels.add(new Parcel("1005", "40x30x20", "2000", "Furniture"));
-        allParcels.add(new Parcel("1006", "10x8x5", "150", "Accessories"));
-        allParcels.add(new Parcel("1007", "35x28x18", "1500", "Sports"));
-        allParcels.add(new Parcel("1008", "22x18x14", "650", "Health"));
+            allParcels = new ArrayList<>();
 
-        calculateTotalPages();
+            for (com.labpro.model.Parcel repoParcel : repoParcels) {
+                allParcels.add(repoParcel);
+            }
+            System.out.println("Loaded " + allParcels.size() + " parcels"); // PERBAIKAN: print yang benar
+
+            calculateTotalPages();
+            loadCurrentPageData();
+
+        } catch (IOException exception) {
+            System.err.println("Error loading parcel data: " + exception.getMessage());
+            exception.printStackTrace();
+            allParcels = new ArrayList<>();
+            parcelData = FXCollections.observableArrayList();
+            parcelTable.setItems(parcelData);
+        }
     }
 
     private void calculateTotalPages() {
@@ -208,6 +228,8 @@ public class ParcelController implements Initializable {
         for (int i = startIndex; i < endIndex; i++) {
             parcelData.add(allParcels.get(i));
         }
+
+        parcelTable.refresh();
     }
 
     private void showError(String title, String message) {
@@ -312,16 +334,16 @@ public class ParcelController implements Initializable {
     }
 
     private void handleEditParcel(Parcel parcel) {
-        System.out.println("Edit parcel: " + parcel.getId());
+        System.out.println("Edit parcel: " + parcel.getID());
         showEditParcelDialog(parcel);
     }
 
     private void handleDeleteParcel(Parcel parcel) {
-        System.out.println("Delete parcel: " + parcel.getId());
+        System.out.println("Delete parcel: " + parcel.getID());
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Delete Parcel");
         alert.setHeaderText("Delete Parcel Confirmation");
-        alert.setContentText("Are you sure you want to delete parcel " + parcel.getId() + "?");
+        alert.setContentText("Are you sure you want to delete parcel " + parcel.getID() + "?");
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
@@ -335,7 +357,7 @@ public class ParcelController implements Initializable {
 
                 updatePagination();
                 loadCurrentPageData();
-                System.out.println("Parcel deleted: " + parcel.getId());
+                System.out.println("Parcel deleted: " + parcel.getID());
             }
         });
     }
@@ -411,8 +433,9 @@ public class ParcelController implements Initializable {
                         weight != null && !weight.trim().isEmpty() &&
                         type != null) {
 
-                    Parcel newParcel = new Parcel(id, dimension, weight, type);
-                    allParcels.add(newParcel);
+                    // FIX IN CRUD
+                    //Parcel newParcel = new Parcel(id, dimension, weight, type);
+                    //allParcels.add(newParcel);
 
                     calculateTotalPages();
                     updatePagination();
@@ -430,9 +453,9 @@ public class ParcelController implements Initializable {
         dialog.setHeaderText("Edit parcel information");
 
         // Create form fields with current values
-        TextField idField = new TextField(parcel.getId());
-        TextField dimensionField = new TextField(parcel.getDimension());
-        TextField weightField = new TextField(parcel.getWeight());
+        TextField idField = new TextField(String.valueOf(parcel.getID()));
+        TextField dimensionField = new TextField(String.valueOf(parcel.getDimension()));
+        TextField weightField = new TextField(String.valueOf(parcel.getWeight()));
 
         ComboBox<String> typeComboBox = new ComboBox<>();
         typeComboBox.getItems().addAll("Electronics", "Clothing", "Books", "Food", "Furniture", "Accessories", "Sports", "Health", "Other");
@@ -463,48 +486,15 @@ public class ParcelController implements Initializable {
                         weight != null && !weight.trim().isEmpty() &&
                         type != null) {
 
-                    parcel.setId(id);
-                    parcel.setDimension(dimension);
-                    parcel.setWeight(weight);
-                    parcel.setType(type);
+//                    parcel.setID(id);
+//                    parcel.setDimension(dimension);
+//                    parcel.setWeight(weight);
+//                    parcel.setType(type);
 
                     parcelTable.refresh();
                     System.out.println("Parcel updated: " + id);
                 }
             }
         });
-    }
-
-    // Inner class for Parcel data model
-    public static class Parcel {
-        private SimpleStringProperty id;
-        private SimpleStringProperty dimension;
-        private SimpleStringProperty weight;
-        private SimpleStringProperty type;
-
-        public Parcel(String id, String dimension, String weight, String type) {
-            this.id = new SimpleStringProperty(id);
-            this.dimension = new SimpleStringProperty(dimension);
-            this.weight = new SimpleStringProperty(weight);
-            this.type = new SimpleStringProperty(type);
-        }
-
-        // Getters
-        public String getId() { return id.get(); }
-        public String getDimension() { return dimension.get(); }
-        public String getWeight() { return weight.get(); }
-        public String getType() { return type.get(); }
-
-        // Setters
-        public void setId(String id) { this.id.set(id); }
-        public void setDimension(String dimension) { this.dimension.set(dimension); }
-        public void setWeight(String weight) { this.weight.set(weight); }
-        public void setType(String type) { this.type.set(type); }
-
-        // Property getters (for TableView binding)
-        public SimpleStringProperty idProperty() { return id; }
-        public SimpleStringProperty dimensionProperty() { return dimension; }
-        public SimpleStringProperty weightProperty() { return weight; }
-        public SimpleStringProperty typeProperty() { return type; }
     }
 }

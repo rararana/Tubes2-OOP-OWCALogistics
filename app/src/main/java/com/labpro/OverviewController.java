@@ -1,6 +1,10 @@
 package com.labpro;
 
+import com.labpro.model.Courier;
+import com.labpro.model.Parcel;
 import com.labpro.model.Shipment;
+import com.labpro.repository.CourierRepository;
+import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
@@ -29,6 +33,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class OverviewController implements Initializable {
@@ -105,11 +110,47 @@ public class OverviewController implements Initializable {
         setupMenuHoverEffects();
     }
 
+    private int getTotalShipments(){
+        try{
+            ShipmentRepository shipmentRepo = new ShipmentRepository();
+            ObservableList<com.labpro.model.Shipment> repoShipments = shipmentRepo.findAll();
+            return repoShipments.size();
+        } catch (IOException exception){
+            System.err.println("Error loading shipment data: " + exception.getMessage());
+            exception.printStackTrace();
+            return -1;
+        }
+    }
+
+    private int getTotalCouriers(){
+        try{
+            CourierRepository courierRepo = new CourierRepository();
+            ObservableList<Courier> repoCouriers = courierRepo.findAll();
+            return repoCouriers.size();
+        } catch (IOException exception){
+            System.err.println("Error loading shipment data: " + exception.getMessage());
+            exception.printStackTrace();
+            return -1;
+        }
+    }
+
+    private int getTotalParcels(){
+        try{
+            ParcelRepository parcelRepo = new ParcelRepository();
+            ObservableList<Parcel> repoParcels = parcelRepo.findAll();
+            return repoParcels.size();
+        } catch (IOException exception){
+            System.err.println("Error loading shipment data: " + exception.getMessage());
+            exception.printStackTrace();
+            return -1;
+        }
+    }
+
     private void initializeData() {
         // Ganti dari database nanti
-        totalShipments = 100;
-        totalCouriers = 125;
-        totalParcels = 350;
+        totalShipments = getTotalShipments();
+        totalCouriers = getTotalCouriers();
+        totalParcels = getTotalParcels();
         updateStatistics();
     }
 
