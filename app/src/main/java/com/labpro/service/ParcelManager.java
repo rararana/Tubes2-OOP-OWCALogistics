@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.labpro.base.UpdateParcelException;
+import com.labpro.enums.ParcelStatus;
 import com.labpro.model.Parcel;
 import com.labpro.model.Shipment;
 import com.labpro.repository.ParcelRepository;
@@ -45,8 +47,11 @@ public class ParcelManager {
 
     public boolean updateParcel(Parcel parcel) {
         try {
-            parcelRepo.update(parcel);
-            return true;
+            if (parcel.getStatus().equals(ParcelStatus.Registered)) {
+                parcelRepo.update(parcel);
+                return true;
+            }
+            throw new UpdateParcelException();
         } catch (IOException e) {
             return false;
         }
