@@ -2,126 +2,126 @@
   "id" : 1,
   "courierName" : "Fajar Putra",
   "gender" : "Man",
-  "photo" : "images/couriers/courier1.jpg",
+  "photo" : "data/images/couriers/courier1.jpg",
   "birthDate" : [ 1989, 3, 12 ],
   "deleted" : false
 }, {
   "id" : 2,
   "courierName" : "Andi Nugraho",
   "gender" : "Man",
-  "photo" : "images/couriers/courier2.jpg",
+  "photo" : "data/images/couriers/courier2.jpg",
   "birthDate" : [ 1974, 4, 6 ],
   "deleted" : false
 }, {
   "id" : 3,
   "courierName" : "Aura Saputri",
   "gender" : "Woman",
-  "photo" : "images/couriers/courier3.jpg",
+  "photo" : "data/images/couriers/courier3.jpg",
   "birthDate" : [ 1971, 6, 1 ],
   "deleted" : false
 }, {
   "id" : 4,
   "courierName" : "Elena Putri",
   "gender" : "Woman",
-  "photo" : "images/couriers/courier4.jpg",
+  "photo" : "data/images/couriers/courier4.jpg",
   "birthDate" : [ 1979, 10, 1 ],
   "deleted" : false
 }, {
   "id" : 5,
   "courierName" : "Ana Wijaya",
   "gender" : "Woman",
-  "photo" : "images/couriers/courier5.jpg",
+  "photo" : "data/images/couriers/courier5.jpg",
   "birthDate" : [ 1993, 9, 8 ],
   "deleted" : false
 }, {
   "id" : 6,
   "courierName" : "Eka Rahma",
   "gender" : "Man",
-  "photo" : "images/couriers/courier6.jpg",
+  "photo" : "data/images/couriers/courier6.jpg",
   "birthDate" : [ 1985, 9, 21 ],
   "deleted" : false
 }, {
   "id" : 7,
   "courierName" : "Wati Susanti",
   "gender" : "Woman",
-  "photo" : "images/couriers/courier7.jpg",
+  "photo" : "data/images/couriers/courier7.jpg",
   "birthDate" : [ 1991, 1, 19 ],
   "deleted" : false
 }, {
   "id" : 8,
   "courierName" : "Gita Citata",
   "gender" : "Woman",
-  "photo" : "images/couriers/courier8.jpg",
+  "photo" : "data/images/couriers/courier8.jpg",
   "birthDate" : [ 1981, 6, 27 ],
   "deleted" : false
 }, {
   "id" : 9,
   "courierName" : "Dewi Yuliani",
   "gender" : "Woman",
-  "photo" : "images/couriers/courier9.jpg",
+  "photo" : "data/images/couriers/courier9.jpg",
   "birthDate" : [ 1999, 9, 29 ],
   "deleted" : false
 }, {
   "id" : 10,
   "courierName" : "Dewi Rahma",
   "gender" : "Woman",
-  "photo" : "images/couriers/courier10.jpg",
+  "photo" : "data/images/couriers/courier10.jpg",
   "birthDate" : [ 1984, 8, 12 ],
   "deleted" : false
 }, {
   "id" : 11,
   "courierName" : "Kelompok OOPS",
   "gender" : "Woman",
-  "photo" : "images/couriers/courier11.jpg",
+  "photo" : "data/images/couriers/courier11.jpg",
   "birthDate" : [ 2005, 6, 8 ],
   "deleted" : false
 }, {
   "id" : 12,
   "courierName" : "Kelompok OOPS",
   "gender" : "Woman",
-  "photo" : "images/couriers/courier11.jpg",
+  "photo" : "data/images/couriers/courier11.jpg",
   "birthDate" : [ 2005, 6, 8 ],
   "deleted" : false
 }, {
   "id" : 13,
   "courierName" : "John Doe",
   "gender" : "Man",
-  "photo" : "images/couriers/john.jpg",
+  "photo" : "data/images/couriers/john.jpg",
   "birthDate" : [ 1990, 1, 1 ],
   "deleted" : false
 }, {
   "id" : 14,
   "courierName" : "John Doe",
   "gender" : "Man",
-  "photo" : "images/couriers/john.jpg",
+  "photo" : "data/images/couriers/john.jpg",
   "birthDate" : [ 1990, 1, 1 ],
   "deleted" : false
 }, {
   "id" : 15,
   "courierName" : "Kelompok OOPS",
   "gender" : "Woman",
-  "photo" : "images/couriers/courier11.jpg",
+  "photo" : "data/images/couriers/courier11.jpg",
   "birthDate" : [ 2005, 6, 8 ],
   "deleted" : false
 }, {
   "id" : 16,
   "courierName" : "Kelompok OOPS",
   "gender" : "Woman",
-  "photo" : "images/couriers/courier11.jpg",
+  "photo" : "data/images/couriers/courier11.jpg",
   "birthDate" : [ 2005, 6, 8 ],
   "deleted" : false
 }, {
   "id" : 17,
   "courierName" : "Kelompok OOPS",
   "gender" : "Woman",
-  "photo" : "images/couriers/courier11.jpg",
+  "photo" : "data/images/couriers/courier11.jpg",
   "birthDate" : [ 2005, 6, 8 ],
   "deleted" : false
 }, {
   "id" : 18,
   "courierName" : "Kelompok OOPS",
   "gender" : "Woman",
-  "photo" : "images/couriers/courier11.jpg",
+  "photo" : "data/images/couriers/courier11.jpg",
   "birthDate" : [ 2005, 6, 8 ],
   "deleted" : false
 } ]
