@@ -47,7 +47,7 @@ public class ParcelManager {
 
     public boolean updateParcel(Parcel parcel) {
         try {
-            if (parcel.getStatus().equals(ParcelStatus.Registered)) {
+            if (parcel.getStatus().equals(ParcelStatus.Unregistered)) {
                 parcelRepo.update(parcel);
                 return true;
             }
