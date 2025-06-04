@@ -2,6 +2,7 @@ package com.labpro.model;
 
 import com.labpro.base.Identifiable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.labpro.enums.ParcelStatus;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -11,6 +12,7 @@ public class Parcel implements Identifiable<Integer> {
     private Map<String, Double> dimension; // Length, Width, Height in cm
     private double weight; // in grams
     private String type;
+    private ParcelStatus status;
 
     public Parcel(){}
 
@@ -18,6 +20,7 @@ public class Parcel implements Identifiable<Integer> {
     public Parcel(double length, double width, double height,  double weight, String type) {
         this.weight = weight;
         this.type = type;
+        this.status = ParcelStatus.Unregistered;
         this.dimension = new HashMap<>();
         dimension.put("length",length);
         dimension.put("width", width);
@@ -28,6 +31,9 @@ public class Parcel implements Identifiable<Integer> {
     public Integer getID() {
         return id;
     }
+
+    public void setStatus(ParcelStatus newStatus) { this.status = newStatus; }
+    public ParcelStatus getStatus() { return this.status; }
 
     public Map<String, Double> getDimension() {
         return dimension;
@@ -61,6 +67,6 @@ public class Parcel implements Identifiable<Integer> {
     }
 
     public String toString(){
-        return id + ", " + getLength() + "-" + getWeight() + "-" + getHeight() + " cm, " + weight + " gr, " + type;
+        return id + ", " + getLength() + "-" + getWeight() + "-" + getHeight() + " cm, " + weight + " gr, " + type + ", " + status;
     }
 }

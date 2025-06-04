@@ -70,6 +70,32 @@ public class DashboardController implements Initializable {
         loadShipmentSummary();
         setupPagination();
         updatePageLabel();
+        setupMenuHoverEffects();
+    }
+
+    private void setupMenuHoverEffects() {
+        addMenuHoverEffect(profileMenuItem);
+        addMenuHoverEffect(logoutMenuItem);
+    }
+
+    private void addMenuHoverEffect(HBox menuItem) {
+        if (menuItem == null) return;
+
+        menuItem.setOnMouseEntered(e -> {
+            if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
+                menuItem.setStyle(menuItem.getStyle() + "; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;");
+            }
+        });
+
+        menuItem.setOnMouseExited(e -> {
+            if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
+                String style = menuItem.getStyle();
+                if (style.contains("; -fx-background-color: rgba(255,255,255,0.05)")) {
+                    style = style.replace("; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;", "");
+                    menuItem.setStyle(style);
+                }
+            }
+        });
     }
 
     private void setupTableColumns() {

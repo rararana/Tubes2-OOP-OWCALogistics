@@ -6,6 +6,8 @@ import com.labpro.model.Shipment;
 import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
+import com.labpro.service.Authentication;
+import com.labpro.service.SessionManager;
 import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
@@ -87,6 +89,7 @@ public class OverviewController implements Initializable {
     @FXML
     private HBox logoutMenuItem;
 
+    private Authentication auth = new Authentication();
     // Data properties
     private int totalShipments;
     private int totalCouriers;
@@ -321,8 +324,10 @@ public class OverviewController implements Initializable {
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                System.out.println("User logged out");
-                navigateToPage(event, "login.fxml");
+                auth.logout();
+                if (!SessionManager.getInstance().isLoggedIn()){
+                    navigateToPage(event, "login.fxml");
+                }
                 //System.exit(0);
             }
         });

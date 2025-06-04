@@ -2,6 +2,8 @@ package com.labpro;
 
 import com.labpro.model.Parcel;
 import com.labpro.repository.ParcelRepository;
+import com.labpro.service.Authentication;
+import com.labpro.service.SessionManager;
 import javafx.animation.FadeTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -19,6 +21,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Callback;
@@ -73,6 +76,7 @@ public class ParcelController implements Initializable {
     @FXML
     private Label pageLabel;
 
+    private Authentication auth = new Authentication();
     private ObservableList<Parcel> parcelData;
     private List<Parcel> allParcels; // Store all parcel data
     private int currentPage = 1;
@@ -200,7 +204,7 @@ public class ParcelController implements Initializable {
             for (com.labpro.model.Parcel repoParcel : repoParcels) {
                 allParcels.add(repoParcel);
             }
-            System.out.println("Loaded " + allParcels.size() + " parcels"); // PERBAIKAN: print yang benar
+            System.out.println("Loaded " + allParcels.size() + " parcels");
 
             calculateTotalPages();
             loadCurrentPageData();
@@ -319,8 +323,10 @@ public class ParcelController implements Initializable {
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                System.out.println("User logged out");
-                navigateToPage(event, "login.fxml");
+                auth.logout();
+                if (!SessionManager.getInstance().isLoggedIn()){
+                    navigateToPage(event, "login.fxml");
+                }
                 //System.exit(0);
             }
         });
@@ -347,7 +353,12 @@ public class ParcelController implements Initializable {
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                allParcels.remove(parcel);
+                ParcelRepository parcelRepo = new ParcelRepository();
+                try {
+                    parcelRepo.delete(parcel.getID());
+                } catch (IOException e) {
+                    showError("Delete Parcel Exception", "Error deleting parcel");
+                }
                 calculateTotalPages();
 
                 // Adjust current page if necessary
@@ -356,8 +367,9 @@ public class ParcelController implements Initializable {
                 }
 
                 updatePagination();
-                loadCurrentPageData();
+                //loadCurrentPageData();
                 System.out.println("Parcel deleted: " + parcel.getID());
+                loadData();
             }
         });
     }
@@ -392,109 +404,433 @@ public class ParcelController implements Initializable {
     private void showAddParcelDialog() {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Add New Parcel");
-        dialog.setHeaderText("Enter parcel information");
+        dialog.setHeaderText(null);
 
-        // Create form fields
-        TextField idField = new TextField();
-        idField.setPromptText("Parcel ID");
+        dialog.getDialogPane().setStyle(
+                "-fx-background-color: #B8D4F0;" +
+                        "-fx-padding: 20px;" +
+                        "-fx-font-family: 'System';"
+        );
 
-        TextField dimensionField = new TextField();
-        dimensionField.setPromptText("Dimension (L x W x H cm)");
+        // Create form fields with proper styling
+        TextField lengthField = new TextField();
+        lengthField.setPromptText("Length");
+        lengthField.setStyle(
+                "-fx-background-color: white;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-padding: 12px;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-border-color: transparent;" +
+                        "-fx-pref-height: 45px;"
+        );
+
+        TextField widthField = new TextField();
+        widthField.setPromptText("Width");
+        widthField.setStyle(
+                "-fx-background-color: white;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-padding: 12px;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-border-color: transparent;" +
+                        "-fx-pref-height: 45px;"
+        );
+
+        TextField heightField = new TextField();
+        heightField.setPromptText("Height");
+        heightField.setStyle(
+                "-fx-background-color: white;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-padding: 12px;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-border-color: transparent;" +
+                        "-fx-pref-height: 45px;"
+        );
 
         TextField weightField = new TextField();
-        weightField.setPromptText("Weight (grams)");
+        weightField.setPromptText("XXX");
+        weightField.setStyle(
+                "-fx-background-color: white;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-padding: 12px;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-border-color: transparent;" +
+                        "-fx-pref-height: 45px;"
+        );
 
         ComboBox<String> typeComboBox = new ComboBox<>();
-        typeComboBox.getItems().addAll("Electronics", "Clothing", "Books", "Food", "Furniture", "Accessories", "Sports", "Health", "Other");
-        typeComboBox.setPromptText("Select Type");
+        typeComboBox.getItems().addAll("electronics", "fashion", "books", "food", "document", "medicine", "other");
+        typeComboBox.setPromptText("Type");
+        typeComboBox.setStyle(
+                "-fx-background-color: white;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-padding: 12px;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-border-color: transparent;" +
+                        "-fx-pref-height: 45px;"
+        );
+
+        // Create labels with proper styling
+        Label dimensionLabel = new Label("Dimension (cm)");
+        dimensionLabel.setStyle(
+                "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-text-fill: #333333;" +
+                        "-fx-padding: 0 0 8px 0;"
+        );
+
+        Label weightLabel = new Label("Weight (g)");
+        weightLabel.setStyle(
+                "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-text-fill: #333333;" +
+                        "-fx-padding: 15px 0 8px 0;"
+        );
+
+        Label typeLabel = new Label("Type");
+        typeLabel.setStyle(
+                "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-text-fill: #333333;" +
+                        "-fx-padding: 15px 0 8px 0;"
+        );
 
         // Create form layout
-        javafx.scene.layout.VBox formLayout = new javafx.scene.layout.VBox(10);
+        VBox formLayout = new VBox();
+        formLayout.setSpacing(8);
         formLayout.getChildren().addAll(
-                new Label("ID:"), idField,
-                new Label("Dimension:"), dimensionField,
-                new Label("Weight:"), weightField,
-                new Label("Type:"), typeComboBox
+                dimensionLabel,
+                lengthField,
+                widthField,
+                heightField,
+                weightLabel,
+                weightField,
+                typeLabel,
+                typeComboBox
         );
-        formLayout.setPadding(new Insets(20));
+        formLayout.setPadding(new Insets(20, 20, 60, 20)); // Extra bottom padding for buttons
 
         dialog.getDialogPane().setContent(formLayout);
-        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        // Create custom buttons
+        ButtonType saveButtonType = new ButtonType("SAVE", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButtonType = new ButtonType("CANCEL", ButtonBar.ButtonData.CANCEL_CLOSE);
+
+        dialog.getDialogPane().getButtonTypes().addAll(cancelButtonType, saveButtonType);
+
+        // Style the buttons
+        Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
+        saveButton.setStyle(
+                "-fx-background-color: #4CAF50;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-pref-width: 100px;" +
+                        "-fx-pref-height: 40px;" +
+                        "-fx-cursor: hand;"
+        );
+
+        Button cancelButton = (Button) dialog.getDialogPane().lookupButton(cancelButtonType);
+        cancelButton.setStyle(
+                "-fx-background-color: #F44336;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-pref-width: 100px;" +
+                        "-fx-pref-height: 40px;" +
+                        "-fx-cursor: hand;"
+        );
+
+        // Position buttons at the bottom
+        HBox buttonBox = new HBox(20);
+        buttonBox.setAlignment(Pos.CENTER);
+        buttonBox.getChildren().addAll(saveButton, cancelButton);
+        buttonBox.setPadding(new Insets(20, 0, 0, 0));
+
+        // Add close button (X) functionality
+        dialog.setOnCloseRequest(e -> dialog.close());
 
         dialog.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.OK) {
-                String id = idField.getText();
-                String dimension = dimensionField.getText();
-                String weight = weightField.getText();
+            if (response == saveButtonType) {
+                String lengthStr = lengthField.getText();
+                String widthStr = widthField.getText();
+                String heightStr = heightField.getText();
+                String weightStr = weightField.getText();
                 String type = typeComboBox.getValue();
 
-                if (id != null && !id.trim().isEmpty() &&
-                        dimension != null && !dimension.trim().isEmpty() &&
-                        weight != null && !weight.trim().isEmpty() &&
+                if (lengthStr != null && !lengthStr.trim().isEmpty() &&
+                        widthStr != null && !widthStr.trim().isEmpty() &&
+                        heightStr != null && !heightStr.trim().isEmpty() &&
+                        weightStr != null && !weightStr.trim().isEmpty() &&
                         type != null) {
 
-                    // FIX IN CRUD
-                    //Parcel newParcel = new Parcel(id, dimension, weight, type);
-                    //allParcels.add(newParcel);
+                    try {
+                        double length = Double.parseDouble(lengthStr);
+                        double width = Double.parseDouble(widthStr);
+                        double height = Double.parseDouble(heightStr);
+                        double weight = Double.parseDouble(weightStr);
 
-                    calculateTotalPages();
-                    updatePagination();
-                    loadCurrentPageData();
+                        ParcelRepository parcelRepo = new ParcelRepository();
+                        Parcel newParcel = new Parcel(length, width, height, weight, type);
+                        parcelRepo.addItem(newParcel);
 
-                    System.out.println("New parcel added: " + id);
+                        calculateTotalPages();
+                        updatePagination();
+                        loadCurrentPageData();
+
+                        System.out.println("New parcel added: L=" + length + ", W=" + width + ", H=" + height + ", Weight=" + weight + ", Type=" + type);
+                    } catch (NumberFormatException e) {
+                        // Show error dialog for invalid number format
+                        Alert alert = new Alert(Alert.AlertType.ERROR);
+                        alert.setTitle("Invalid Input");
+                        alert.setHeaderText("Please enter valid numbers for dimensions and weight");
+                        alert.showAndWait();
+                    } catch (Exception e) {
+                        showError("Add Parcel Exception", "Something wrong happens when adding the parcel");
+                    }
+                } else {
+                    // Show error dialog for empty fields
+                    Alert alert = new Alert(Alert.AlertType.WARNING);
+                    alert.setTitle("Incomplete Information");
+                    alert.setHeaderText("Please fill in all fields");
+                    alert.showAndWait();
+                }
+                loadData();
+            }
+        });
+    }
+
+    private void showEditParcelDialog(Parcel existingParcel) {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Edit Parcel");
+        dialog.setHeaderText(null); // Remove header text to match design
+
+        // Set dialog pane style to match the blue background
+        dialog.getDialogPane().setStyle(
+                "-fx-background-color: #B8D4F0;" +
+                        "-fx-padding: 20px;" +
+                        "-fx-font-family: 'System';"
+        );
+
+        // Create form fields with proper styling and pre-filled values
+        TextField lengthField = new TextField();
+        lengthField.setText(String.valueOf(existingParcel.getDimension().get("length")));
+        lengthField.setPromptText("Length");
+        lengthField.setStyle(
+                "-fx-background-color: white;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-padding: 12px;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-border-color: transparent;" +
+                        "-fx-pref-height: 45px;"
+        );
+
+        TextField widthField = new TextField();
+        widthField.setText(String.valueOf(existingParcel.getDimension().get("width")));
+        widthField.setPromptText("Width");
+        widthField.setStyle(
+                "-fx-background-color: white;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-padding: 12px;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-border-color: transparent;" +
+                        "-fx-pref-height: 45px;"
+        );
+
+        TextField heightField = new TextField();
+        heightField.setText(String.valueOf(existingParcel.getDimension().get("height")));
+        heightField.setPromptText("Height");
+        heightField.setStyle(
+                "-fx-background-color: white;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-padding: 12px;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-border-color: transparent;" +
+                        "-fx-pref-height: 45px;"
+        );
+
+        TextField weightField = new TextField();
+        weightField.setText(String.valueOf(existingParcel.getWeight()));
+        weightField.setPromptText("Weight");
+        weightField.setStyle(
+                "-fx-background-color: white;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-padding: 12px;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-border-color: transparent;" +
+                        "-fx-pref-height: 45px;"
+        );
+
+        ComboBox<String> typeComboBox = new ComboBox<>();
+        typeComboBox.getItems().addAll("electronics", "fashion", "books", "food", "document", "medicine", "other");
+        typeComboBox.setValue(existingParcel.getType()); // Set current value
+        typeComboBox.setPromptText("Type");
+        typeComboBox.setStyle(
+                "-fx-background-color: white;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-padding: 12px;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-border-color: transparent;" +
+                        "-fx-pref-height: 45px;"
+        );
+
+        // Create labels with proper styling
+        Label dimensionLabel = new Label("Dimension (cm)");
+        dimensionLabel.setStyle(
+                "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-text-fill: #333333;" +
+                        "-fx-padding: 0 0 8px 0;"
+        );
+
+        Label weightLabel = new Label("Weight (g)");
+        weightLabel.setStyle(
+                "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-text-fill: #333333;" +
+                        "-fx-padding: 15px 0 8px 0;"
+        );
+
+        Label typeLabel = new Label("Type");
+        typeLabel.setStyle(
+                "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-text-fill: #333333;" +
+                        "-fx-padding: 15px 0 8px 0;"
+        );
+
+        // Create form layout
+        VBox formLayout = new VBox();
+        formLayout.setSpacing(8);
+        formLayout.getChildren().addAll(
+                dimensionLabel,
+                lengthField,
+                widthField,
+                heightField,
+                weightLabel,
+                weightField,
+                typeLabel,
+                typeComboBox
+        );
+        formLayout.setPadding(new Insets(20, 20, 60, 20)); // Extra bottom padding for buttons
+
+        dialog.getDialogPane().setContent(formLayout);
+
+        // Create custom buttons
+        ButtonType saveButtonType = new ButtonType("SAVE", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButtonType = new ButtonType("CANCEL", ButtonBar.ButtonData.CANCEL_CLOSE);
+
+        dialog.getDialogPane().getButtonTypes().addAll(saveButtonType, cancelButtonType);
+
+        // Style the buttons
+        Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
+        saveButton.setStyle(
+                "-fx-background-color: #4CAF50;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-pref-width: 100px;" +
+                        "-fx-pref-height: 40px;" +
+                        "-fx-cursor: hand;"
+        );
+
+        Button cancelButton = (Button) dialog.getDialogPane().lookupButton(cancelButtonType);
+        cancelButton.setStyle(
+                "-fx-background-color: #F44336;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-pref-width: 100px;" +
+                        "-fx-pref-height: 40px;" +
+                        "-fx-cursor: hand;"
+        );
+
+        // Position buttons at the bottom
+        HBox buttonBox = new HBox(20);
+        buttonBox.setAlignment(Pos.CENTER);
+        buttonBox.getChildren().addAll(saveButton, cancelButton);
+        buttonBox.setPadding(new Insets(20, 0, 0, 0));
+
+        // Add close button (X) functionality
+        dialog.setOnCloseRequest(e -> dialog.close());
+
+        dialog.showAndWait().ifPresent(response -> {
+            if (response == saveButtonType) {
+                ParcelRepository parcelRepo = new ParcelRepository();
+
+                String lengthStr = lengthField.getText();
+                String widthStr = widthField.getText();
+                String heightStr = heightField.getText();
+                String weightStr = weightField.getText();
+                String type = typeComboBox.getValue();
+
+                if (lengthStr != null && !lengthStr.trim().isEmpty() &&
+                        widthStr != null && !widthStr.trim().isEmpty() &&
+                        heightStr != null && !heightStr.trim().isEmpty() &&
+                        weightStr != null && !weightStr.trim().isEmpty() &&
+                        type != null) {
+
+                    try {
+                        double length = Double.parseDouble(lengthStr);
+                        double width = Double.parseDouble(widthStr);
+                        double height = Double.parseDouble(heightStr);
+                        double weight = Double.parseDouble(weightStr);
+
+                        // Update existing parcel data
+                        existingParcel.setLength(length);
+                        existingParcel.setWidth(width);
+                        existingParcel.setHeight(height);
+                        existingParcel.setWeight(weight);
+                        existingParcel.setType(type);
+
+                        parcelRepo.update(existingParcel);
+
+                        // Refresh the UI
+                        calculateTotalPages();
+                        updatePagination();
+                        loadCurrentPageData();
+
+                        System.out.println("Parcel updated: ID=" + existingParcel.getID() +
+                                ", L=" + length + ", W=" + width + ", H=" + height +
+                                ", Weight=" + weight + ", Type=" + type);
+                    } catch (NumberFormatException e) {
+                        // Show error dialog for invalid number format
+                        Alert alert = new Alert(Alert.AlertType.ERROR);
+                        alert.setTitle("Invalid Input");
+                        alert.setHeaderText("Please enter valid numbers for dimensions and weight");
+                        alert.showAndWait();
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                } else {
+                    // Show error dialog for empty fields
+                    Alert alert = new Alert(Alert.AlertType.WARNING);
+                    alert.setTitle("Incomplete Information");
+                    alert.setHeaderText("Please fill in all fields");
+                    alert.showAndWait();
                 }
             }
         });
     }
 
-    private void showEditParcelDialog(Parcel parcel) {
-        Dialog<ButtonType> dialog = new Dialog<>();
-        dialog.setTitle("Edit Parcel");
-        dialog.setHeaderText("Edit parcel information");
+    // Alternative method if you need to pass parcel by ID
+    private void showEditParcelDialog(int parcelId) {
+        // Find the parcel by ID from your collection
+        Parcel existingParcel = allParcels.stream()
+                .filter(p -> p.getID().equals(parcelId))
+                .findFirst()
+                .orElse(null);
 
-        // Create form fields with current values
-        TextField idField = new TextField(String.valueOf(parcel.getID()));
-        TextField dimensionField = new TextField(String.valueOf(parcel.getDimension()));
-        TextField weightField = new TextField(String.valueOf(parcel.getWeight()));
-
-        ComboBox<String> typeComboBox = new ComboBox<>();
-        typeComboBox.getItems().addAll("Electronics", "Clothing", "Books", "Food", "Furniture", "Accessories", "Sports", "Health", "Other");
-        typeComboBox.setValue(parcel.getType());
-
-        // Create form layout
-        javafx.scene.layout.VBox formLayout = new javafx.scene.layout.VBox(10);
-        formLayout.getChildren().addAll(
-                new Label("ID:"), idField,
-                new Label("Dimension:"), dimensionField,
-                new Label("Weight:"), weightField,
-                new Label("Type:"), typeComboBox
-        );
-        formLayout.setPadding(new Insets(20));
-
-        dialog.getDialogPane().setContent(formLayout);
-        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
-
-        dialog.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.OK) {
-                String id = idField.getText();
-                String dimension = dimensionField.getText();
-                String weight = weightField.getText();
-                String type = typeComboBox.getValue();
-
-                if (id != null && !id.trim().isEmpty() &&
-                        dimension != null && !dimension.trim().isEmpty() &&
-                        weight != null && !weight.trim().isEmpty() &&
-                        type != null) {
-
-//                    parcel.setID(id);
-//                    parcel.setDimension(dimension);
-//                    parcel.setWeight(weight);
-//                    parcel.setType(type);
-
-                    parcelTable.refresh();
-                    System.out.println("Parcel updated: " + id);
-                }
-            }
-        });
+        if (existingParcel != null) {
+            showEditParcelDialog(existingParcel);
+        } else {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Parcel not found");
+            alert.showAndWait();
+        }
     }
 }

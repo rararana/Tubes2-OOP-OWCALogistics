@@ -1,9 +1,11 @@
 package com.labpro;
 
+import com.labpro.service.SessionManager;
 import javafx.animation.FadeTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import com.labpro.service.Authentication;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -18,9 +20,18 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import com.labpro.model.Shipment;
+import com.labpro.model.Parcel;
+import com.labpro.repository.ParcelRepository;
+
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Map;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class TrackingController implements Initializable {
 
@@ -34,21 +45,21 @@ public class TrackingController implements Initializable {
     @FXML private Label recipientContactLabel;
 
     // Parcel Table
-    @FXML private TableView<ParcelItem> parcelTable;
-    @FXML private TableColumn<ParcelItem, String> parcelIdColumn;
-    @FXML private TableColumn<ParcelItem, String> dimensionColumn;
-    @FXML private TableColumn<ParcelItem, String> weightColumn;
-    @FXML private TableColumn<ParcelItem, String> typeColumn;
-    @FXML private TableColumn<ParcelItem, String> parcelActionsColumn;
+    @FXML private TableView<Parcel> parcelTable;
+    @FXML private TableColumn<Parcel, String> parcelIdColumn;
+    @FXML private TableColumn<Parcel, String> dimensionColumn;
+    @FXML private TableColumn<Parcel, String> weightColumn;
+    @FXML private TableColumn<Parcel, String> typeColumn;
+    @FXML private TableColumn<Parcel, String> parcelActionsColumn;
     @FXML private Label parcelPageLabel;
     @FXML private Button parcelPrevBtn;
     @FXML private Button parcelNextBtn;
 
     // Log Table
-    @FXML private TableView<LogItem> logTable;
-    @FXML private TableColumn<LogItem, String> datetimeColumn;
-    @FXML private TableColumn<LogItem, String> logStatusColumn;
-    @FXML private TableColumn<LogItem, String> messageColumn;
+    @FXML private TableView<LogEntry> logTable;
+    @FXML private TableColumn<LogEntry, String> datetimeColumn;
+    @FXML private TableColumn<LogEntry, String> logStatusColumn;
+    @FXML private TableColumn<LogEntry, String> messageColumn;
     @FXML private Label logPageLabel;
     @FXML private Button logPrevBtn;
     @FXML private Button logNextBtn;
@@ -63,35 +74,155 @@ public class TrackingController implements Initializable {
 
     @FXML private Button avatarBtn;
 
+    private Authentication auth = new Authentication();
     // Data
-    private ObservableList<ParcelItem> parcelData = FXCollections.observableArrayList();
-    private ObservableList<LogItem> logData = FXCollections.observableArrayList();
+    private Shipment currentShipment;
+    private List<Parcel> allParcels = new ArrayList<>();
+    private List<LogEntry> allLogs = new ArrayList<>();
+    private ObservableList<Parcel> parcelData = FXCollections.observableArrayList();
+    private ObservableList<LogEntry> logData = FXCollections.observableArrayList();
 
     // Pagination
     private int currentParcelPage = 1;
-    private int totalParcelPages = 2;
+    private int totalParcelPages = 1;
     private int currentLogPage = 1;
-    private int totalLogPages = 2;
+    private int totalLogPages = 1;
     private final int itemsPerPage = 10;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         setupParcelTable();
         setupLogTable();
-        loadSampleData();
-        updatePagination();
-        setupMenuHoverEffects();
+        //setupMenuHoverEffects();
+        // Data will be loaded when setShipmentData is called
     }
 
-    private void setupMenuHoverEffects() {
-        // Add hover effects to menu items
-        addMenuHoverEffect(overviewMenuItem);
-        addMenuHoverEffect(courierMenuItem);
-        addMenuHoverEffect(parcelMenuItem);
-        addMenuHoverEffect(profileMenuItem);
-        addMenuHoverEffect(settingsMenuItem);
-        addMenuHoverEffect(logoutMenuItem);
+    // Method to receive shipment data from the previous controller
+    public void setShipmentData(Shipment shipment) {
+        this.currentShipment = shipment;
+        loadShipmentDetails();
+        //loadRelatedData();
+        updatePagination();
     }
+
+    private void loadShipmentDetails() {
+        if (currentShipment == null) return;
+
+        // Update shipment details in the UI
+        if (shipmentIdLabel != null) {
+            shipmentIdLabel.setText(String.valueOf(currentShipment.getID()));
+        }
+
+//        if (statusLabel != null) {
+//            statusLabel.setText(currentShipment.getStatus());
+//        }
+//
+//        if (courierNameLabel != null) {
+//            courierNameLabel.setText(currentShipment.getCourierName());
+//        }
+
+        if (senderNameLabel != null) {
+            senderNameLabel.setText(currentShipment.getSenderName());
+        }
+
+//        if (senderContactLabel != null) {
+//            senderContactLabel.setText(currentShipment.getSenderContact());
+//        }
+//
+//        if (recipientNameLabel != null) {
+//            recipientNameLabel.setText(currentShipment.getRecipientName());
+//        }
+//
+//        if (recipientContactLabel != null) {
+//            recipientContactLabel.setText(currentShipment.getRecipientContact());
+//        }
+
+        System.out.println("Loaded shipment details for: " + currentShipment.getID());
+    }
+
+//    private void loadRelatedData() {
+//        if (currentShipment == null) return;
+//
+//        try {
+//            // Load parcels related to this shipment
+//            ParcelRepository parcelRepo = new ParcelRepository();
+//            List<Parcel> shipmentParcels = parcelRepo.findByShipmentId(currentShipment.getID());
+//
+//            allParcels.clear();
+//            allParcels.addAll(shipmentParcels);
+//
+//            System.out.println("Loaded " + allParcels.size() + " parcels for shipment: " + currentShipment.getID());
+//
+//            // Load logs from shipment's log map
+//            allLogs.clear();
+//            Map<Status, LocalDateTime> shipmentLogs = currentShipment.getLogs();
+//
+//            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+//
+//            for (Map.Entry<Status, LocalDateTime> logEntry : shipmentLogs.entrySet()) {
+//                Status status = logEntry.getKey();
+//                LocalDateTime dateTime = logEntry.getValue();
+//
+//                String statusMessage = getStatusMessage(status);
+//
+//                allLogs.add(new LogEntry(
+//                        dateTime.format(formatter),
+//                        status.toString(),
+//                        statusMessage
+//                ));
+//            }
+//
+//            // Sort logs by datetime (most recent first)
+//            allLogs.sort((log1, log2) -> log2.getDatetime().compareTo(log1.getDatetime()));
+//
+//            System.out.println("Loaded " + allLogs.size() + " logs for shipment: " + currentShipment.getID());
+//
+//            updateTableData();
+//
+//        } catch (IOException e) {
+//            System.err.println("Error loading related data: " + e.getMessage());
+//            e.printStackTrace();
+//            showError("Data Loading Error", "Failed to load parcel data: " + e.getMessage());
+//
+//            // Initialize empty data in case of error
+//            allParcels = new ArrayList<>();
+//            allLogs = new ArrayList<>();
+//            updateTableData();
+//        }
+//    }
+//
+//    private String getStatusMessage(Status status) {
+//        switch (status) {
+//            case PENDING:
+//                return "Shipment is pending processing";
+//            case PROCESSING:
+//                return "Shipment is being processed";
+//            case SHIPPED:
+//                return "Shipment has been shipped";
+//            case IN_TRANSIT:
+//                return "Shipment is in transit";
+//            case OUT_FOR_DELIVERY:
+//                return "Shipment is out for delivery";
+//            case DELIVERED:
+//                return "Shipment has been delivered successfully";
+//            case RETURNED:
+//                return "Shipment has been returned";
+//            case CANCELLED:
+//                return "Shipment has been cancelled";
+//            default:
+//                return "Status update";
+//        }
+//    }
+//
+//    private void setupMenuHoverEffects() {
+//        // Add hover effects to menu items
+//        addMenuHoverEffect(overviewMenuItem);
+//        addMenuHoverEffect(courierMenuItem);
+//        addMenuHoverEffect(parcelMenuItem);
+//        addMenuHoverEffect(profileMenuItem);
+//        addMenuHoverEffect(settingsMenuItem);
+//        addMenuHoverEffect(logoutMenuItem);
+//    }
 
     private void addMenuHoverEffect(HBox menuItem) {
         if (menuItem == null) return;
@@ -114,13 +245,25 @@ public class TrackingController implements Initializable {
     }
 
     private void setupParcelTable() {
-        parcelIdColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
-        dimensionColumn.setCellValueFactory(new PropertyValueFactory<>("dimension"));
-        weightColumn.setCellValueFactory(new PropertyValueFactory<>("weight"));
+        // Setup parcel table columns using model properties
+        parcelIdColumn.setCellValueFactory(new PropertyValueFactory<>("ID"));
+
+        // For complex properties, you might need custom cell value factories
+        dimensionColumn.setCellValueFactory(cellData -> {
+            Parcel parcel = cellData.getValue();
+            String dimension = parcel.getLength() + "x" + parcel.getWidth() + "x" + parcel.getHeight() + " cm";
+            return new SimpleStringProperty(dimension);
+        });
+
+        weightColumn.setCellValueFactory(cellData -> {
+            Parcel parcel = cellData.getValue();
+            return new SimpleStringProperty(parcel.getWeight() + " kg");
+        });
+
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
 
         // Setup actions column
-        parcelActionsColumn.setCellFactory(col -> new TableCell<ParcelItem, String>() {
+        parcelActionsColumn.setCellFactory(col -> new TableCell<Parcel, String>() {
             private final Button editBtn = new Button("✏");
             private final Button deleteBtn = new Button("🗑");
             private final HBox actionBox = new HBox(5, editBtn, deleteBtn);
@@ -130,12 +273,12 @@ public class TrackingController implements Initializable {
                 deleteBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: gray; -fx-background-radius: 4; -fx-min-width: 30; -fx-min-height: 25;");
 
                 editBtn.setOnAction(e -> {
-                    ParcelItem item = getTableView().getItems().get(getIndex());
+                    Parcel item = getTableView().getItems().get(getIndex());
                     handleEditParcel(item);
                 });
 
                 deleteBtn.setOnAction(e -> {
-                    ParcelItem item = getTableView().getItems().get(getIndex());
+                    Parcel item = getTableView().getItems().get(getIndex());
                     handleDeleteParcel(item);
                 });
             }
@@ -153,73 +296,62 @@ public class TrackingController implements Initializable {
     }
 
     private void setupLogTable() {
+        // Setup log table columns using LogEntry properties
         datetimeColumn.setCellValueFactory(new PropertyValueFactory<>("datetime"));
         logStatusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         messageColumn.setCellValueFactory(new PropertyValueFactory<>("message"));
     }
 
-    private void loadSampleData() {
-        // Load sample parcel data
-        parcelData.addAll(
-                new ParcelItem("P001", "30x20x15 cm", "2.5 kg", "Electronics"),
-                new ParcelItem("P002", "25x25x10 cm", "1.8 kg", "Documents"),
-                new ParcelItem("P003", "40x30x20 cm", "5.2 kg", "Clothing"),
-                new ParcelItem("P004", "15x15x15 cm", "0.8 kg", "Books"),
-                new ParcelItem("P005", "35x25x12 cm", "3.1 kg", "Accessories"),
-                new ParcelItem("P006", "20x20x20 cm", "2.2 kg", "Electronics"),
-                new ParcelItem("P007", "45x35x25 cm", "7.5 kg", "Tools"),
-                new ParcelItem("P008", "12x8x5 cm", "0.3 kg", "Jewelry"),
-                new ParcelItem("P009", "50x40x30 cm", "12.8 kg", "Sports Equipment"),
-                new ParcelItem("P010", "18x12x8 cm", "1.1 kg", "Cosmetics")
-        );
-
-        // Load sample log data
-        logData.addAll(
-                new LogItem("2025-05-27 08:00:00", "Package Received", "Package received at origin facility"),
-                new LogItem("2025-05-27 08:30:00", "In Transit", "Package departed origin facility"),
-                new LogItem("2025-05-27 12:15:00", "In Transit", "Package arrived at sorting facility"),
-                new LogItem("2025-05-27 14:45:00", "In Transit", "Package departed sorting facility"),
-                new LogItem("2025-05-27 16:20:00", "Out for Delivery", "Package out for delivery"),
-                new LogItem("2025-05-27 18:30:00", "Delivered", "Package delivered successfully"),
-                new LogItem("2025-05-27 09:00:00", "Processing", "Package being processed"),
-                new LogItem("2025-05-27 10:30:00", "Quality Check", "Package quality check completed"),
-                new LogItem("2025-05-27 11:15:00", "Packaging", "Package repackaging completed"),
-                new LogItem("2025-05-27 13:45:00", "Loading", "Package loaded onto delivery vehicle")
-        );
-
-        updateTableData();
-    }
-
     private void updateTableData() {
         // Update parcel table with current page data
         int startIndex = (currentParcelPage - 1) * itemsPerPage;
-        int endIndex = Math.min(startIndex + itemsPerPage, parcelData.size());
-        ObservableList<ParcelItem> currentParcelPage = FXCollections.observableArrayList(
-                parcelData.subList(startIndex, endIndex)
-        );
-        parcelTable.setItems(currentParcelPage);
+        int endIndex = Math.min(startIndex + itemsPerPage, allParcels.size());
+
+        ObservableList<Parcel> currentParcelPageData = FXCollections.observableArrayList();
+        for (int i = startIndex; i < endIndex; i++) {
+            if (i < allParcels.size()) {
+                currentParcelPageData.add(allParcels.get(i));
+            }
+        }
+        parcelTable.setItems(currentParcelPageData);
 
         // Update log table with current page data
         startIndex = (currentLogPage - 1) * itemsPerPage;
-        endIndex = Math.min(startIndex + itemsPerPage, logData.size());
-        ObservableList<LogItem> currentLogPage = FXCollections.observableArrayList(
-                logData.subList(startIndex, endIndex)
-        );
-        logTable.setItems(currentLogPage);
+        endIndex = Math.min(startIndex + itemsPerPage, allLogs.size());
+
+        ObservableList<LogEntry> currentLogPageData = FXCollections.observableArrayList();
+        for (int i = startIndex; i < endIndex; i++) {
+            if (i < allLogs.size()) {
+                currentLogPageData.add(allLogs.get(i));
+            }
+        }
+        logTable.setItems(currentLogPageData);
     }
 
     private void updatePagination() {
         // Update parcel pagination
-        totalParcelPages = (int) Math.ceil((double) parcelData.size() / itemsPerPage);
-        parcelPageLabel.setText(currentParcelPage + " of " + totalParcelPages);
-        parcelPrevBtn.setDisable(currentParcelPage <= 1);
-        parcelNextBtn.setDisable(currentParcelPage >= totalParcelPages);
+        totalParcelPages = Math.max(1, (int) Math.ceil((double) allParcels.size() / itemsPerPage));
+        if (parcelPageLabel != null) {
+            parcelPageLabel.setText(currentParcelPage + " of " + totalParcelPages);
+        }
+        if (parcelPrevBtn != null) {
+            parcelPrevBtn.setDisable(currentParcelPage <= 1);
+        }
+        if (parcelNextBtn != null) {
+            parcelNextBtn.setDisable(currentParcelPage >= totalParcelPages);
+        }
 
         // Update log pagination
-        totalLogPages = (int) Math.ceil((double) logData.size() / itemsPerPage);
-        logPageLabel.setText(currentLogPage + " of " + totalLogPages);
-        logPrevBtn.setDisable(currentLogPage <= 1);
-        logNextBtn.setDisable(currentLogPage >= totalLogPages);
+        totalLogPages = Math.max(1, (int) Math.ceil((double) allLogs.size() / itemsPerPage));
+        if (logPageLabel != null) {
+            logPageLabel.setText(currentLogPage + " of " + totalLogPages);
+        }
+        if (logPrevBtn != null) {
+            logPrevBtn.setDisable(currentLogPage <= 1);
+        }
+        if (logNextBtn != null) {
+            logNextBtn.setDisable(currentLogPage >= totalLogPages);
+        }
     }
 
     // Parcel pagination handlers
@@ -261,27 +393,64 @@ public class TrackingController implements Initializable {
     }
 
     // Parcel action handlers
-    private void handleEditParcel(ParcelItem item) {
+    private void handleEditParcel(Parcel item) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Edit Parcel");
-        alert.setHeaderText("Edit Parcel: " + item.getId());
+        alert.setHeaderText("Edit Parcel: " + item.getID());
         alert.setContentText("Edit functionality would be implemented here.");
         alert.showAndWait();
     }
 
-    private void handleDeleteParcel(ParcelItem item) {
+    private void handleDeleteParcel(Parcel item) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Delete Parcel");
-        alert.setHeaderText("Delete Parcel: " + item.getId());
+        alert.setHeaderText("Delete Parcel: " + item.getID());
         alert.setContentText("Are you sure you want to delete this parcel?");
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                parcelData.remove(item);
-                updateTableData();
-                updatePagination();
+                try {
+                    // Remove from repository
+                    ParcelRepository parcelRepo = new ParcelRepository();
+                    parcelRepo.delete(item.getID());
+
+                    // Remove from local data
+                    allParcels.remove(item);
+                    updateTableData();
+                    updatePagination();
+
+                    System.out.println("Deleted parcel: " + item.getID());
+                } catch (IOException e) {
+                    System.err.println("Error deleting parcel: " + e.getMessage());
+                    showError("Delete Error", "Failed to delete parcel: " + e.getMessage());
+                }
             }
         });
+    }
+
+    // Simple LogEntry class for table display
+    public static class LogEntry {
+        private final SimpleStringProperty datetime;
+        private final SimpleStringProperty status;
+        private final SimpleStringProperty message;
+
+        public LogEntry(String datetime, String status, String message) {
+            this.datetime = new SimpleStringProperty(datetime);
+            this.status = new SimpleStringProperty(status);
+            this.message = new SimpleStringProperty(message);
+        }
+
+        public String getDatetime() { return datetime.get(); }
+        public void setDatetime(String datetime) { this.datetime.set(datetime); }
+        public SimpleStringProperty datetimeProperty() { return datetime; }
+
+        public String getStatus() { return status.get(); }
+        public void setStatus(String status) { this.status.set(status); }
+        public SimpleStringProperty statusProperty() { return status; }
+
+        public String getMessage() { return message.get(); }
+        public void setMessage(String message) { this.message.set(message); }
+        public SimpleStringProperty messageProperty() { return message; }
     }
 
     private void showError(String title, String message) {
@@ -305,8 +474,8 @@ public class TrackingController implements Initializable {
             double width = screenBounds.getWidth() * 0.99;
             double height = screenBounds.getHeight() * 0.96;
 
-            Scene shipmentScene = new Scene(root, width, height);
-            currentStage.setScene(shipmentScene);
+            Scene scene = new Scene(root, width, height);
+            currentStage.setScene(scene);
             currentStage.setTitle("Delivora");
 
             FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
@@ -314,14 +483,14 @@ public class TrackingController implements Initializable {
             fadeTransition.setToValue(1.0);
             fadeTransition.play();
 
-            System.out.println("Successfully navigated to profile page");
+            System.out.println("Successfully navigated to " + pageName);
 
         } catch (IOException e) {
             e.printStackTrace();
-            showError("Navigation Error", "Gagal memuat halaman profile: " + e.getMessage());
+            showError("Navigation Error", "Failed to load page: " + e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
-            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
+            showError("Unexpected Error", "An unexpected error occurred: " + e.getMessage());
         }
     }
 
@@ -335,7 +504,7 @@ public class TrackingController implements Initializable {
     @FXML
     private void handleShipmentClick(MouseEvent event) {
         System.out.println("Navigate to Shipment");
-        //navigateToShipment(event);
+        navigateToPage(event, "shipment.fxml");
     }
 
     @FXML
@@ -371,65 +540,12 @@ public class TrackingController implements Initializable {
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                System.out.println("User logged out");
-                navigateToPage(event, "login.fxml");
+                auth.logout();
+                if (!SessionManager.getInstance().isLoggedIn()){
+                    navigateToPage(event, "login.fxml");
+                }
                 //System.exit(0);
             }
         });
-    }
-
-    // Model classes
-    public static class ParcelItem {
-        private final SimpleStringProperty id;
-        private final SimpleStringProperty dimension;
-        private final SimpleStringProperty weight;
-        private final SimpleStringProperty type;
-
-        public ParcelItem(String id, String dimension, String weight, String type) {
-            this.id = new SimpleStringProperty(id);
-            this.dimension = new SimpleStringProperty(dimension);
-            this.weight = new SimpleStringProperty(weight);
-            this.type = new SimpleStringProperty(type);
-        }
-
-        public String getId() { return id.get(); }
-        public void setId(String id) { this.id.set(id); }
-        public SimpleStringProperty idProperty() { return id; }
-
-        public String getDimension() { return dimension.get(); }
-        public void setDimension(String dimension) { this.dimension.set(dimension); }
-        public SimpleStringProperty dimensionProperty() { return dimension; }
-
-        public String getWeight() { return weight.get(); }
-        public void setWeight(String weight) { this.weight.set(weight); }
-        public SimpleStringProperty weightProperty() { return weight; }
-
-        public String getType() { return type.get(); }
-        public void setType(String type) { this.type.set(type); }
-        public SimpleStringProperty typeProperty() { return type; }
-    }
-
-    public static class LogItem {
-        private final SimpleStringProperty datetime;
-        private final SimpleStringProperty status;
-        private final SimpleStringProperty message;
-
-        public LogItem(String datetime, String status, String message) {
-            this.datetime = new SimpleStringProperty(datetime);
-            this.status = new SimpleStringProperty(status);
-            this.message = new SimpleStringProperty(message);
-        }
-
-        public String getDatetime() { return datetime.get(); }
-        public void setDatetime(String datetime) { this.datetime.set(datetime); }
-        public SimpleStringProperty datetimeProperty() { return datetime; }
-
-        public String getStatus() { return status.get(); }
-        public void setStatus(String status) { this.status.set(status); }
-        public SimpleStringProperty statusProperty() { return status; }
-
-        public String getMessage() { return message.get(); }
-        public void setMessage(String message) { this.message.set(message); }
-        public SimpleStringProperty messageProperty() { return message; }
     }
 }

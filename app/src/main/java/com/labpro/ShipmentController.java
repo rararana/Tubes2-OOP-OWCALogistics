@@ -1,12 +1,11 @@
 package com.labpro;
 
-import com.labpro.model.DomesticShipment;
-import com.labpro.model.InternationalShipment;
 import com.labpro.model.Shipment;
 import com.labpro.repository.ShipmentRepository;
+import com.labpro.service.Authentication;
+import com.labpro.service.SessionManager;
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -70,6 +69,7 @@ public class ShipmentController implements Initializable {
     @FXML private TableColumn<Shipment, String> updatedAtColumn;
     @FXML private TableColumn<Shipment, Void> actionsColumn;
 
+    private Authentication auth = new Authentication();
     // Pagination elements
     @FXML private Label pageLabel;
     @FXML private Button prevBtn;
@@ -380,18 +380,13 @@ public class ShipmentController implements Initializable {
             Parent root = loader.load();
 
             // Get the tracking controller and pass the shipment data
-            Object controller = loader.getController();
+            TrackingController controller = loader.getController();
             if (controller != null) {
                 System.out.println("Controller found: " + controller.getClass().getName());
-                // Assuming the tracking controller has a method to set shipment data
-                try {
-                    controller.getClass().getMethod("setShipmentData", Shipment.class).invoke(controller, shipment);
-                    System.out.println("Successfully passed shipment data to tracking controller");
-                } catch (NoSuchMethodException e) {
-                    System.out.println("Warning: setShipmentData method not found in tracking controller");
-                } catch (Exception e) {
-                    System.out.println("Warning: Could not pass shipment data to tracking controller: " + e.getMessage());
-                }
+
+                // Pass shipment data to tracking controller
+                controller.setShipmentData(shipment);
+                System.out.println("Successfully passed shipment data to tracking controller");
             } else {
                 System.out.println("Warning: No controller found for tracking.fxml");
             }
@@ -652,8 +647,11 @@ public class ShipmentController implements Initializable {
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                System.out.println("User logged out");
-                navigateToPage(event, "login.fxml");
+                auth.logout();
+                if (!SessionManager.getInstance().isLoggedIn()){
+                    navigateToPage(event, "login.fxml");
+                }
+                //System.exit(0);
             }
         });
     }
