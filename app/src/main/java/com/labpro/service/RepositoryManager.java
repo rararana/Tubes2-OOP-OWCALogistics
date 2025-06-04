@@ -16,7 +16,7 @@ public class RepositoryManager {
         regenerateRepositories();
     }
 
-    public static RepositoryManager getInstance() {
+    public static RepositoryManager getCurrentInstance() {
         return currentInstance;
     }
 

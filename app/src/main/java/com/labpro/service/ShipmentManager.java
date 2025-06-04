@@ -12,7 +12,7 @@ public class ShipmentManager {
     private final ShipmentRepository repository;
 
     public ShipmentManager() {
-        this.repository = RepositoryManager.getInstance().getShipmentRepository();
+        this.repository = RepositoryManager.getCurrentInstance().getShipmentRepository();
     }
 
     public ShipmentManager(ShipmentRepository repository) {

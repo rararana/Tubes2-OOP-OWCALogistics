@@ -11,7 +11,7 @@ public class CourierManager {
     private final CourierRepository courierRepo;
 
     public CourierManager() {
-        this.courierRepo = RepositoryManager.getInstance().getCourierRepository();
+        this.courierRepo = RepositoryManager.getCurrentInstance().getCourierRepository();
     }
 
     public boolean createCourier(Courier courier) throws IOException {
