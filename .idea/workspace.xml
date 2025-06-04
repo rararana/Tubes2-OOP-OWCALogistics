@@ -5,11 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="289941a4-a1be-4eb1-9175-6d6071de9f07" name="Changes" comment="chore: remove .idea">
-      <change beforePath="$PROJECT_DIR$/app/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/labpro/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/labpro/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/labpro/ShipmentController.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/labpro/ShipmentController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/labpro/model/SearchCriteria.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/labpro/model/SearchCriteria.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/labpro/service/ShipmentSearcherImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/labpro/service/ShipmentSearcherImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/resources/fxml/shipment.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/resources/fxml/shipment.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

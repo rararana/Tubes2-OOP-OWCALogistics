@@ -416,19 +416,14 @@ public class ShipmentController implements Initializable {
 
         shipmentTable.getSelectionModel().clearSelection();
         shipmentTable.setItems(pageData);
-<<<<<<< Updated upstream
-        shipmentTable.refresh(); // Force refresh table display
+        shipmentTable.refresh();
     }
 
-    // Method tambahan untuk memastikan table di-refresh dengan benar
     public void refreshTable() {
         Platform.runLater(() -> {
             shipmentTable.refresh();
             shipmentTable.getSelectionModel().clearSelection();
         });
-=======
-        shipmentTable.refresh();
->>>>>>> Stashed changes
     }
 
     private void calculateTotalPages() {
