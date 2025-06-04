@@ -101,6 +101,10 @@ public class ShipmentController implements Initializable {
         addMenuHoverEffect(logoutMenuItem);
     }
 
+    public void refreshData() {
+        loadData();
+    }
+
     private void addMenuHoverEffect(HBox menuItem) {
         if (menuItem == null) return;
 
@@ -327,7 +331,7 @@ public class ShipmentController implements Initializable {
     }
 
     // Method tambahan untuk memastikan table di-refresh dengan benar
-    private void refreshTable() {
+    public void refreshTable() {
         Platform.runLater(() -> {
             shipmentTable.refresh();
             shipmentTable.getSelectionModel().clearSelection();
@@ -446,9 +450,9 @@ public class ShipmentController implements Initializable {
     }
 
     @FXML
-    private void handleAdd() {
+    private void handleAdd(MouseEvent event) {
         System.out.println("Add clicked");
-        // Add new shipment logic here
+        navigateToPage(event, "addshipment.fxml");
     }
 
     // Table action handlers
