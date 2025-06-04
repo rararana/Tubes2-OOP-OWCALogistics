@@ -1,9 +1,17 @@
 package com.labpro;
 
+import java.io.IOException;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ResourceBundle;
+
 import com.labpro.model.Shipment;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
+import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
+
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -15,20 +23,21 @@ import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-
-import java.io.IOException;
-import java.net.URL;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.ResourceBundle;
 
 public class ShipmentController implements Initializable {
 
@@ -81,9 +90,11 @@ public class ShipmentController implements Initializable {
     // Data - Fixed: Using proper generic type
     private ObservableList<Shipment> shipmentData;
     private List<Shipment> allShipments;
+    private ShipmentRepository shipmentRepo;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
         setupTable();
         setupSidebarHoverEffects();
         loadData();
@@ -282,7 +293,6 @@ public class ShipmentController implements Initializable {
 
     private void loadData() {
         try {
-            ShipmentRepository shipmentRepo = new ShipmentRepository();
             ObservableList<com.labpro.model.Shipment> repoShipments = shipmentRepo.findAll();
 
             allShipments = new ArrayList<>();

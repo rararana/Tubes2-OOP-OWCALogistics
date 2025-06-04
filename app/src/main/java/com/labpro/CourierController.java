@@ -8,6 +8,7 @@ import com.labpro.model.InternationalShipment;
 import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
+import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
 import javafx.animation.FadeTransition;
 import javafx.beans.property.SimpleStringProperty;
@@ -85,6 +86,7 @@ public class CourierController implements Initializable {
 
     private Authentication auth = new Authentication();
     private ObservableList<Courier> courierData;
+    private CourierRepository courierRepo;
     private List<Courier> allCouriers; // Store all courier data
     private int currentPage = 1;
     private int totalPages = 1;
@@ -92,6 +94,7 @@ public class CourierController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        courierRepo = RepositoryManager.getInstance().getCourierRepository();
         setupTable();
         loadData();
         updatePagination();
@@ -328,7 +331,6 @@ public class CourierController implements Initializable {
 
     private void loadData() {
         try {
-            CourierRepository courierRepo = new CourierRepository();
             ObservableList<com.labpro.model.Courier> repoCouriers = courierRepo.findAll();
 
             allCouriers = new ArrayList<>();

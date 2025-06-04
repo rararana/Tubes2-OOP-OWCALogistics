@@ -123,11 +123,16 @@
                                     </children>
                                 </VBox>
                                 <!-- User Avatar -->
-                                <Circle fx:id="userAvatar" fill="#629fcc" radius="20.0" stroke="#ffffff00" strokeWidth="2.0">
-                                    <HBox.margin>
-                                        <Insets left="15.0" />
-                                    </HBox.margin>
-                                </Circle>
+                                <HBox alignment="CENTER_RIGHT">
+                                    <children>
+                                        <ImageView fx:id="userAvatarView" fitWidth="40" fitHeight="40" preserveRatio="false">
+                                            <HBox.margin>
+                                                <Insets left="15.0" />
+                                            </HBox.margin>
+                                        </ImageView>
+                                    </children>
+                                </HBox>
+
                             </children>
                             <VBox.margin>
                                 <Insets bottom="25.0" />
@@ -178,13 +183,6 @@
                                         <!-- Form Fields -->
                                         <VBox spacing="20.0">
                                             <children>
-                                                <!-- Username Field -->
-                                                <VBox spacing="8.0">
-                                                    <children>
-                                                        <Label style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 14px;" text="Username" />
-                                                        <TextField fx:id="usernameField" prefHeight="45.0" promptText="Lorem Ipsum" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 12px; -fx-font-size: 14px;" />
-                                                    </children>
-                                                </VBox>
 
                                                 <!-- Name Field -->
                                                 <VBox spacing="8.0">

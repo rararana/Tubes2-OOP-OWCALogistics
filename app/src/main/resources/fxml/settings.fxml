@@ -218,7 +218,7 @@
                                                 <Label style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 18px;" text="File Storage" />
                                                 <HBox alignment="CENTER_LEFT" spacing="15.0">
                                                     <children>
-                                                        <TextField fx:id="fileStorageField" prefHeight="45.0" prefWidth="400.0" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 12px; -fx-font-size: 14px;" text="C:\Data\Tubes2OOP" />
+                                                        <TextField fx:id="fileStorageField" prefHeight="45.0" prefWidth="400.0" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 12px; -fx-font-size: 14px;" text="" />
                                                         <Button fx:id="browseBtn" mnemonicParsing="false" onAction="#handleBrowse" prefHeight="45.0" prefWidth="100.0" style="-fx-background-color: #334EAC; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8px;" text="Browse" />
                                                     </children>
                                                 </HBox>
@@ -245,6 +245,11 @@
                                                 </HBox>
                                             </children>
                                         </VBox>
+                                        <Button fx:id="saveBtn" mnemonicParsing="false" onAction="#handleSaveChanges" prefHeight="41.0" prefWidth="153.0" style="-fx-background-color: #334EAC; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8px;" text="Save Changes">
+                                            <VBox.margin>
+                                                <Insets top="10.0" />
+                                            </VBox.margin>
+                                        </Button>
                                     </children>
                                 </VBox>
                             </children>

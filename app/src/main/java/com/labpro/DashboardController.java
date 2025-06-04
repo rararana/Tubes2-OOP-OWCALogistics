@@ -7,6 +7,7 @@ import java.util.ResourceBundle;
 import com.labpro.controller.CourierDashboard;
 import com.labpro.controller.ShipmentSummary;
 import com.labpro.enums.Status;
+import com.labpro.model.Courier;
 import com.labpro.model.Shipment;
 import com.labpro.service.Authentication;
 import com.labpro.service.SessionManager;
@@ -32,8 +33,11 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
+import javafx.scene.shape.Circle;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -50,6 +54,7 @@ public class DashboardController implements Initializable {
     @FXML private Label pageLabel;
     @FXML private Button prevBtn;
     @FXML private Button nextBtn;
+    @FXML private Button avatarBtn;
 
     // Navigation menu items
     @FXML private HBox dashboardMenuItem;
@@ -63,6 +68,8 @@ public class DashboardController implements Initializable {
     private int currentPage = 1;
     private int totalPages = 2;
     private int itemsPerPage = 8;
+    private Courier currentCourier = SessionManager.getInstance().getCurrentUser().getCourier();
+
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -71,6 +78,22 @@ public class DashboardController implements Initializable {
         setupPagination();
         updatePageLabel();
         setupMenuHoverEffects();
+
+        // Load image from relative path or resource
+        String photoPath = currentCourier.getPhoto();
+        Image image = new Image("file:" + photoPath);
+
+        // Create circular image view
+        ImageView imageView = new ImageView(image);
+        imageView.setFitWidth(40);
+        imageView.setFitHeight(40);
+        imageView.setPreserveRatio(false);
+        imageView.setSmooth(true);
+        imageView.setClip(new Circle(20, 20, 20));
+
+        // Set image on button
+        avatarBtn.setGraphic(imageView);
+        avatarBtn.setText(""); // ensure no text shows
     }
 
     private void setupMenuHoverEffects() {

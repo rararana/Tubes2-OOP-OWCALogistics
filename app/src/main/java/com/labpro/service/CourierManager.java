@@ -1,17 +1,17 @@
 package com.labpro.service;
 
-import com.labpro.model.Courier;
-import com.labpro.repository.CourierRepository;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import com.labpro.model.Courier;
+import com.labpro.repository.CourierRepository;
 
 public class CourierManager {
     private final CourierRepository courierRepo;
 
     public CourierManager() {
-        this.courierRepo = new CourierRepository();
+        this.courierRepo = RepositoryManager.getInstance().getCourierRepository();
     }
 
     public boolean createCourier(Courier courier) throws IOException {

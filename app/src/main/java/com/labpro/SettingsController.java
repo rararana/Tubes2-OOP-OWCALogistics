@@ -1,28 +1,35 @@
-package com.labpro;
-
-import com.labpro.service.SessionManager;
-import javafx.animation.FadeTransition;
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
-import javafx.geometry.Rectangle2D;
-import com.labpro.service.Authentication;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.*;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.HBox;
-import javafx.scene.shape.Circle;
-import javafx.stage.DirectoryChooser;
-import javafx.stage.Screen;
-import javafx.stage.Stage;
-import javafx.stage.FileChooser;
-import javafx.util.Duration;
+ package com.labpro;
 
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import com.labpro.service.Authentication;
+import com.labpro.service.RepositoryManager;
+import com.labpro.service.SessionManager;
+
+import javafx.animation.FadeTransition;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.shape.Circle;
+import javafx.stage.DirectoryChooser;
+import javafx.stage.FileChooser;
+import javafx.stage.Screen;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
 public class SettingsController implements Initializable {
 
@@ -31,12 +38,16 @@ public class SettingsController implements Initializable {
     @FXML private Circle userAvatar;
 
     private Authentication auth = new Authentication();
+    private String currentPath;
+    private File selectedDirectory;
+
     // Settings Components
     @FXML private TextField fileStorageField;
     @FXML private Button browseBtn;
     @FXML private ComboBox<String> fileFormatComboBox;
     @FXML private Button loadPluginBtn;
     @FXML private Button removePluginBtn;
+    @FXML private Button saveBtn;
 
     // Menu Items
     @FXML private HBox overviewMenuItem;
@@ -57,12 +68,8 @@ public class SettingsController implements Initializable {
 
     private void initializeFileFormats() {
         fileFormatComboBox.getItems().addAll(
-                "PDF (.pdf)",
-                "Excel (.xlsx)",
-                "CSV (.csv)",
                 "JSON (.json)",
-                "XML (.xml)",
-                "Text (.txt)"
+                "XML (.xml)"
         );
     }
 
@@ -96,7 +103,7 @@ public class SettingsController implements Initializable {
         directoryChooser.setTitle("Select Storage Directory");
 
         // Set initial directory if the current path exists
-        String currentPath = fileStorageField.getText();
+        currentPath = fileStorageField.getText();
         if (currentPath != null && !currentPath.isEmpty()) {
             File currentDir = new File(currentPath);
             if (currentDir.exists() && currentDir.isDirectory()) {
@@ -105,7 +112,8 @@ public class SettingsController implements Initializable {
         }
 
         Stage stage = (Stage) browseBtn.getScene().getWindow();
-        File selectedDirectory = directoryChooser.showDialog(stage);
+        selectedDirectory = directoryChooser.showDialog(stage);
+        currentPath = selectedDirectory.getAbsolutePath();
 
         if (selectedDirectory != null) {
             fileStorageField.setText(selectedDirectory.getAbsolutePath());
@@ -136,6 +144,19 @@ public class SettingsController implements Initializable {
         // Here you would implement plugin removal logic
         // For now, just show a confirmation dialog
         showInfoAlert("Remove Plugin", "Plugin removal functionality will be implemented here.");
+    }
+
+    @FXML
+    private void handleSaveChanges(){
+        if (selectedDirectory == null) {
+            showError("No Directory Selected", "Please select a directory before saving changes.");
+            return;
+        }
+
+        String newPath = selectedDirectory.getAbsolutePath();
+        RepositoryManager.getInstance().setBaseFilePath(newPath);
+
+        showSuccessAlert("Directory Saved", "All repository file paths have been updated to:\n" + newPath);
     }
 
     private void navigateToPage(MouseEvent event, String pageName) {
