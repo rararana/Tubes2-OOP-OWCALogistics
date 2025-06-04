@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.OverviewController">
+    <left>
+        <!-- Sidebar Menu -->
+        <VBox prefWidth="250.0" spacing="0.0" style="-fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #334EAC, #5D79C0);" BorderPane.alignment="CENTER">
+            <children>
+                <!-- Logo Section -->
+                <VBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-padding: 30 20 40 20;">
+                    <children>
+                        <Label text="Delivora" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="28.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <!-- Management Section -->
+                <VBox spacing="5.0" style="-fx-padding: 0 20 20 20;">
+                    <children>
+                        <Label style="-fx-padding: 0 0 10 0;" text="MANAGEMENT" textFill="#A8B3FF">
+                            <font>
+                                <Font name="System Bold" size="12.0" />
+                            </font>
+                        </Label>
+
+                        <!-- Overview Menu Item -->
+                        <HBox fx:id="overviewMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleOverviewClick" spacing="15.0" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 8; -fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: white; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Overview" textFill="WHITE">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+
+                        <!-- Shipment Menu Item -->
+                        <HBox fx:id="shipmentMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleShipmentClick" spacing="15.0" style="-fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Shipment" textFill="#A8B3FF">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+
+                        <!-- Courier Menu Item -->
+                        <HBox fx:id="courierMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleCourierClick" spacing="15.0" style="-fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Courier" textFill="#A8B3FF">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+
+                        <!-- Parcel Menu Item -->
+                        <HBox fx:id="parcelMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleParcelClick" spacing="15.0" style="-fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Parcel" textFill="#A8B3FF">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Support Section -->
+                <VBox spacing="5.0" style="-fx-padding: 0 20 20 20;">
+                    <children>
+                        <Label style="-fx-padding: 0 0 10 0;" text="SUPPORT" textFill="#A8B3FF">
+                            <font>
+                                <Font name="System Bold" size="12.0" />
+                            </font>
+                        </Label>
+
+                        <!-- Profile Menu Item -->
+<!--                        <HBox fx:id="profileMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleProfileClick" spacing="15.0" style="-fx-padding: 12 15;">-->
+<!--                            <children>-->
+<!--                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />-->
+<!--                                <Label text="Profile" textFill="#A8B3FF">-->
+<!--                                    <font>-->
+<!--                                        <Font size="14.0" />-->
+<!--                                    </font>-->
+<!--                                </Label>-->
+<!--                            </children>-->
+<!--                        </HBox>-->
+
+                        <!-- Settings Menu Item -->
+                        <HBox fx:id="settingsMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleSettingsClick" spacing="15.0" style="-fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Settings" textFill="#A8B3FF">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Spacer to push logout to bottom -->
+                <Region VBox.vgrow="ALWAYS" />
+
+                <!-- Logout Section -->
+                <VBox style="-fx-padding: 20;">
+                    <children>
+                        <HBox fx:id="logoutMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleLogoutClick" spacing="15.0" style="-fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Logout" textFill="#A8B3FF">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <!-- Main Content Area -->
+        <VBox prefHeight="800.0" prefWidth="1350.0" spacing="20.0" style="-fx-padding: 20;">
+            <children>
+                <!-- Welcome Header -->
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Welcome, Admin!" textFill="#333333">
+                            <font>
+                                <Font name="System Bold" size="28.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <!-- User Info -->
+                        <VBox alignment="CENTER_RIGHT" spacing="5.0">
+                            <children>
+                                <Label text="Username" textFill="#666666">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                </Label>
+                                <Label text="Admin" textFill="#334eac">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+                        <!-- User Avatar -->
+                        <Circle fx:id="userAvatar" fill="#629fcc" radius="20.0" stroke="#ffffff00" strokeWidth="2.0">
+                            <HBox.margin>
+                                <Insets left="15.0" />
+                            </HBox.margin>
+                        </Circle>
+                    </children>
+                </HBox>
+
+                <!-- Statistics Cards Row -->
+                <HBox alignment="CENTER" spacing="20.0">
+                    <children>
+                        <!-- Total Shipment Card -->
+                        <VBox fx:id="shipmentCard" alignment="CENTER" minHeight="116.0" prefHeight="200.0" prefWidth="281.0" spacing="10.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 48;">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" prefHeight="24.0" prefWidth="207.0" spacing="5.0">
+                                    <children>
+                                        <Region prefHeight="24.0" prefWidth="24.0" style="-fx-background-color: #629FCC; -fx-background-radius: 5;" />
+                                        <Label prefHeight="17.0" prefWidth="128.0" text="TOTAL SHIPMENT" textFill="#1c1c1cbf">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                <Label fx:id="totalShipmentLabel" text="100" textFill="#1c1c1cbf">
+                                    <font>
+                                        <Font name="System Bold" size="36.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <!-- Total Courier Card -->
+                        <VBox fx:id="courierCard" alignment="CENTER" minHeight="120.0" prefHeight="200.0" prefWidth="281.0" spacing="10.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 50;">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Region prefHeight="24.0" prefWidth="24.0" style="-fx-background-color: #334EAC; -fx-background-radius: 5;" />
+                                        <Label prefHeight="20.0" prefWidth="109.0" text="TOTAL COURIER" textFill="#1c1c1cbf">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                <Label fx:id="totalCourierLabel" text="125" textFill="#1e1e1ebf">
+                                    <font>
+                                        <Font name="System Bold" size="36.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <!-- Total Parcel Card -->
+                        <VBox fx:id="parcelCard" alignment="CENTER" minHeight="120.0" prefHeight="222.0" prefWidth="281.0" spacing="10.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 50;">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Region prefHeight="24.0" prefWidth="24.0" style="-fx-background-color: #629FCC; -fx-background-radius: 5;">
+                                 <padding>
+                                    <Insets top="-200.0" />
+                                 </padding></Region>
+                                        <Label text="TOTAL PARCEL" textFill="#1c1c1cbf">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                <Label fx:id="totalParcelLabel" text="350" textFill="#1e1e1ebf">
+                                    <font>
+                                        <Font name="System Bold" size="36.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <!-- Current Time Card -->
+                        <VBox fx:id="timeCard" alignment="CENTER" minHeight="102.0" prefHeight="244.0" prefWidth="317.0" spacing="10.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 50;">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" prefHeight="20.0" prefWidth="254.0" spacing="10.0">
+                                    <children>
+                                        <Region prefHeight="24.0" prefWidth="24.0" style="-fx-background-color: #334EAC; -fx-background-radius: 5;" />
+                                        <Label prefHeight="20.0" prefWidth="155.0" text="CURRENT TIME" textFill="#1c1c1cbf">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                <!-- Clock Circle -->
+                                <StackPane prefHeight="70.0" prefWidth="70.0">
+                                    <children>
+                                        <Circle fill="#dceaf5" radius="50.0" strokeWidth="8.0">
+                                 <stroke>
+                                    <LinearGradient endY="1.0">
+                                       <stops>
+                                          <Stop>
+                                             <color>
+                                                <Color red="1.0" green="0.95686274766922" blue="0.8823529481887817" />
+                                             </color>
+                                          </Stop>
+                                          <Stop offset="1.0">
+                                             <color>
+                                                <Color red="0.8627451062202454" green="0.9176470637321472" blue="0.9607843160629272" />
+                                             </color>
+                                          </Stop>
+                                       </stops>
+                                    </LinearGradient>
+                                 </stroke></Circle>
+                                        <Label fx:id="currentTimeLabel" prefHeight="44.0" prefWidth="63.0" text="16:25" textAlignment="CENTER" textFill="#4687b7">
+                                            <font>
+                                                <Font name="System Bold" size="18.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </StackPane>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <!-- Bottom Section -->
+                <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <!-- Statistics Chart Area -->
+                        <VBox alignment="CENTER" minHeight="280.0" spacing="20.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 20;" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Activate your plugin to get statistics" textFill="#888888">
+                                    <font>
+                                        <Font size="16.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <!-- Recent Shipment Panel -->
+                        <VBox prefWidth="280.0" spacing="15.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 20;">
+                            <children>
+                                <Label text="Recent shipment" textFill="#1c1c1cbf">
+                                    <font>
+                                        <Font name="System Bold" size="18.0" />
+                                    </font>
+                                </Label>
+
+                                <!-- Shipment List -->
+                                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: transparent; -fx-background-color: transparent;">
+                                    <content>
+                                        <VBox fx:id="recentShipmentList" spacing="8.0">
+                                            <children>
+                                                <VBox spacing="3.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 12;">
+                                                    <children>
+                                                        <Label text="#10223232323" textFill="#333333">
+                                                            <font>
+                                                                <Font name="System Bold" size="12.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <Label text="Destination" textFill="#666666">
+                                                            <font>
+                                                                <Font size="10.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="3.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 12;">
+                                                    <children>
+                                                        <Label text="#10223232323" textFill="#333333">
+                                                            <font>
+                                                                <Font name="System Bold" size="12.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <Label text="Destination" textFill="#666666">
+                                                            <font>
+                                                                <Font size="10.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="3.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 12;">
+                                                    <children>
+                                                        <Label text="#10223232323" textFill="#333333">
+                                                            <font>
+                                                                <Font name="System Bold" size="12.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <Label text="Destination" textFill="#666666">
+                                                            <font>
+                                                                <Font size="10.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="3.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 12;">
+                                                    <children>
+                                                        <Label text="#10223232323" textFill="#333333">
+                                                            <font>
+                                                                <Font name="System Bold" size="12.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <Label text="Destination" textFill="#666666">
+                                                            <font>
+                                                                <Font size="10.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="3.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 12;">
+                                                    <children>
+                                                        <Label text="#10223232323" textFill="#333333">
+                                                            <font>
+                                                                <Font name="System Bold" size="12.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <Label text="Destination" textFill="#666666">
+                                                            <font>
+                                                                <Font size="10.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="3.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 12;">
+                                                    <children>
+                                                        <Label text="#10223232323" textFill="#333333">
+                                                            <font>
+                                                                <Font name="System Bold" size="12.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <Label text="Destination" textFill="#666666">
+                                                            <font>
+                                                                <Font size="10.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </VBox>
+                                    </content>
+                                </ScrollPane>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

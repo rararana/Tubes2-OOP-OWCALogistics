@@ -1,5 +1,7 @@
 package com.labpro.model;
 
+import com.labpro.base.Identifiable;
+import com.labpro.enums.Status;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;

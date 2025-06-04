@@ -7,7 +7,7 @@ import com.labpro.model.Courier;
 
 public class CourierRepository extends Repository<Courier, Integer> {
     public CourierRepository(){
-        super("data/courier.json", Courier.class);
+        super("app/data/courier.json", Courier.class);
     }
 
     @Override
@@ -18,6 +18,10 @@ public class CourierRepository extends Repository<Courier, Integer> {
         super.addItem(item);
     }
 
+    public List<Courier> getAllCouriers() throws IOException {
+        return super.findAll();
+    }
+  
 //    @Override // soft delete for courier
 //    public boolean delete(Integer id) throws IOException {
 //        List<Courier> data = dataStore.readList(type);

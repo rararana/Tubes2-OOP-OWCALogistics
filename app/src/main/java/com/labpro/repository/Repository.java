@@ -1,14 +1,17 @@
 package com.labpro.repository;
 
-import com.labpro.base.Identifiable;
-import com.labpro.util.DataStore;
-
+import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class Repository<T extends Identifiable<ID>, ID extends Comparable<ID>> {
+import com.labpro.base.Identifiable;
+import com.labpro.util.DataStore;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
+public class Repository<T extends Identifiable<ID>, ID> {
     protected final Class<T> type;
     protected final DataStore dataStore;
 
@@ -17,12 +20,13 @@ public class Repository<T extends Identifiable<ID>, ID extends Comparable<ID>> {
         assert filePath != null;
         assert type != null;
         this.dataStore = new DataStore(filePath);
+        System.out.println("Loading courier data from: " + new File("data/couriers.json").getAbsolutePath());
         this.type = type;
     }
 
     public void addItem(T item) throws IOException {
         assert item != null : "File path must not be null";
-        List<T> data = dataStore.readList(type);
+        ObservableList<T> data = dataStore.readList(type);
         data.add(item);
         dataStore.writeList(data);
     }
@@ -46,12 +50,12 @@ public class Repository<T extends Identifiable<ID>, ID extends Comparable<ID>> {
                 .orElse(null);
     }
 
-    public List<T> findAll() throws IOException {
+    public ObservableList<T> findAll() throws IOException {
         try {
             return dataStore.readList(type);
         } catch (IOException e) {
             System.out.println("Error in reading file " + e);
-            return new ArrayList<>();
+            return FXCollections.observableArrayList();
         }
     }
 
@@ -59,7 +63,7 @@ public class Repository<T extends Identifiable<ID>, ID extends Comparable<ID>> {
         assert id != null : "Id must not be null";
         List<T> data = dataStore.readList(type);
         List<T> updated = data.stream()
-                .filter(item -> !item.getID().equals(id)) 
+                .filter(item -> !item.getID().equals(id))
                 .collect(Collectors.toList());
         boolean deleted = updated.size() != data.size();
         if (deleted) {
@@ -74,7 +78,7 @@ public class Repository<T extends Identifiable<ID>, ID extends Comparable<ID>> {
 
     public ID getLastID() {
         try {
-            List<T> list = dataStore.readList(type);
+            ObservableList<T> list = dataStore.readList(type);
             if (list.isEmpty()) return null;
             ID maxId = list.stream()
                     .max((a, b) -> {

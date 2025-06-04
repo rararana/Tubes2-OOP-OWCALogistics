@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.SettingsController">
+    <left>
+        <!-- Sidebar Menu -->
+        <VBox prefWidth="250.0" spacing="0.0" style="-fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #334EAC, #5D79C0);" BorderPane.alignment="CENTER">
+            <children>
+                <!-- Logo Section -->
+                <VBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-padding: 30 20 40 20;">
+                    <children>
+                        <Label text="Delivora" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="28.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <!-- Management Section -->
+                <VBox spacing="5.0" style="-fx-padding: 0 20 20 20;">
+                    <children>
+                        <Label style="-fx-padding: 0 0 10 0;" text="MANAGEMENT" textFill="#A8B3FF">
+                            <font>
+                                <Font name="System Bold" size="12.0" />
+                            </font>
+                        </Label>
+
+                        <!-- Overview Menu Item -->
+                        <HBox fx:id="overviewMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleOverviewClick" spacing="15.0" style="-fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Overview" textFill="#A8B3FF">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+
+                        <!-- Shipment Menu Item -->
+                        <HBox fx:id="shipmentMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleShipmentClick" spacing="15.0" style="-fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Shipment" textFill="#A8B3FF">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+
+                        <!-- Courier Menu Item -->
+                        <HBox fx:id="courierMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleCourierClick" spacing="15.0" style="-fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Courier" textFill="#A8B3FF">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+
+                        <!-- Parcel Menu Item -->
+                        <HBox fx:id="parcelMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleParcelClick" spacing="15.0" style="-fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Parcel" textFill="#A8B3FF">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Support Section -->
+                <VBox spacing="5.0" style="-fx-padding: 0 20 20 20;">
+                    <children>
+                        <Label style="-fx-padding: 0 0 10 0;" text="SUPPORT" textFill="#A8B3FF">
+                            <font>
+                                <Font name="System Bold" size="12.0" />
+                            </font>
+                        </Label>
+
+                        <!-- Profile Menu Item -->
+<!--                        <HBox fx:id="profileMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleProfileClick" spacing="15.0" style="-fx-padding: 12 15;">-->
+<!--                            <children>-->
+<!--                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />-->
+<!--                                <Label text="Profile" textFill="#A8B3FF">-->
+<!--                                    <font>-->
+<!--                                        <Font size="14.0" />-->
+<!--                                    </font>-->
+<!--                                </Label>-->
+<!--                            </children>-->
+<!--                        </HBox>-->
+
+                        <!-- Settings Menu Item (Active) -->
+                        <HBox fx:id="settingsMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleSettingsClick" spacing="15.0" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 8; -fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: white; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Settings" textFill="WHITE">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Spacer to push logout to bottom -->
+                <Region VBox.vgrow="ALWAYS" />
+
+                <!-- Logout Section -->
+                <VBox style="-fx-padding: 20;">
+                    <children>
+                        <HBox fx:id="logoutMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleLogoutClick" spacing="15.0" style="-fx-padding: 12 15;">
+                            <children>
+                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <Label text="Logout" textFill="#A8B3FF">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <!-- Scrollable Main Content -->
+        <ScrollPane fx:id="mainScrollPane" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: #F5F7FA; -fx-background: #F5F7FA;" vbarPolicy="AS_NEEDED">
+            <content>
+                <VBox minHeight="0" prefWidth="800.0" style="-fx-background-color: #F5F7FA;">
+                    <padding>
+                        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                    </padding>
+                    <children>
+                        <!-- Header -->
+                        <HBox alignment="CENTER_RIGHT">
+                            <children>
+                                <Label text="Support &gt; Settings" textFill="GRAY">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                                <Region HBox.hgrow="ALWAYS" />
+                                <!-- User Info -->
+                                <VBox alignment="CENTER_RIGHT" spacing="5.0">
+                                    <children>
+                                        <Label text="Username" textFill="#666666">
+                                            <font>
+                                                <Font size="12.0" />
+                                            </font>
+                                        </Label>
+                                        <Label text="Admin" style="-fx-text-fill: #334eac;">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </VBox>
+                                <!-- User Avatar -->
+                                <Circle fx:id="userAvatar" fill="#629fcc" radius="20.0" stroke="#ffffff00" strokeWidth="2.0">
+                                    <HBox.margin>
+                                        <Insets left="15.0" />
+                                    </HBox.margin>
+                                </Circle>
+                            </children>
+                            <VBox.margin>
+                                <Insets bottom="25.0" />
+                            </VBox.margin>
+                        </HBox>
+
+                        <!-- Title -->
+                        <HBox alignment="CENTER" spacing="20.0">
+                            <children>
+                                <Label prefHeight="30.0" text="Settings" textFill="#2C3E50">
+                                    <font>
+                                        <Font name="System Bold" size="20.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                            <VBox.margin>
+                                <Insets bottom="30.0" />
+                            </VBox.margin>
+                        </HBox>
+
+                        <!-- Settings Form Container -->
+                        <HBox alignment="CENTER" prefWidth="800.0">
+                            <children>
+                                <VBox alignment="TOP_CENTER" maxWidth="600.0" prefWidth="600.0" spacing="30.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                                    <padding>
+                                        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+                                    </padding>
+                                    <children>
+                                        <!-- File Storage Section -->
+                                        <VBox spacing="15.0">
+                                            <children>
+                                                <Label style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 18px;" text="File Storage" />
+                                                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                                    <children>
+                                                        <TextField fx:id="fileStorageField" prefHeight="45.0" prefWidth="400.0" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 12px; -fx-font-size: 14px;" text="C:\Data\Tubes2OOP" />
+                                                        <Button fx:id="browseBtn" mnemonicParsing="false" onAction="#handleBrowse" prefHeight="45.0" prefWidth="100.0" style="-fx-background-color: #334EAC; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8px;" text="Browse" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- File Format Section -->
+                                        <VBox spacing="15.0">
+                                            <children>
+                                                <Label style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 18px;" text="File Format" />
+                                                <ComboBox fx:id="fileFormatComboBox" prefHeight="45.0" prefWidth="520.0" promptText="Choose file format" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-font-size: 14px;" />
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Plugin Management Section -->
+                                        <VBox spacing="15.0">
+                                            <children>
+                                                <Label style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 18px;" text="Plugin Management" />
+                                                <HBox alignment="CENTER" spacing="15.0">
+                                                    <children>
+                                                        <Button fx:id="loadPluginBtn" mnemonicParsing="false" onAction="#handleLoadPlugin" prefHeight="45.0" prefWidth="250.0" style="-fx-background-color: #334EAC; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8px;" text="Load Plugin" />
+                                                        <Button fx:id="removePluginBtn" mnemonicParsing="false" onAction="#handleRemovePlugin" prefHeight="45.0" prefWidth="250.0" style="-fx-background-color: #B0C4DE; -fx-text-fill: #334EAC; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8px;" text="Remove Plugin" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

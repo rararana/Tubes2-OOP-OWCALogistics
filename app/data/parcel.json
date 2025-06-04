@@ -6,6 +6,7 @@
     "height" : 69.04
   },
   "weight" : 364.11,
+  "status" : "Registered",
   "type" : "fashion"
 }, {
   "id" : 2,
@@ -15,6 +16,7 @@
     "height" : 62.51
   },
   "weight" : 722.7,
+  "status" : "Registered",
   "type" : "books"
 }, {
   "id" : 3,
@@ -24,6 +26,7 @@
     "height" : 22.17
   },
   "weight" : 221.02,
+  "status" : "Registered",
   "type" : "document"
 }, {
   "id" : 4,
@@ -33,6 +36,7 @@
     "height" : 54.31
   },
   "weight" : 513.48,
+  "status" : "Registered",
   "type" : "fashion"
 }, {
   "id" : 5,
@@ -42,6 +46,7 @@
     "height" : 85.59
   },
   "weight" : 140.59,
+  "status" : "Registered",
   "type" : "food"
 }, {
   "id" : 6,
@@ -51,6 +56,7 @@
     "height" : 80.22
   },
   "weight" : 517.26,
+  "status" : "Registered",
   "type" : "fashion"
 }, {
   "id" : 7,
@@ -60,6 +66,7 @@
     "height" : 87.03
   },
   "weight" : 262.87,
+  "status" : "Registered",
   "type" : "document"
 }, {
   "id" : 8,
@@ -69,6 +76,7 @@
     "height" : 99.84
   },
   "weight" : 214.66,
+  "status" : "Registered",
   "type" : "fashion"
 }, {
   "id" : 9,
@@ -78,6 +86,7 @@
     "height" : 69.87
   },
   "weight" : 490.1,
+  "status" : "Registered",
   "type" : "document"
 }, {
   "id" : 10,
@@ -87,6 +96,7 @@
     "height" : 79.79
   },
   "weight" : 49.67,
+  "status" : "Registered",
   "type" : "medicine"
 }, {
   "id" : 11,
@@ -96,6 +106,7 @@
     "height" : 75.2
   },
   "weight" : 531.42,
+  "status" : "Registered",
   "type" : "medicine"
 }, {
   "id" : 12,
@@ -105,6 +116,7 @@
     "height" : 94.48
   },
   "weight" : 687.04,
+  "status" : "Registered",
   "type" : "medicine"
 }, {
   "id" : 13,
@@ -114,6 +126,7 @@
     "height" : 20.81
   },
   "weight" : 66.75,
+  "status" : "Registered",
   "type" : "books"
 }, {
   "id" : 14,
@@ -123,6 +136,7 @@
     "height" : 83.77
   },
   "weight" : 783.53,
+  "status" : "Registered",
   "type" : "fashion"
 }, {
   "id" : 15,
@@ -132,6 +146,7 @@
     "height" : 75.23
   },
   "weight" : 327.57,
+  "status" : "Registered",
   "type" : "other"
 }, {
   "id" : 16,
@@ -141,6 +156,7 @@
     "height" : 24.82
   },
   "weight" : 225.38,
+  "status" : "Registered",
   "type" : "food"
 }, {
   "id" : 17,
@@ -150,6 +166,7 @@
     "height" : 56.86
   },
   "weight" : 728.19,
+  "status" : "Registered",
   "type" : "document"
 }, {
   "id" : 18,
@@ -159,6 +176,7 @@
     "height" : 85.13
   },
   "weight" : 202.1,
+  "status" : "Registered",
   "type" : "electronic"
 }, {
   "id" : 19,
@@ -168,6 +186,7 @@
     "height" : 21.75
   },
   "weight" : 210.94,
+  "status" : "Registered",
   "type" : "medicine"
 }, {
   "id" : 20,
@@ -177,6 +196,7 @@
     "height" : 47.96
   },
   "weight" : 358.72,
+  "status" : "Registered",
   "type" : "other"
 }, {
   "id" : 21,
@@ -186,6 +206,7 @@
     "height" : 29.24
   },
   "weight" : 460.2,
+  "status" : "Registered",
   "type" : "food"
 }, {
   "id" : 22,
@@ -195,6 +216,7 @@
     "height" : 37.89
   },
   "weight" : 496.89,
+  "status" : "Registered",
   "type" : "medicine"
 }, {
   "id" : 23,
@@ -204,6 +226,7 @@
     "height" : 92.67
   },
   "weight" : 669.32,
+  "status" : "Registered",
   "type" : "other"
 }, {
   "id" : 24,
@@ -213,6 +236,7 @@
     "height" : 46.53
   },
   "weight" : 627.2,
+  "status" : "Registered",
   "type" : "food"
 }, {
   "id" : 25,
@@ -222,6 +246,7 @@
     "height" : 45.75
   },
   "weight" : 583.23,
+  "status" : "Registered",
   "type" : "medicine"
 }, {
   "id" : 26,
@@ -231,6 +256,7 @@
     "height" : 10.64
   },
   "weight" : 351.54,
+  "status" : "Registered",
   "type" : "food"
 }, {
   "id" : 27,
@@ -240,6 +266,7 @@
     "height" : 15.79
   },
   "weight" : 761.11,
+  "status" : "Registered",
   "type" : "other"
 }, {
   "id" : 28,
@@ -249,6 +276,7 @@
     "height" : 22.93
   },
   "weight" : 283.86,
+  "status" : "Registered",
   "type" : "fashion"
 }, {
   "id" : 29,
@@ -258,6 +286,7 @@
     "height" : 29.01
   },
   "weight" : 238.88,
+  "status" : "Registered",
   "type" : "books"
 }, {
   "id" : 30,
@@ -267,6 +296,7 @@
     "height" : 39.56
   },
   "weight" : 219.42,
+  "status" : "Registered",
   "type" : "document"
 }, {
   "id" : 31,
@@ -276,6 +306,7 @@
     "height" : 86.95
   },
   "weight" : 369.47,
+  "status" : "Registered",
   "type" : "electronic"
 }, {
   "id" : 32,
@@ -285,6 +316,7 @@
     "height" : 18.57
   },
   "weight" : 91.68,
+  "status" : "Registered",
   "type" : "fashion"
 }, {
   "id" : 33,
@@ -294,6 +326,7 @@
     "height" : 75.11
   },
   "weight" : 36.71,
+  "status" : "Registered",
   "type" : "document"
 }, {
   "id" : 34,
@@ -303,6 +336,7 @@
     "height" : 27.82
   },
   "weight" : 954.75,
+  "status" : "Registered",
   "type" : "electronic"
 }, {
   "id" : 35,
@@ -312,6 +346,7 @@
     "height" : 62.96
   },
   "weight" : 968.03,
+  "status" : "Registered",
   "type" : "medicine"
 }, {
   "id" : 36,
@@ -321,6 +356,7 @@
     "height" : 45.82
   },
   "weight" : 7.74,
+  "status" : "Registered",
   "type" : "medicine"
 }, {
   "id" : 37,
@@ -330,6 +366,7 @@
     "height" : 90.9
   },
   "weight" : 148.89,
+  "status" : "Registered",
   "type" : "fashion"
 }, {
   "id" : 38,
@@ -339,6 +376,7 @@
     "height" : 77.18
   },
   "weight" : 302.24,
+  "status" : "Registered",
   "type" : "medicine"
 }, {
   "id" : 39,
@@ -348,6 +386,7 @@
     "height" : 33.41
   },
   "weight" : 411.22,
+  "status" : "Registered",
   "type" : "food"
 }, {
   "id" : 40,
@@ -357,6 +396,7 @@
     "height" : 59.14
   },
   "weight" : 563.34,
+  "status" : "Registered",
   "type" : "books"
 }, {
   "id" : 41,
@@ -366,6 +406,7 @@
     "height" : 77.25
   },
   "weight" : 212.67,
+  "status" : "Registered",
   "type" : "electronic"
 }, {
   "id" : 42,
@@ -375,6 +416,7 @@
     "height" : 40.12
   },
   "weight" : 678.45,
+  "status" : "Unregistered",
   "type" : "fashion"
 }, {
   "id" : 43,
@@ -384,6 +426,7 @@
     "height" : 69.42
   },
   "weight" : 245.8,
+  "status" : "Unregistered",
   "type" : "medicine"
 }, {
   "id" : 44,
@@ -393,6 +436,7 @@
     "height" : 51.67
   },
   "weight" : 329.15,
+  "status" : "Unregistered",
   "type" : "document"
 }, {
   "id" : 45,
@@ -402,6 +446,7 @@
     "height" : 28.19
   },
   "weight" : 398.9,
+  "status" : "Unregistered",
   "type" : "other"
 }, {
   "id" : 46,
@@ -411,6 +456,7 @@
     "height" : 10.0
   },
   "weight" : 1500.0,
+  "status" : "Unregistered",
   "type" : "Documents"
 }, {
   "id" : 47,
@@ -420,5 +466,6 @@
     "height" : 10.0
   },
   "weight" : 1500.0,
+  "status" : "Unregistered",
   "type" : "Documents"
 } ]
