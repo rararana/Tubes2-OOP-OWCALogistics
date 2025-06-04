@@ -1,8 +1,9 @@
 package com.labpro.repository;
 
-import java.io.IOException;
-
 import com.labpro.model.Courier;
+import com.labpro.model.Parcel;
+
+import java.io.IOException;
 
 public class CourierRepository extends Repository<Courier, Integer> {
     public CourierRepository(){
@@ -13,20 +14,7 @@ public class CourierRepository extends Repository<Courier, Integer> {
     public void addItem(Courier item) throws IOException {
         Integer lastId = getLastID();
         Integer newId = lastId + 1;
-        item.setID(newId);
+        item.setId(newId);
         super.addItem(item);
     }
-
-//    @Override // soft delete for courier
-//    public boolean delete(Integer id) throws IOException {
-//        List<Courier> data = dataStore.readList(type);
-//        for (Courier item : data) {
-//            if (item.getID().equals(id)) {
-//                item.setDeleted(true);
-//                dataStore.writeList(data);
-//                return true; // berhasil delete
-//            }
-//        }
-//        return false; // gagal delete
-//    }
 }

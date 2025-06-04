@@ -11,7 +11,6 @@ public class Courier implements Identifiable<Integer> {
     private Gender gender;
     private String photo;
     private LocalDate birthDate; // Format: yyyy-MM-dd
-    private boolean deleted = false; // for soft delete
 
     public Courier() {}
 
@@ -24,16 +23,12 @@ public class Courier implements Identifiable<Integer> {
         
     }
 
-    @Override
-    public void setID(Integer newID){ this.id = newID;}
-
-    @Override
-    public Integer getID() { return id; }
+    public void setId(Integer newId){ this.id = newId;}
+    public Integer getId() { return id; }
 
     public String getCourierName() {
         return courierName;
     }
-
     public void setCourierName(String courierName) {
         this.courierName = courierName;
     }
@@ -57,14 +52,6 @@ public class Courier implements Identifiable<Integer> {
     }
     public void setBirthDate(LocalDate birthDate) {
         this.birthDate = birthDate;
-    }
-
-    public boolean getDeleted() {
-        return deleted;
-    }
-
-    public void setDeleted(boolean delete) {
-        this.deleted = delete;
     }
 
     public String toString(){

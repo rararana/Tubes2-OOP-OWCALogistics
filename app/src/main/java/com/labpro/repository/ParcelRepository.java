@@ -1,8 +1,9 @@
 package com.labpro.repository;
 
-import java.io.IOException;
-
+import com.labpro.model.Courier;
 import com.labpro.model.Parcel;
+
+import java.io.IOException;
 
 public class ParcelRepository extends Repository<Parcel, Integer> {
     public ParcelRepository(){
@@ -11,9 +12,9 @@ public class ParcelRepository extends Repository<Parcel, Integer> {
 
     @Override
     public void addItem(Parcel item) throws IOException {
-        Integer lastID = getLastID();
-        Integer newID = lastID + 1;
-        item.setID(newID);
+        Integer lastId = getLastID();
+        Integer newId = lastId + 1;
+        item.setId(newId);
         super.addItem(item);
     }
 }

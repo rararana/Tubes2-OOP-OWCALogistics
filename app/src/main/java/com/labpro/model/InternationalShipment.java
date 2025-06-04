@@ -1,8 +1,5 @@
 package com.labpro.model;
-import com.fasterxml.jackson.annotation.JsonTypeName;
 
-
-@JsonTypeName("international")
 public class InternationalShipment extends Shipment {
     private CustomsInfo customsInfo;
 
@@ -21,9 +18,8 @@ public class InternationalShipment extends Shipment {
     public CustomsInfo getCustomsInfo() {
         return customsInfo;
     }
+
     public void setCustomsInfo(CustomsInfo customsInfo) {
         this.customsInfo = customsInfo;
     }
-
-    public String getType() { return "international"; }
 }
