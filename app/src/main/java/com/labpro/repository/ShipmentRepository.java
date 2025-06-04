@@ -5,6 +5,10 @@ import java.io.IOException;
 import com.labpro.model.Shipment;
 
 public class ShipmentRepository extends Repository<Shipment, Integer> {
+    public ShipmentRepository(){
+        super("app/data/shipment.json", Shipment.class);
+    }
+
     public ShipmentRepository(String filepath){
         super(filepath, Shipment.class);
     }
