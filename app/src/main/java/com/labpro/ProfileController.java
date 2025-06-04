@@ -32,6 +32,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
+import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
@@ -70,6 +71,8 @@ public class ProfileController implements Initializable {
     @FXML
     private HBox logoutMenuItem;
 
+    @FXML private ImageView userAvatarView;
+
     private Authentication auth = new Authentication();
 
     // Sample user data - in real app, this would come from database
@@ -82,6 +85,17 @@ public class ProfileController implements Initializable {
         loadUserData();
         setupProfileImage();
         setupMenuHoverEffects();
+
+        // Load user photo
+        String photoPath = currentCourier.getPhoto(); // e.g., "images/avatar.png"
+        Image avatar = new Image("file:" + photoPath); // Or use getClass().getResource(...) if it's in resources
+
+        // Set the image
+        userAvatarView.setImage(avatar);
+
+        // Apply circular clipping
+        Circle clip = new Circle(20, 20, 20); // centerX, centerY, radius
+        userAvatarView.setClip(clip);
     }
 
     private void setupMenuHoverEffects() {
@@ -133,9 +147,11 @@ public class ProfileController implements Initializable {
     private void setupProfileImage() {
         // Set default profile image or load existing one
         if (currentCourier.getPhoto() != null) {
+            System.out.println(currentCourier.getPhoto());
             try {
                 Image image = new Image("file:" + currentCourier.getPhoto());
                 profileImageView.setImage(image);
+                System.out.println("DEHBUGGGG");
             } catch (Exception e) {
                 setDefaultProfileImage();
             }
