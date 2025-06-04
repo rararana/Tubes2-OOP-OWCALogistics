@@ -123,11 +123,16 @@
                                     </children>
                                 </VBox>
                                 <!-- User Avatar -->
-                                <Circle fx:id="userAvatar" fill="#629fcc" radius="20.0" stroke="#ffffff00" strokeWidth="2.0">
-                                    <HBox.margin>
-                                        <Insets left="15.0" />
-                                    </HBox.margin>
-                                </Circle>
+                                <HBox alignment="CENTER_RIGHT">
+                                    <children>
+                                        <ImageView fx:id="userAvatarView" fitWidth="40" fitHeight="40" preserveRatio="false">
+                                            <HBox.margin>
+                                                <Insets left="15.0" />
+                                            </HBox.margin>
+                                        </ImageView>
+                                    </children>
+                                </HBox>
+
                             </children>
                             <VBox.margin>
                                 <Insets bottom="25.0" />
