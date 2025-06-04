@@ -19,7 +19,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class CourierDashboard implements Dashboard{
-    private final CourierRepository courierRepo = RepositoryManager.getCurrentInstance().getCourierRepository();
+    private final CourierRepository courierRepo = RepositoryManager.getInstance().getCourierRepository();
     private final ParcelManager parcelMgr = new ParcelManager();
     private final ShipmentManager shipmentMgr = new ShipmentManager();
     private final int couriersPerPage = 8;
