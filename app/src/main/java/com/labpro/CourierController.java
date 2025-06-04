@@ -7,6 +7,8 @@ import com.labpro.model.Courier;
 import com.labpro.model.InternationalShipment;
 import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ShipmentRepository;
+import com.labpro.service.Authentication;
+import com.labpro.service.SessionManager;
 import javafx.animation.FadeTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -81,6 +83,7 @@ public class CourierController implements Initializable {
     @FXML
     private Label pageLabel;
 
+    private Authentication auth = new Authentication();
     private ObservableList<Courier> courierData;
     private List<Courier> allCouriers; // Store all courier data
     private int currentPage = 1;
@@ -458,8 +461,10 @@ public class CourierController implements Initializable {
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                System.out.println("User logged out");
-                navigateToPage(event, "login.fxml");
+                auth.logout();
+                if (!SessionManager.getInstance().isLoggedIn()){
+                    navigateToPage(event, "login.fxml");
+                }
                 //System.exit(0);
             }
         });

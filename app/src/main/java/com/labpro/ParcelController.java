@@ -2,6 +2,8 @@ package com.labpro;
 
 import com.labpro.model.Parcel;
 import com.labpro.repository.ParcelRepository;
+import com.labpro.service.Authentication;
+import com.labpro.service.SessionManager;
 import javafx.animation.FadeTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -74,6 +76,7 @@ public class ParcelController implements Initializable {
     @FXML
     private Label pageLabel;
 
+    private Authentication auth = new Authentication();
     private ObservableList<Parcel> parcelData;
     private List<Parcel> allParcels; // Store all parcel data
     private int currentPage = 1;
@@ -320,8 +323,10 @@ public class ParcelController implements Initializable {
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                System.out.println("User logged out");
-                navigateToPage(event, "login.fxml");
+                auth.logout();
+                if (!SessionManager.getInstance().isLoggedIn()){
+                    navigateToPage(event, "login.fxml");
+                }
                 //System.exit(0);
             }
         });

@@ -59,7 +59,7 @@ public class Main {
             auth.login(Authentication.adminUsername);
             System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
             User current = SessionManager.getInstance().getCurrentUser();
-            System.out.println("User saat ini: " + (current != null ? current.getUsername() + " (" + current.getRole() + ")" : "null"));
+            //System.out.println("User saat ini: " + (current != null ? current.getUsername() + " (" + current.getRole() + ")" : "null"));
 
             // 2. Logout admin
             System.out.println("\n=== TEST: Logout admin ===");
@@ -77,7 +77,7 @@ public class Main {
                 auth.login(courierName);
                 System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
                 current = SessionManager.getInstance().getCurrentUser();
-                System.out.println("User saat ini: " + (current != null ? current.getUsername() + " (" + current.getRole() + ")" : "null"));
+               // System.out.println("User saat ini: " + (current != null ? current.getUsername() + " (" + current.getRole() + ")" : "null"));
 
                 // 5. Logout courier
                 System.out.println("\n=== TEST: Logout courier ===");

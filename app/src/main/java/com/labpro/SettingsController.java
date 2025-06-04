@@ -1,10 +1,12 @@
 package com.labpro;
 
+import com.labpro.service.SessionManager;
 import javafx.animation.FadeTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Rectangle2D;
+import com.labpro.service.Authentication;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -28,6 +30,7 @@ public class SettingsController implements Initializable {
     @FXML private ScrollPane mainScrollPane;
     @FXML private Circle userAvatar;
 
+    private Authentication auth = new Authentication();
     // Settings Components
     @FXML private TextField fileStorageField;
     @FXML private Button browseBtn;
@@ -211,8 +214,10 @@ public class SettingsController implements Initializable {
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                System.out.println("User logged out");
-                navigateToPage(event, "login.fxml");
+                auth.logout();
+                if (!SessionManager.getInstance().isLoggedIn()){
+                    navigateToPage(event, "login.fxml");
+                }
                 //System.exit(0);
             }
         });

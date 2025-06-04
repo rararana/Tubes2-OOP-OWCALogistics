@@ -8,6 +8,7 @@ import java.util.ResourceBundle;
 
 import com.labpro.enums.Gender;
 import com.labpro.model.Courier;
+import com.labpro.service.Authentication;
 import com.labpro.service.CourierManager;
 import com.labpro.service.SessionManager;
 
@@ -61,25 +62,15 @@ public class ProfileController implements Initializable {
 
     // Navigation menu items
     @FXML
-    private HBox overviewMenuItem;
-
-    @FXML
-    private HBox shipmentMenuItem;
-
-    @FXML
-    private HBox courierMenuItem;
-
-    @FXML
-    private HBox parcelMenuItem;
+    private HBox dashboardMenuItem;
 
     @FXML
     private HBox profileMenuItem;
 
     @FXML
-    private HBox settingsMenuItem;
-
-    @FXML
     private HBox logoutMenuItem;
+
+    private Authentication auth = new Authentication();
 
     // Sample user data - in real app, this would come from database
     private Courier currentCourier = SessionManager.getInstance().getCurrentUser().getCourier();
@@ -95,11 +86,7 @@ public class ProfileController implements Initializable {
 
     private void setupMenuHoverEffects() {
         // Add hover effects to menu items
-        addMenuHoverEffect(overviewMenuItem);
-        addMenuHoverEffect(shipmentMenuItem);
-        addMenuHoverEffect(courierMenuItem);
-        addMenuHoverEffect(parcelMenuItem);
-        addMenuHoverEffect(settingsMenuItem);
+        addMenuHoverEffect(dashboardMenuItem);
         addMenuHoverEffect(logoutMenuItem);
     }
 
@@ -340,8 +327,10 @@ public class ProfileController implements Initializable {
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                System.out.println("User logged out");
-                navigateToPage(event, "login.fxml");
+                auth.logout();
+                if (!SessionManager.getInstance().isLoggedIn()){
+                    navigateToPage(event, "login.fxml");
+                }
                 //System.exit(0);
             }
         });
