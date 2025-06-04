@@ -17,18 +17,23 @@ public class Repository<T extends Identifiable<ID>, ID> {
 
 
     public Repository(String filePath, Class<T> type) {
+        assert filePath != null;
+        assert type != null;
         this.dataStore = new DataStore(filePath);
         System.out.println("Loading courier data from: " + new File("data/couriers.json").getAbsolutePath());
         this.type = type;
     }
 
     public void addItem(T item) throws IOException {
+        assert item != null : "File path must not be null";
         ObservableList<T> data = dataStore.readList(type);
         data.add(item);
         dataStore.writeList(data);
     }
 
     public void update(T item) throws IOException {
+        assert item != null : "Item must not be null";
+        assert item.getID() != null : "Item id must not be null";
         List<T> list = dataStore.readList(type);
         List<T> updated = list.stream()
                 .map(existing -> existing.getID().equals(item.getID()) ? item : existing)
@@ -37,6 +42,7 @@ public class Repository<T extends Identifiable<ID>, ID> {
     }
 
     public T findByID(ID id) throws IOException {
+        assert id != null : "Id must not be null";
         List<T> list = dataStore.readList(type);
         return list.stream()
                 .filter(item -> item.getID().equals(id))
@@ -54,6 +60,7 @@ public class Repository<T extends Identifiable<ID>, ID> {
     }
 
     public boolean delete(ID id) throws IOException {
+        assert id != null : "Id must not be null";
         List<T> data = dataStore.readList(type);
         List<T> updated = data.stream()
                 .filter(item -> !item.getID().equals(id))
@@ -73,12 +80,14 @@ public class Repository<T extends Identifiable<ID>, ID> {
         try {
             ObservableList<T> list = dataStore.readList(type);
             if (list.isEmpty()) return null;
-            return list.stream()
+            ID maxId = list.stream()
                     .max((a, b) -> {
                         return ((Comparable<ID>) a.getID()).compareTo(b.getID());
                     })
                     .get()
                     .getID();
+            assert maxId != null : "Max id must not be null";
+            return maxId;
         } catch (IOException e) {
             return null;
         }
