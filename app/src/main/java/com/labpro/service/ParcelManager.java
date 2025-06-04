@@ -16,8 +16,8 @@ public class ParcelManager {
     private final ShipmentRepository shipmentRepo;
 
     public ParcelManager() {
-        this.parcelRepo = RepositoryManager.getCurrentInstance().getParcelRepository();
-        this.shipmentRepo = RepositoryManager.getCurrentInstance().getShipmentRepository();
+        this.parcelRepo = RepositoryManager.getInstance().getParcelRepository();
+        this.shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
     }
 
     public List<Parcel> getAllParcels() {

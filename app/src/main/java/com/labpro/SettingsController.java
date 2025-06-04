@@ -68,12 +68,8 @@ public class SettingsController implements Initializable {
 
     private void initializeFileFormats() {
         fileFormatComboBox.getItems().addAll(
-                "PDF (.pdf)",
-                "Excel (.xlsx)",
-                "CSV (.csv)",
                 "JSON (.json)",
-                "XML (.xml)",
-                "Text (.txt)"
+                "XML (.xml)"
         );
     }
 
@@ -117,6 +113,7 @@ public class SettingsController implements Initializable {
 
         Stage stage = (Stage) browseBtn.getScene().getWindow();
         selectedDirectory = directoryChooser.showDialog(stage);
+        currentPath = selectedDirectory.getAbsolutePath();
 
         if (selectedDirectory != null) {
             fileStorageField.setText(selectedDirectory.getAbsolutePath());
@@ -157,7 +154,7 @@ public class SettingsController implements Initializable {
         }
 
         String newPath = selectedDirectory.getAbsolutePath();
-        RepositoryManager.getCurrentInstance().setBaseFilePath(newPath);
+        RepositoryManager.getInstance().setBaseFilePath(newPath);
 
         showSuccessAlert("Directory Saved", "All repository file paths have been updated to:\n" + newPath);
     }

@@ -20,7 +20,7 @@ public class Repository<T extends Identifiable<ID>, ID> {
         assert filePath != null;
         assert type != null;
         this.dataStore = new DataStore(filePath);
-        System.out.println("Loading courier data from: " + new File("data/couriers.json").getAbsolutePath());
+        System.out.println("Loading courier data from: " + new File(filePath).getAbsolutePath());
         this.type = type;
     }
 

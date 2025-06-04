@@ -5,7 +5,7 @@ import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 
 public class RepositoryManager {
-    private String baseFilePath = "app/data/"; // default
+    private String baseFilePath = "data/"; // default
     private static final RepositoryManager currentInstance = new RepositoryManager();
 
     private CourierRepository courierRepository;
@@ -16,7 +16,7 @@ public class RepositoryManager {
         regenerateRepositories();
     }
 
-    public static RepositoryManager getCurrentInstance() {
+    public static RepositoryManager getInstance() {
         return currentInstance;
     }
 
@@ -28,9 +28,10 @@ public class RepositoryManager {
     }
 
     private void regenerateRepositories() {
-        this.courierRepository = new CourierRepository(baseFilePath + "/courier.json");
-        this.parcelRepository = new ParcelRepository(baseFilePath + "/parcel.json");
-        this.shipmentRepository = new ShipmentRepository(baseFilePath + "/shipment.json");
+        this.courierRepository = new CourierRepository(baseFilePath + "courier.json");
+        this.parcelRepository = new ParcelRepository(baseFilePath + "parcel.json");
+        this.shipmentRepository = new ShipmentRepository(baseFilePath + "shipment.json");
+        System.out.println("[RepoMgr] Base path now: " + baseFilePath);
     }
 
     public CourierRepository getCourierRepository() {

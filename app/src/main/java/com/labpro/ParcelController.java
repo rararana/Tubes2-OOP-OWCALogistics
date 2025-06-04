@@ -4,6 +4,8 @@ import com.labpro.model.Parcel;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.service.Authentication;
 import com.labpro.service.SessionManager;
+import com.labpro.service.RepositoryManager;
+
 import javafx.animation.FadeTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -78,6 +80,7 @@ public class ParcelController implements Initializable {
 
     private Authentication auth = new Authentication();
     private ObservableList<Parcel> parcelData;
+    private ParcelRepository parcelRepo;
     private List<Parcel> allParcels; // Store all parcel data
     private int currentPage = 1;
     private int totalPages = 1;
@@ -85,6 +88,7 @@ public class ParcelController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        parcelRepo = RepositoryManager.getInstance().getParcelRepository();
         setupTable();
         loadData();
         updatePagination();
@@ -196,7 +200,6 @@ public class ParcelController implements Initializable {
 
     private void loadData() {
         try {
-            ParcelRepository parcelRepo = new ParcelRepository();
             ObservableList<com.labpro.model.Parcel> repoParcels = parcelRepo.findAll();
 
             allParcels = new ArrayList<>();
