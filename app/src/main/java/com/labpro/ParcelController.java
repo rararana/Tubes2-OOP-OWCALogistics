@@ -16,6 +16,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
@@ -30,7 +32,49 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.HashMap;
 import java.util.ResourceBundle;
+
+// --- START: NEW IMPORTS FOR BARCODE SCANNER (JavaFX & JavaCV) ---
+import org.bytedeco.javacv.Frame;
+import org.bytedeco.javacv.OpenCVFrameConverter;
+import org.bytedeco.javacv.OpenCVFrameGrabber;
+import org.bytedeco.opencv.opencv_core.Mat;
+import org.bytedeco.opencv.global.opencv_imgcodecs;
+import org.bytedeco.opencv.global.opencv_imgproc;
+
+import javafx.scene.image.WritableImage;
+import javafx.scene.image.PixelFormat;
+import javafx.scene.image.PixelWriter;
+import javafx.scene.image.WritablePixelFormat;
+
+import java.nio.ByteBuffer;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.io.ByteArrayInputStream;
+
+import com.google.zxing.BinaryBitmap;
+import com.google.zxing.ChecksumException;
+import com.google.zxing.FormatException;
+import com.google.zxing.NotFoundException;
+import com.google.zxing.client.j2se.BufferedImageLuminanceSource;
+import com.google.zxing.common.HybridBinarizer;
+import com.google.zxing.MultiFormatReader;
+import com.google.zxing.Result;
+import com.google.zxing.DecodeHintType;
+import com.google.zxing.BarcodeFormat;
+
+import javafx.application.Platform;
+import javafx.scene.control.Alert.AlertType;
+import javafx.stage.Modality;
+
+import java.awt.image.BufferedImage;
+import java.util.EnumMap;
+import java.util.HashMap;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class ParcelController implements Initializable {
 
@@ -79,6 +123,16 @@ public class ParcelController implements Initializable {
     private int currentPage = 1;
     private int totalPages = 1;
     private final int itemsPerPage = 10;
+
+    private final Map<String, String> barcodeTypeMap = new HashMap<>(Map.of( // Ubah EnumMap jadi HashMap
+        "ele", "electronics",
+        "fas", "fashion",
+        "boo", "books",
+        "foo", "food",
+        "doc", "document",
+        "med", "medicine",
+        "oth", "other"
+    ));
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -407,6 +461,40 @@ public class ParcelController implements Initializable {
                         "-fx-font-family: 'System';"
         );
 
+        Label inputByBarcodeLabel = new Label("Input by barcode");
+        inputByBarcodeLabel.setStyle(
+                "-fx-font-size: 16px;" +
+                "-fx-text-fill: #333333;" +
+                "-fx-font-weight: bold;" +
+                "-fx-padding: 0 0 5px 0;"
+        );
+
+        // Barcode Icon Button
+        Button barcodeIconButton = new Button();
+        try {
+            // Load the barcode icon image
+            Image barcodeIcon = new Image(getClass().getResourceAsStream("/assets/barcode_icon.jpg"));
+            ImageView barcodeImageView = new ImageView(barcodeIcon);
+            barcodeImageView.setFitWidth(40);
+            barcodeImageView.setFitHeight(24);
+            barcodeIconButton.setGraphic(barcodeImageView);
+        } catch (NullPointerException e) {
+            System.err.println("Barcode icon not found. Make sure the path is correct.");
+            barcodeIconButton.setText("Barcode");
+        }
+
+        barcodeIconButton.setStyle(
+                "-fx-background-color: #FFFFFF;" +
+                "-fx-background-radius: 8px;" +
+                "-fx-cursor: hand;" +
+                "-fx-padding: 8px;"
+        );
+
+        // HBox to combine the label and the barcode icon button
+        HBox barcodeInputLayout = new HBox(5);
+        barcodeInputLayout.setAlignment(Pos.CENTER_LEFT);
+        barcodeInputLayout.getChildren().addAll(inputByBarcodeLabel, barcodeIconButton);
+
         // Create form fields with proper styling
         TextField lengthField = new TextField();
         lengthField.setPromptText("Length");
@@ -493,6 +581,7 @@ public class ParcelController implements Initializable {
         VBox formLayout = new VBox();
         formLayout.setSpacing(8);
         formLayout.getChildren().addAll(
+                barcodeInputLayout,
                 dimensionLabel,
                 lengthField,
                 widthField,
