@@ -5,8 +5,8 @@ import java.io.IOException;
 import com.labpro.model.Parcel;
 
 public class ParcelRepository extends Repository<Parcel, Integer> {
-    public ParcelRepository(){
-        super("app/data/parcel.json", Parcel.class);
+    public ParcelRepository(String filepath){
+        super(filepath, Parcel.class);
     }
 
     @Override
