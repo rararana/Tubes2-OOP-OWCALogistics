@@ -21,4 +21,17 @@ public class CourierRepository extends Repository<Courier, Integer> {
     public List<Courier> getAllCouriers() throws IOException {
         return super.findAll();
     }
+  
+//    @Override // soft delete for courier
+//    public boolean delete(Integer id) throws IOException {
+//        List<Courier> data = dataStore.readList(type);
+//        for (Courier item : data) {
+//            if (item.getID().equals(id)) {
+//                item.setDeleted(true);
+//                dataStore.writeList(data);
+//                return true; // berhasil delete
+//            }
+//        }
+//        return false; // gagal delete
+//    }
 }
