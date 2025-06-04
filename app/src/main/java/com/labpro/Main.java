@@ -11,6 +11,8 @@ import com.labpro.model.Shipment;
 import com.labpro.model.InternationalShipment;
 import com.labpro.plugin.GenerateReport;
 import com.labpro.repository.CourierRepository;
+import com.labpro.repository.ParcelRepository;
+import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
 import com.labpro.service.SessionManager;
 
@@ -51,51 +53,52 @@ public class Main {
          } catch (IOException exception) {
              System.out.println(exception.getMessage());
          }
-     }}
+     }
+}
 
     // access to data is broken bcs ada yg diganti-ganti 
     // how to run:
     // /usr/bin/env /usr/lib/jvm/java-17-openjdk-amd64/bin/java @/tmp/cp_1pdka5rvf68ptge25ahrbnpia.argfile com.labpro.Main 
-    public static void main(String[] args) {
-        try {
-            Authentication auth = new Authentication();
-
-            // 1. Coba login sebagai admin
-            System.out.println("=== TEST: Login sebagai admin ===");
-            auth.login(Authentication.adminUsername);
-            System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
-            User current = SessionManager.getInstance().getCurrentUser();
-            System.out.println("User saat ini: " + (current != null ? current.getUsername() + " (" + current.getRole() + ")" : "null"));
-
-            // 2. Logout admin
-            System.out.println("\n=== TEST: Logout admin ===");
-            auth.logout();
-            System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
-
-            // 3. Ambil salah satu courier dari repository untuk di-test login
-            CourierRepository courierRepo = new CourierRepository();
-            List<Courier> allCouriers = courierRepo.findAll();
-            if (!allCouriers.isEmpty()) {
-                String courierName = allCouriers.get(0).getCourierName();
-
-                // 4. Coba login sebagai courier
-                System.out.println("\n=== TEST: Login sebagai courier \"" + courierName + "\" ===");
-                auth.login(courierName);
-                System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
-                current = SessionManager.getInstance().getCurrentUser();
-                System.out.println("User saat ini: " + (current != null ? current.getUsername() + " (" + current.getRole() + ")" : "null"));
-
-                // 5. Logout courier
-                System.out.println("\n=== TEST: Logout courier ===");
-                auth.logout();
-                System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
-            } else {
-                System.err.println("Repository courier kosong. Tambahkan data courier terlebih dahulu untuk menguji login courier.");
-            }
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+//    public static void main(String[] args) {
+//        try {
+//            Authentication auth = new Authentication();
+//
+//            // 1. Coba login sebagai admin
+//            System.out.println("=== TEST: Login sebagai admin ===");
+//            auth.login(Authentication.adminUsername);
+//            System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
+//            User current = SessionManager.getInstance().getCurrentUser();
+//            // System.out.println("User saat ini: " + (current != null ? current.getUsername() + " (" + current.getRole() + ")" : "null"));
+//
+//            // 2. Logout admin
+//            System.out.println("\n=== TEST: Logout admin ===");
+//            auth.logout();
+//            System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
+//
+//            // 3. Ambil salah satu courier dari repository untuk di-test login
+//            CourierRepository courierRepo = new CourierRepository();
+//            List<Courier> allCouriers = courierRepo.findAll();
+//            if (!allCouriers.isEmpty()) {
+//                String courierName = allCouriers.get(0).getCourierName();
+//
+//                // 4. Coba login sebagai courier
+//                System.out.println("\n=== TEST: Login sebagai courier \"" + courierName + "\" ===");
+//                auth.login(courierName);
+//                System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
+//                current = SessionManager.getInstance().getCurrentUser();
+//                // System.out.println("User saat ini: " + (current != null ? current.getUsername() + " (" + current.getRole() + ")" : "null"));
+//
+//                // 5. Logout courier
+//                System.out.println("\n=== TEST: Logout courier ===");
+//                auth.logout();
+//                System.out.println("Session logged in? " + SessionManager.getInstance().isLoggedIn());
+//            } else {
+//                System.err.println("Repository courier kosong. Tambahkan data courier terlebih dahulu untuk menguji login courier.");
+//            }
+//
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
         // try {
         //     // Repositories
         //     ParcelRepository parcelRepo = new ParcelRepository();
@@ -269,8 +272,8 @@ public class Main {
         // } catch (IOException e) {
         //     e.printStackTrace();
         // }
-    }
-}
+//    }
+//}
 //        } catch (IOException e) {
 //            System.out.println("IO Error: " + e.getMessage());
 //        }
