@@ -18,4 +18,9 @@ public class SearchCriteria {
     public String getType() { return type; }
     public Status getStatus() { return status; }
     public String getTaxCode() { return taxCode; }
+
+    public void setKeyword(String keyword) { this.keyword = keyword; }
+    public void setType(String type) { this.type = type; }
+    public void setStatus(Status status) { this.status = status; }
+    public void setTaxCode(String taxCode) { this.taxCode = taxCode; }
 }
