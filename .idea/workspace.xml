@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="e5b15661-c97c-46fa-8998-28c5929ede00" name="Changes" comment="fix: connect to RepositoryManager" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="FxmlFile" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;rararana&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Labpro-21/if2010-tubes-2-2425-klr&quot;,
+    &quot;accountId&quot;: &quot;46ba3ea9-0f5f-4e6f-a8be-98080e32c6a6&quot;
+  }
+}</component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="2xmLygt2OfFNpAl8VpEWG1g0rz2" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.App.executor": "Run",
+    "Application.Main.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "last_opened_file_path": "//wsl.localhost/Ubuntu-24.04/home/rararana/OOP2/if2010-tubes-2-2425-klr/app/javafx-sdk-21.0.2/lib",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.lookFeel"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="\\wsl.localhost\Ubuntu-24.04\home\rararana\OOP2\if2010-tubes-2-2425-klr\app\javafx-sdk-21.0.2\lib" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Application.App">
+    <configuration name="App" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.labpro.App" />
+      <module name="courier-app" />
+      <option name="VM_PARAMETERS" value="--module-path /home/rararana/OOP2/if2010-tubes-2-2425-klr/app/javafx-sdk-21.0.2/lib --add-modules javafx.controls,javafx.fxml -Dprism.order=sw " />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.labpro.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.labpro.Main" />
+      <module name="courier-app" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.labpro.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Application.Main" />
+      <item itemvalue="Application.App" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.App" />
+        <item itemvalue="Application.Main" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e5b15661-c97c-46fa-8998-28c5929ede00" name="Changes" comment="" />
+      <created>1748538558032</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1748538558032</updated>
+    </task>
+    <task id="LOCAL-00001" summary="feat: add TEMPORARY gui">
+      <option name="closed" value="true" />
+      <created>1748657010376</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1748657010379</updated>
+    </task>
+    <task id="LOCAL-00002" summary="feat: add login page">
+      <option name="closed" value="true" />
+      <created>1748670754486</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1748670754486</updated>
+    </task>
+    <task id="LOCAL-00003" summary="feat: add overview page">
+      <option name="closed" value="true" />
+      <created>1748677500062</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1748677500062</updated>
+    </task>
+    <task id="LOCAL-00004" summary="feat: add shipment management page">
+      <option name="closed" value="true" />
+      <created>1748684437168</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1748684437168</updated>
+    </task>
+    <task id="LOCAL-00005" summary="feat: add courier management page">
+      <option name="closed" value="true" />
+      <created>1748761410648</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1748761410648</updated>
+    </task>
+    <task id="LOCAL-00006" summary="feat: add parcel management page">
+      <option name="closed" value="true" />
+      <created>1748765796728</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1748765796728</updated>
+    </task>
+    <task id="LOCAL-00007" summary="feat: add tracking shipment page">
+      <option name="closed" value="true" />
+      <created>1748829355239</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1748829355239</updated>
+    </task>
+    <task id="LOCAL-00008" summary="fix: tracking shipment page">
+      <option name="closed" value="true" />
+      <created>1748831152099</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1748831152099</updated>
+    </task>
+    <task id="LOCAL-00009" summary="feat: add profile page">
+      <option name="closed" value="true" />
+      <created>1748840688135</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1748840688135</updated>
+    </task>
+    <task id="LOCAL-00010" summary="feat: add settings page">
+      <option name="closed" value="true" />
+      <created>1748854845235</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1748854845235</updated>
+    </task>
+    <task id="LOCAL-00011" summary="feat: add courier login and page">
+      <option name="closed" value="true" />
+      <created>1748876824741</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1748876824741</updated>
+    </task>
+    <task id="LOCAL-00012" summary="fix: shipment controller">
+      <option name="closed" value="true" />
+      <created>1748878076127</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1748878076127</updated>
+    </task>
+    <task id="LOCAL-00013" summary="fix: shipment controller">
+      <option name="closed" value="true" />
+      <created>1748880561663</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1748880561663</updated>
+    </task>
+    <task id="LOCAL-00014" summary="fix: paging (actions still unhandled) and integrate database">
+      <option name="closed" value="true" />
+      <created>1748887241045</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1748887241045</updated>
+    </task>
+    <task id="LOCAL-00015" summary="fix: table data and pagination in shipment">
+      <option name="closed" value="true" />
+      <created>1748916925362</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1748916925362</updated>
+    </task>
+    <task id="LOCAL-00016" summary="fix: integration with database in courier page">
+      <option name="closed" value="true" />
+      <created>1748918242451</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1748918242451</updated>
+    </task>
+    <task id="LOCAL-00017" summary="chore: deleted unnecessary code">
+      <option name="closed" value="true" />
+      <created>1748918442123</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1748918442123</updated>
+    </task>
+    <task id="LOCAL-00018" summary="fix: overview num of total and image in courier table">
+      <option name="closed" value="true" />
+      <created>1748920051738</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1748920051738</updated>
+    </task>
+    <task id="LOCAL-00019" summary="fix: courier loadData and integrate data in parcel table">
+      <option name="closed" value="true" />
+      <created>1748921836062</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1748921836062</updated>
+    </task>
+    <task id="LOCAL-00020" summary="feat: add CRUD in parcel page">
+      <option name="closed" value="true" />
+      <created>1748964936719</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1748964936719</updated>
+    </task>
+    <task id="LOCAL-00021" summary="fix: json path in repo">
+      <option name="closed" value="true" />
+      <created>1748966408485</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1748966408485</updated>
+    </task>
+    <task id="LOCAL-00022" summary="fix: logout">
+      <option name="closed" value="true" />
+      <created>1749036593835</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1749036593835</updated>
+    </task>
+    <task id="LOCAL-00023" summary="fix: add shipment">
+      <option name="closed" value="true" />
+      <created>1749065804316</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1749065804319</updated>
+    </task>
+    <task id="LOCAL-00024" summary="fix: add shipment">
+      <option name="closed" value="true" />
+      <created>1749065903988</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1749065903988</updated>
+    </task>
+    <task id="LOCAL-00025" summary="fix: connect to RepositoryManager">
+      <option name="closed" value="true" />
+      <created>1749122130020</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1749122130020</updated>
+    </task>
+    <option name="localTasksCounter" value="26" />
+    <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="feat: add TEMPORARY gui" />
+    <MESSAGE value="feat: add login page" />
+    <MESSAGE value="feat: add overview page" />
+    <MESSAGE value="feat: add shipment management page" />
+    <MESSAGE value="feat: add courier management page" />
+    <MESSAGE value="feat: add parcel management page" />
+    <MESSAGE value="feat: add tracking shipment page" />
+    <MESSAGE value="fix: tracking shipment page" />
+    <MESSAGE value="feat: add profile page" />
+    <MESSAGE value="feat: add settings page" />
+    <MESSAGE value="feat: add courier login and page" />
+    <MESSAGE value="fix: shipment controller" />
+    <MESSAGE value="fix: paging (actions still unhandled) and integrate database" />
+    <MESSAGE value="fix: table data and pagination in shipment" />
+    <MESSAGE value="fix: integration with database in courier page" />
+    <MESSAGE value="chore: deleted unnecessary code" />
+    <MESSAGE value="fix: overview num of total and image in courier table" />
+    <MESSAGE value="fix: courier loadData and integrate data in parcel table" />
+    <MESSAGE value="feat: add CRUD in parcel page" />
+    <MESSAGE value="fix: json path in repo" />
+    <MESSAGE value="fix: logout" />
+    <MESSAGE value="fix: add shipment" />
+    <MESSAGE value="fix: connect to RepositoryManager" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix: connect to RepositoryManager" />
+  </component>
+</project>
