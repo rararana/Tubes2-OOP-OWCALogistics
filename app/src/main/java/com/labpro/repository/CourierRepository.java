@@ -1,13 +1,14 @@
 package com.labpro.repository;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.labpro.model.Courier;
 
 public class CourierRepository extends Repository<Courier, Integer> {
     public CourierRepository(){
-        super("app/data/courier.json", Courier.class);
+        super("data/courier.json", Courier.class);
     }
 
     public CourierRepository(String filepath){
@@ -22,8 +23,14 @@ public class CourierRepository extends Repository<Courier, Integer> {
         super.addItem(item);
     }
 
-    public List<Courier> getAllCouriers() throws IOException {
-        return super.findAll();
+    public List<Courier> getAllCouriers() {
+        List<Courier> allCouriers = new ArrayList<>();
+        try {
+            allCouriers = super.findAll();
+        } catch (Exception e){
+            System.err.println(e.getMessage());
+        }
+        return allCouriers;
     }
   
 //    @Override // soft delete for courier

@@ -13,7 +13,7 @@ public class Authentication {
     private final CourierRepository courierRepo = new CourierRepository();
     private final CourierManager courierMgr = new CourierManager();
 
-    public void login(String username) throws IOException {
+    public void login(String username) {
         if (SessionManager.getInstance().isLoggedIn()){
             System.err.println("Anda sudah log in!");
             return;

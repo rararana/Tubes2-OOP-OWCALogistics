@@ -341,74 +341,8 @@
                                         <VBox spacing="20.0" HBox.hgrow="ALWAYS">
                                             <children>
                                                 <!-- Tracking Timeline -->
-                                                <VBox spacing="15.0">
-                                                    <children>
-                                                        <!-- Timeline Item 1 -->
-                                                        <HBox alignment="CENTER_LEFT" spacing="15.0">
-                                                            <children>
-                                                                <VBox spacing="3.0">
-                                                                    <children>
-                                                                        <Label text="Parcel being checked" textFill="#2C3E50">
-                                                                            <font>
-                                                                                <Font name="System Bold" size="12.0" />
-                                                                            </font>
-                                                                        </Label>
-                                                                        <Label text="May 27, 2025" textFill="GRAY">
-                                                                            <font>
-                                                                                <Font size="11.0" />
-                                                                            </font>
-                                                                        </Label>
-                                                                    </children>
-                                                                </VBox>
-                                                                <Region minHeight="0.0" prefHeight="0.0" prefWidth="12.0" style="-fx-background-color: #BAD6EB; -fx-min-width: 12; -fx-min-height: 12; -fx-background-radius: 6;" />
-                                                            </children>
-                                                        </HBox>
+                                                <VBox fx:id="timelineContainer" spacing="15.0" />
 
-                                                        <!-- Timeline Item 2 -->
-                                                        <HBox alignment="CENTER_LEFT" prefHeight="36.0" prefWidth="83.0" spacing="15.0">
-                                                            <children>
-                                                                <VBox spacing="3.0">
-                                                                    <children>
-                                                                        <Label text="Parcel in transit" textFill="#2C3E50">
-                                                                            <font>
-                                                                                <Font name="System Bold" size="12.0" />
-                                                                            </font>
-                                                                        </Label>
-                                                                        <Label text="May 27, 2025" textFill="GRAY">
-                                                                            <font>
-                                                                                <Font size="11.0" />
-                                                                            </font>
-                                                                        </Label>
-                                                                    </children>
-                                                                </VBox>
-                                                                <Region prefHeight="36.0" prefWidth="21.0" />
-                                                                <Region style="-fx-background-color: #334EAC; -fx-min-width: 12; -fx-min-height: 12; -fx-background-radius: 6;" />
-                                                            </children>
-                                                        </HBox>
-
-                                                        <!-- Timeline Item 3 -->
-                                                        <HBox alignment="CENTER_LEFT" spacing="15.0">
-                                                            <children>
-                                                                <VBox spacing="3.0">
-                                                                    <children>
-                                                                        <Label text="Parcel arrived" textFill="#2C3E50">
-                                                                            <font>
-                                                                                <Font name="System Bold" size="12.0" />
-                                                                            </font>
-                                                                        </Label>
-                                                                        <Label text="May 27, 2025" textFill="GRAY">
-                                                                            <font>
-                                                                                <Font size="11.0" />
-                                                                            </font>
-                                                                        </Label>
-                                                                    </children>
-                                                                </VBox>
-                                                                <Region prefHeight="36.0" prefWidth="35.0" />
-                                                                <Region style="-fx-background-color: #FFFFFF; -fx-min-width: 12; -fx-min-height: 12; -fx-background-radius: 6; -fx-border-color: #334EAC; -fx-border-width: 1.5; -fx-border-radius: 6;" />
-                                                            </children>
-                                                        </HBox>
-                                                    </children>
-                                                </VBox>
 
                                                 <!-- Recipient -->
                                                 <VBox spacing="8.0" />

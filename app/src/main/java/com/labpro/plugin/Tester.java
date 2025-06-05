@@ -6,12 +6,19 @@ import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ShipmentRepository;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.TilePane;
+import javafx.scene.layout.GridPane;
+import javafx.geometry.Insets;
 import javafx.stage.Stage;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.ArrayList;
 
 public class Tester extends Application {
 
@@ -27,38 +34,82 @@ public class Tester extends Application {
             System.out.println(s.toString());
         }
 
+        // Create TabPane for different sections
+        TabPane tabPane = new TabPane();
 
+        // ===== REPORTS TAB =====
+        Tab reportsTab = new Tab("Reports");
+        reportsTab.setClosable(false);
+        VBox reportsRoot = new VBox(10);
+        reportsRoot.setPadding(new Insets(10));
 
-        // Layout
-        VBox root = new VBox(10);
+        // Load report plugins from JAR
         List<Plugin> plugins = PluginLoader.loadPluginsFromJar("target/courier-app-1.0-SNAPSHOT.jar");
         File jarFile = new File("target/courier-app-1.0-SNAPSHOT.jar");
         System.out.println("Loading from JAR: " + jarFile.getAbsolutePath());
 
         for (Plugin p : plugins) {
             System.out.println("Loaded plugin: " + p.getName());
-            root.getChildren().add(p.getWidget()); // add to UI
+            reportsRoot.getChildren().add(p.getWidget());
         }
 
-        // kita udh tau plugins[0] is courier report
-        if (plugins.get(0) instanceof ReportCourierPlugin) {
+        if (plugins.size() > 0 && plugins.get(0) instanceof ReportCourierPlugin) {
             ReportCourierPlugin courierPlugin = (ReportCourierPlugin) plugins.get(0);
             courierPlugin.setDataSupplier(() -> data);
         }
 
-        // kita udh tau plugins[1] is shipment report
-        if (plugins.get(1) instanceof ReportShipmentPlugin) {
-            ReportShipmentPlugin courierPlugin = (ReportShipmentPlugin) plugins.get(1);
-            courierPlugin.setDataSupplier(() -> data2);
+        if (plugins.size() > 1 && plugins.get(1) instanceof ReportShipmentPlugin) {
+            ReportShipmentPlugin shipmentPlugin = (ReportShipmentPlugin) plugins.get(1);
+            shipmentPlugin.setDataSupplier(() -> data2);
         }
 
+        reportsTab.setContent(new ScrollPane(reportsRoot));
 
+        // ===== ANALYTICS TAB =====
+        Tab analyticsTab = new Tab("Analytics");
+        analyticsTab.setClosable(false);
 
-        System.out.println("DEBUGGG");
+        // Create analytics plugins
+        List<Plugin> analyticsPlugins = new ArrayList<>();
+        try {
+            // Shipment Analytics
+            analyticsPlugins.add(new ShipmentStatusAnalyticsPlugin());
+            analyticsPlugins.add(new ShipmentTypeAnalyticsPlugin());
 
-        // Scene setup
-        Scene scene = new Scene(root, 400, 200);
-        primaryStage.setTitle("Courier Report Test");
+            // Parcel Analytics
+            analyticsPlugins.add(new ParcelStatusAnalyticsPlugin());
+            analyticsPlugins.add(new ParcelTypeAnalyticsPlugin());
+
+        } catch (IOException e) {
+            System.err.println("Error loading analytics plugins: " + e.getMessage());
+        }
+
+        GridPane analyticsGrid = new GridPane();
+        analyticsGrid.setHgap(15);
+        analyticsGrid.setVgap(15);
+        analyticsGrid.setPadding(new Insets(10));
+
+        int row = 0, col = 0;
+        for (Plugin analyticsPlugin : analyticsPlugins) {
+            System.out.println("Loaded analytics: " + analyticsPlugin.getName());
+            analyticsGrid.add(analyticsPlugin.getWidget(), col, row);
+
+            col++;
+            if (col >= 2) {
+                col = 0;
+                row++;
+            }
+        }
+
+        ScrollPane analyticsScrollPane = new ScrollPane(analyticsGrid);
+        analyticsScrollPane.setFitToWidth(true);
+        analyticsScrollPane.setFitToHeight(true);
+        analyticsTab.setContent(analyticsScrollPane);
+
+        tabPane.getTabs().addAll(reportsTab, analyticsTab);
+
+        Scene scene = new Scene(tabPane, 1200, 800);
+        primaryStage.setTitle("Delivora - Reports & Analytics");
         primaryStage.setScene(scene);
         primaryStage.show();
     }
