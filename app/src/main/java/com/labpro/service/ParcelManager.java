@@ -22,7 +22,7 @@ public class ParcelManager {
 
     public List<Parcel> getAllParcels() {
         try {
-            return parcelRepo.findAll();
+            return parcelRepo.findAll(); 
         } catch (IOException e) {
             return new ArrayList<>();
         }
@@ -123,5 +123,16 @@ public class ParcelManager {
                 System.out.println("- Parcel ID " + pid + " not found.");
             }
         }
+    }
+
+    public List<Parcel> getParcelsbyIdList(List<Integer> idList){
+        List<Parcel> parcels = new ArrayList<>();
+        List<Parcel> allParcels = getAllParcels();
+        for (Parcel parcel : allParcels){
+            if (idList.contains(parcel.getID())){
+                parcels.add(parcel);
+            }
+        }
+        return parcels;
     }
 }

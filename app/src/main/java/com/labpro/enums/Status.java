@@ -1,7 +1,7 @@
 package com.labpro.enums;
 
 public enum Status {
-    WaitingConfirm("Menunggu Konfirmasi", ""),
+    WaitingConfirm("Menunggu Konfirmasi", "Paket menunggu konfirmasi kurir"),
     Proceed("Diproses", "Paket sedang diproses oleh kurir"),
     WaitingCourier("Menunggu Kurir", "Paket sedang menunggu kurir"),
     Sent("Dikirim", "Paket sedang dikirim oleh kurir"),

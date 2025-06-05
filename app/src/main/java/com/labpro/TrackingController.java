@@ -1,37 +1,50 @@
 package com.labpro;
 
+import java.io.IOException;
+import java.net.URL;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.ResourceBundle;
+
+import com.labpro.enums.Status;
+import com.labpro.model.Parcel;
+import com.labpro.model.Shipment;
+import com.labpro.repository.ParcelRepository;
+import com.labpro.service.Authentication;
+import com.labpro.service.CourierManager;
+import com.labpro.service.ParcelManager;
+import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
+
 import javafx.animation.FadeTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import com.labpro.service.Authentication;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.HBox;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-
-import com.labpro.model.Shipment;
-import com.labpro.model.Parcel;
-import com.labpro.repository.ParcelRepository;
-
-import java.io.IOException;
-import java.net.URL;
-import java.util.ResourceBundle;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Map;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 public class TrackingController implements Initializable {
 
@@ -63,6 +76,7 @@ public class TrackingController implements Initializable {
     @FXML private Label logPageLabel;
     @FXML private Button logPrevBtn;
     @FXML private Button logNextBtn;
+    @FXML private VBox timelineContainer;
 
     // Menu items
     @FXML private HBox overviewMenuItem;
@@ -89,6 +103,10 @@ public class TrackingController implements Initializable {
     private int totalLogPages = 1;
     private final int itemsPerPage = 10;
 
+    ParcelRepository parcelRepo = RepositoryManager.getInstance().getParcelRepository();
+    ParcelManager parcelMgr = new ParcelManager();
+    CourierManager courierMgr = new CourierManager();
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         setupParcelTable();
@@ -101,8 +119,12 @@ public class TrackingController implements Initializable {
     public void setShipmentData(Shipment shipment) {
         this.currentShipment = shipment;
         loadShipmentDetails();
-        //loadRelatedData();
+        loadRelatedData();
         updatePagination();
+        System.out.println("=== SET SHIPMENT DATA CALLED ===");
+        System.out.println("Shipment ID: " + shipment.getID());
+        System.out.println("Logs: " + shipment.getLogs());
+        
     }
 
     private void loadShipmentDetails() {
@@ -113,116 +135,107 @@ public class TrackingController implements Initializable {
             shipmentIdLabel.setText(String.valueOf(currentShipment.getID()));
         }
 
-//        if (statusLabel != null) {
-//            statusLabel.setText(currentShipment.getStatus());
-//        }
-//
-//        if (courierNameLabel != null) {
-//            courierNameLabel.setText(currentShipment.getCourierName());
-//        }
+       if (statusLabel != null) {
+           statusLabel.setText(currentShipment.getCurrStatus().toString());
+       }
+
+       if (courierNameLabel != null) {
+            try {
+                courierNameLabel.setText(courierMgr.getCourierByID(currentShipment.getIdc()).getCourierName());
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+       }
 
         if (senderNameLabel != null) {
             senderNameLabel.setText(currentShipment.getSenderName());
         }
 
-//        if (senderContactLabel != null) {
-//            senderContactLabel.setText(currentShipment.getSenderContact());
-//        }
-//
-//        if (recipientNameLabel != null) {
-//            recipientNameLabel.setText(currentShipment.getRecipientName());
-//        }
-//
-//        if (recipientContactLabel != null) {
-//            recipientContactLabel.setText(currentShipment.getRecipientContact());
-//        }
+       if (senderContactLabel != null) {
+           senderContactLabel.setText(currentShipment.getSenderTelp());
+       }
+
+       if (recipientNameLabel != null) {
+           recipientNameLabel.setText(currentShipment.getReceiverName());
+       }
+
+       if (recipientContactLabel != null) {
+           recipientContactLabel.setText(currentShipment.getReceiverTelp());
+       }
 
         System.out.println("Loaded shipment details for: " + currentShipment.getID());
     }
 
-//    private void loadRelatedData() {
-//        if (currentShipment == null) return;
-//
-//        try {
-//            // Load parcels related to this shipment
-//            ParcelRepository parcelRepo = new ParcelRepository();
-//            List<Parcel> shipmentParcels = parcelRepo.findByShipmentId(currentShipment.getID());
-//
-//            allParcels.clear();
-//            allParcels.addAll(shipmentParcels);
-//
-//            System.out.println("Loaded " + allParcels.size() + " parcels for shipment: " + currentShipment.getID());
-//
-//            // Load logs from shipment's log map
-//            allLogs.clear();
-//            Map<Status, LocalDateTime> shipmentLogs = currentShipment.getLogs();
-//
-//            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-//
-//            for (Map.Entry<Status, LocalDateTime> logEntry : shipmentLogs.entrySet()) {
-//                Status status = logEntry.getKey();
-//                LocalDateTime dateTime = logEntry.getValue();
-//
-//                String statusMessage = getStatusMessage(status);
-//
-//                allLogs.add(new LogEntry(
-//                        dateTime.format(formatter),
-//                        status.toString(),
-//                        statusMessage
-//                ));
-//            }
-//
-//            // Sort logs by datetime (most recent first)
-//            allLogs.sort((log1, log2) -> log2.getDatetime().compareTo(log1.getDatetime()));
-//
-//            System.out.println("Loaded " + allLogs.size() + " logs for shipment: " + currentShipment.getID());
-//
-//            updateTableData();
-//
-//        } catch (IOException e) {
-//            System.err.println("Error loading related data: " + e.getMessage());
-//            e.printStackTrace();
-//            showError("Data Loading Error", "Failed to load parcel data: " + e.getMessage());
-//
-//            // Initialize empty data in case of error
-//            allParcels = new ArrayList<>();
-//            allLogs = new ArrayList<>();
-//            updateTableData();
-//        }
-//    }
-//
-//    private String getStatusMessage(Status status) {
-//        switch (status) {
-//            case PENDING:
-//                return "Shipment is pending processing";
-//            case PROCESSING:
-//                return "Shipment is being processed";
-//            case SHIPPED:
-//                return "Shipment has been shipped";
-//            case IN_TRANSIT:
-//                return "Shipment is in transit";
-//            case OUT_FOR_DELIVERY:
-//                return "Shipment is out for delivery";
-//            case DELIVERED:
-//                return "Shipment has been delivered successfully";
-//            case RETURNED:
-//                return "Shipment has been returned";
-//            case CANCELLED:
-//                return "Shipment has been cancelled";
-//            default:
-//                return "Status update";
-//        }
-//    }
-//
-//    private void setupMenuHoverEffects() {
-//        // Add hover effects to menu items
-//        addMenuHoverEffect(overviewMenuItem);
-//        addMenuHoverEffect(courierMenuItem);
-//        addMenuHoverEffect(parcelMenuItem);
-//        addMenuHoverEffect(profileMenuItem);
-//        addMenuHoverEffect(settingsMenuItem);
-//        addMenuHoverEffect(logoutMenuItem);
-//    }
+   private void loadRelatedData() {
+       if (currentShipment == null) return;
+
+       try {
+           // Load parcels related to this shipment
+           
+           List<Integer> shipmentParcelsId = currentShipment.getParcels();
+           List<Parcel> shipmentParcels = parcelMgr.getParcelsbyIdList(shipmentParcelsId);
+
+           allParcels.clear();
+           allParcels.addAll(shipmentParcels);
+
+           System.out.println("Loaded " + allParcels.size() + " parcels for shipment: " + currentShipment.getID());
+
+           // Load logs from shipment's log map
+           allLogs.clear();
+           Map<Status, LocalDateTime> shipmentLogs = currentShipment.getLogs();
+
+           DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+           for (Map.Entry<Status, LocalDateTime> logEntry : shipmentLogs.entrySet()) {
+               Status status = logEntry.getKey();
+               LocalDateTime dateTime = logEntry.getValue();
+
+               String statusMessage = getStatusMessage(status);
+
+               allLogs.add(new LogEntry(
+                       dateTime.format(formatter),
+                       status.toString(),
+                       statusMessage
+               ));
+           }
+
+           // Sort logs by datetime (most recent first)
+           allLogs.sort((log1, log2) -> log2.getDatetime().compareTo(log1.getDatetime()));
+
+           System.out.println("Loaded " + allLogs.size() + " logs for shipment: " + currentShipment.getID());
+
+           updateTableData();
+           populateTimeline();
+
+       } catch (Exception e) {
+           System.err.println("Error loading related data: " + e.getMessage());
+           e.printStackTrace();
+           showError("Data Loading Error", "Failed to load parcel data: " + e.getMessage());
+
+           // Initialize empty data in case of error
+           allParcels = new ArrayList<>();
+           allLogs = new ArrayList<>();
+           updateTableData();
+       }
+   }
+
+   private String getStatusMessage(Status status) {
+       String message = status.getMessage();
+        if (message == null || message.trim().isEmpty()) {
+            return "No message available";
+        }
+        return message;
+   }
+
+   private void setupMenuHoverEffects() {
+       // Add hover effects to menu items
+       addMenuHoverEffect(overviewMenuItem);
+       addMenuHoverEffect(courierMenuItem);
+       addMenuHoverEffect(parcelMenuItem);
+       addMenuHoverEffect(profileMenuItem);
+       addMenuHoverEffect(settingsMenuItem);
+       addMenuHoverEffect(logoutMenuItem);
+   }
 
     private void addMenuHoverEffect(HBox menuItem) {
         if (menuItem == null) return;
@@ -326,7 +339,43 @@ public class TrackingController implements Initializable {
             }
         }
         logTable.setItems(currentLogPageData);
+        System.out.println(allLogs.toString());System.out.println("=== DEBUG: LOG ENTRIES ===");
+        for (LogEntry entry : allLogs) {
+            System.out.println(
+                "[Datetime: " + entry.getDatetime() + 
+                ", Status: " + entry.getStatus() + 
+                ", Message: " + entry.getMessage() + "]"
+            );
+        }
+
     }
+
+    private void populateTimeline() {
+        timelineContainer.getChildren().clear();
+
+        for (LogEntry entry : allLogs) {
+            HBox timelineItem = new HBox(15);
+            timelineItem.setAlignment(Pos.CENTER_LEFT);
+
+            VBox textBox = new VBox(3);
+            Label statusLabel = new Label(entry.getMessage());
+            statusLabel.setStyle("-fx-text-fill: #2C3E50; -fx-font-weight: bold; -fx-font-size: 12;");
+            Label dateLabel = new Label(entry.getDatetime());
+            dateLabel.setStyle("-fx-text-fill: gray; -fx-font-size: 11;");
+
+            textBox.getChildren().addAll(statusLabel, dateLabel);
+
+            Region bullet = new Region();
+            bullet.setMinSize(12, 12);
+            bullet.setMaxSize(12, 12);
+            bullet.setStyle("-fx-background-color: #334EAC; -fx-background-radius: 6;");
+
+            timelineItem.getChildren().addAll(textBox, bullet);
+
+            timelineContainer.getChildren().add(timelineItem);
+        }
+    }
+
 
     private void updatePagination() {
         // Update parcel pagination
