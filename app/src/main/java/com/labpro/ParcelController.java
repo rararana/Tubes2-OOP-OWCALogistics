@@ -356,7 +356,7 @@ public class ParcelController implements Initializable {
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                ParcelRepository parcelRepo = new ParcelRepository();
+//                ParcelRepository parcelRepo = new ParcelRepository();
                 try {
                     parcelRepo.delete(parcel.getID());
                 } catch (IOException e) {
@@ -574,7 +574,7 @@ public class ParcelController implements Initializable {
                         double height = Double.parseDouble(heightStr);
                         double weight = Double.parseDouble(weightStr);
 
-                        ParcelRepository parcelRepo = new ParcelRepository();
+//                        ParcelRepository parcelRepo = new ParcelRepository();
                         Parcel newParcel = new Parcel(length, width, height, weight, type);
                         parcelRepo.addItem(newParcel);
 
@@ -762,7 +762,7 @@ public class ParcelController implements Initializable {
 
         dialog.showAndWait().ifPresent(response -> {
             if (response == saveButtonType) {
-                ParcelRepository parcelRepo = new ParcelRepository();
+//                ParcelRepository parcelRepo = new ParcelRepository();
 
                 String lengthStr = lengthField.getText();
                 String widthStr = widthField.getText();

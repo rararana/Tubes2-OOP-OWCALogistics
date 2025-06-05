@@ -293,6 +293,7 @@ public class ShipmentController implements Initializable {
 
     private void loadData() {
         try {
+
             ObservableList<com.labpro.model.Shipment> repoShipments = shipmentRepo.findAll();
 
             allShipments = new ArrayList<>();

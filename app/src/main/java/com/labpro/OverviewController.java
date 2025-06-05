@@ -7,6 +7,7 @@ import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
+import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
 import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
@@ -96,11 +97,18 @@ public class OverviewController implements Initializable {
     private int totalParcels;
     private Timeline clockTimeline;
 
+    ShipmentRepository shipmentRepo;
+    CourierRepository courierRepo;
+    ParcelRepository parcelRepo;
+
     // Sample data for recent shipments
     private ObservableList<Shipment> recentShipments;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
+        courierRepo = RepositoryManager.getInstance().getCourierRepository();
+        parcelRepo = RepositoryManager.getInstance().getParcelRepository();
         initializeData();
 
         // Set up real-time clock
@@ -115,7 +123,6 @@ public class OverviewController implements Initializable {
 
     private int getTotalShipments(){
         try{
-            ShipmentRepository shipmentRepo = new ShipmentRepository();
             ObservableList<com.labpro.model.Shipment> repoShipments = shipmentRepo.findAll();
             return repoShipments.size();
         } catch (IOException exception){
@@ -127,7 +134,6 @@ public class OverviewController implements Initializable {
 
     private int getTotalCouriers(){
         try{
-            CourierRepository courierRepo = new CourierRepository();
             ObservableList<Courier> repoCouriers = courierRepo.findAll();
             return repoCouriers.size();
         } catch (IOException exception){
@@ -139,7 +145,6 @@ public class OverviewController implements Initializable {
 
     private int getTotalParcels(){
         try{
-            ParcelRepository parcelRepo = new ParcelRepository();
             ObservableList<Parcel> repoParcels = parcelRepo.findAll();
             return repoParcels.size();
         } catch (IOException exception){

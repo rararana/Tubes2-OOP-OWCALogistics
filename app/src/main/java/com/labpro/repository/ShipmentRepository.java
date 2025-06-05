@@ -6,7 +6,7 @@ import com.labpro.model.Shipment;
 
 public class ShipmentRepository extends Repository<Shipment, Integer> {
     public ShipmentRepository(){
-        super("data/shipment.json", Shipment.class);
+        super("app/data/shipment.json", Shipment.class);
     }
 
     public ShipmentRepository(String filepath){
