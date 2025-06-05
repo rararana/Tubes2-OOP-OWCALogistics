@@ -29,8 +29,14 @@ public class CourierManager {
                 .collect(Collectors.toList());
     }
 
-    public Courier getCourierByID(int id) throws IOException {
-        return courierRepo.findByID(id);
+    public Courier getCourierByID(int id) {
+        Courier c = new Courier();
+        try {
+            c = courierRepo.findByID(id);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+        return c;
     }
 
     public boolean updateCourier(Courier courier) throws IOException {

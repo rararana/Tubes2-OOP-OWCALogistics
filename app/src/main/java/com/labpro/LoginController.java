@@ -93,13 +93,15 @@ public class LoginController implements Initializable {
             return;
         }
 
-        try {
+        if (!username.isEmpty()) {
             auth.login(username);                                   
-        } catch (IOException ex) {
+        }
+
+        if (!SessionManager.getInstance().isLoggedIn()) {
             Alert alert = new Alert(AlertType.NONE);
             alert.setHeaderText("Error reading user data");
             alert.show();
-            return;
+            return;                                  
         }
 
         if (!SessionManager.getInstance().isLoggedIn()) {                   

@@ -135,7 +135,7 @@
                 </configuration>
             </plugin>
             <!-- JavaFX Maven Plugin for running JavaFX apps -->
-            <plugin>
+            <!-- <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
@@ -149,7 +149,7 @@
                 <configuration>
                     <mainClass>com.labpro.plugin.Tester</mainClass>
                 </configuration>
-            </plugin>
+            </plugin> -->
             <!-- Package the plugin jar with correct service file -->
 <!--            <plugin>-->
 <!--                <groupId>org.apache.maven.plugins</groupId>-->
