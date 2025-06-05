@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import com.labpro.enums.Status;
+import com.labpro.model.Parcel;
 import com.labpro.model.SearchCriteria;
 import com.labpro.model.Shipment;
 import com.labpro.repository.ShipmentRepository;
@@ -24,6 +25,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -298,16 +300,12 @@ public class ShipmentController implements Initializable {
                     }
                 });
 
-                editBtn.setOnAction(event -> {
-                    int rowIndex = getIndex();
-                    TableView<Shipment> table = getTableView();
-
-                    if (table != null && table.getItems() != null &&
-                            rowIndex >= 0 && rowIndex < table.getItems().size()) {
-                        Shipment shipment = table.getItems().get(rowIndex);
-                        if (shipment != null) {
-                            handleEdit(shipment);
-                        }
+                editBtn.setOnMouseClicked(event -> {
+                    Shipment shipment = getTableView().getItems().get(getIndex());
+                    try {
+                        handleEdit(event, shipment);
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
                     }
                 });
 
@@ -486,34 +484,75 @@ public class ShipmentController implements Initializable {
         }
     }
 
-    private void handleEdit(Shipment shipment) {
-        if (shipment != null) {
-            System.out.println("Edit shipment: " + shipment.getID());
-            // Add edit logic here
+    private void navigateToPage(MouseEvent event, Parent root) {
+        try {
+            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene shipmentScene = new Scene(root, width, height);
+            currentStage.setScene(shipmentScene);
+            currentStage.setTitle("Delivora");
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+            System.out.println("Successfully navigated to page");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
         }
     }
 
-    private void handleDelete(Shipment shipment) {
-        if (shipment != null) {
-            System.out.println("Delete shipment: " + shipment.getID());
-            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-            alert.setTitle("Delete Shipment");
-            alert.setHeaderText("Are you sure you want to delete this shipment?");
-            alert.setContentText("ID: " + shipment.getID() + " - " + shipment.getDestination());
 
-            alert.showAndWait().ifPresent(response -> {
-                if (response == ButtonType.OK) {
-                    // Remove from both lists
-                    allShipments.remove(shipment);
-                    if (filteredShipments != null) {
-                        filteredShipments.remove(shipment);
-                    }
-                    calculateTotalPages();
-                    loadCurrentPageData();
-                    updatePaginationControls();
-                }
-            });
+
+    private void handleEdit(MouseEvent event, Shipment shipment) throws IOException {
+        if (shipment != null) {
+            System.out.println("Edit shipment: " + shipment.getID());
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/editshipment.fxml"));
+            Parent root = loader.load();
+            EditShipmentController controller = loader.getController();
+
+            controller.setEditedShipment(shipment);
+
+            navigateToPage(event, root);
         }
+    }
+
+
+    private void handleDelete(Shipment shipment) {
+        System.out.println("Delete parcel: " + shipment.getID());
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Delete Parcel");
+        alert.setHeaderText("Delete Parcel Confirmation");
+        alert.setContentText("Are you sure you want to delete parcel " + shipment.getID() + "?");
+
+        alert.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+//                ParcelRepository parcelRepo = new ParcelRepository();
+                try {
+                    shipmentRepo.delete(shipment.getID());
+                } catch (IOException e) {
+                    showError("Delete Shipment Exception", "Error deleting shipment");
+                }
+                calculateTotalPages();
+
+                // Adjust current page if necessary
+                if (currentPage > totalPages && totalPages > 0) {
+                    currentPage = totalPages;
+                }
+
+                updatePaginationControls();
+                //loadCurrentPageData();
+                System.out.println("Shipment deleted: " + shipment.getID());
+                loadData();
+            }
+        });
     }
 
     // Pagination handlers

@@ -5,7 +5,7 @@ import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 
 public class RepositoryManager {
-    private String baseFilePath = "app/data/"; // default
+    private String baseFilePath = "data/"; // default
     private static final RepositoryManager currentInstance = new RepositoryManager();
 
     private CourierRepository courierRepository;

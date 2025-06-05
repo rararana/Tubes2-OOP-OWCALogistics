@@ -193,7 +193,7 @@ public class ParcelController implements Initializable {
                 };
             }
         });
-        
+
         parcelData = FXCollections.observableArrayList();
         parcelTable.setItems(parcelData);
     }
@@ -817,23 +817,5 @@ public class ParcelController implements Initializable {
                 }
             }
         });
-    }
-
-    // Alternative method if you need to pass parcel by ID
-    private void showEditParcelDialog(int parcelId) {
-        // Find the parcel by ID from your collection
-        Parcel existingParcel = allParcels.stream()
-                .filter(p -> p.getID().equals(parcelId))
-                .findFirst()
-                .orElse(null);
-
-        if (existingParcel != null) {
-            showEditParcelDialog(existingParcel);
-        } else {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("Parcel not found");
-            alert.showAndWait();
-        }
     }
 }
