@@ -1,12 +1,12 @@
 package com.labpro.enums;
 
 public enum Status {
-    WaitingConfirm("Menunggu Konfirmasi", "Paket menunggu konfirmasi kurir"),
-    Proceed("Diproses", "Paket sedang diproses oleh kurir"),
-    WaitingCourier("Menunggu Kurir", "Paket sedang menunggu kurir"),
-    Sent("Dikirim", "Paket sedang dikirim oleh kurir"),
-    Arrived("Tiba di tujuan", "Paket sudah sampai di tujuan"),
-    Failed("Gagal", "Paket gagal dikirim");
+    WaitingConfirm("Waiting for Confirmation", "The package is waiting for courier confirmation"),
+    Proceed("Processed", "The package is being processed by the courier"),
+    WaitingCourier("Waiting for Courier", "The package is waiting for the courier"),
+    Sent("Sent", "The package is being delivered by the courier"),
+    Arrived("Arrived at Destination", "The package has arrived at its destination"),
+    Failed("Failed", "The package failed to be delivered");
 
     private final String status;
     private final String message;
