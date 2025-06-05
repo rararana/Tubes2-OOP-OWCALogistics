@@ -1,20 +1,23 @@
 package com.labpro;
 
-import com.labpro.base.Identifiable;
+// import com.labpro.base.Identifiable;
+import java.io.File;
+import java.io.IOException;
+import java.net.URL;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ResourceBundle;
+
 import com.labpro.enums.Gender;
-import com.labpro.model.DomesticShipment;
 import com.labpro.model.Courier;
-import com.labpro.model.InternationalShipment;
-import com.labpro.model.Parcel;
 import com.labpro.repository.CourierRepository;
-import com.labpro.repository.ParcelRepository;
-import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
+
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -25,28 +28,32 @@ import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Circle;
+import javafx.stage.FileChooser;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 import javafx.util.Duration;
-
-import java.io.File;
-import java.io.IOException;
-import java.net.URL;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.ResourceBundle;
 
 public class CourierController implements Initializable {
 
@@ -63,10 +70,10 @@ public class CourierController implements Initializable {
     @FXML
     private HBox logoutMenuItem;
 
-    @FXML
-    private Button avatarBtn;
-    @FXML
-    private Button addBtn;
+    // @FXML
+    // private Button avatarBtn;
+    // @FXML
+    // private Button addBtn;
     @FXML
     private Button prevBtn;
     @FXML
@@ -95,6 +102,7 @@ public class CourierController implements Initializable {
     private int currentPage = 1;
     private int totalPages = 1;
     private final int itemsPerPage = 5;
+    private String selectedPhotoPath;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -345,23 +353,16 @@ public class CourierController implements Initializable {
 
             System.out.println("Loaded " + allCouriers.size() + " couriers");
 
-            // Set data ke table
-            courierData = FXCollections.observableArrayList(allCouriers);
-            courierTable.setItems(courierData); // assuming courierTable is your TableView
+            calculateTotalPages();
+            loadCurrentPageData();
 
         } catch (IOException exception) {
             System.err.println("Error loading courier data: " + exception.getMessage());
             exception.printStackTrace();
-
-            // Initialize empty collections
             allCouriers = new ArrayList<>();
             courierData = FXCollections.observableArrayList();
             courierTable.setItems(courierData);
-
-            showError("Error Loading Data", "Failed to load courier data: " + exception.getMessage());
         }
-
-        calculateTotalPages();
     }
 
     private void calculateTotalPages() {
@@ -378,6 +379,7 @@ public class CourierController implements Initializable {
         for (int i = startIndex; i < endIndex; i++) {
             courierData.add(allCouriers.get(i));
         }
+        courierTable.refresh();
     }
 
     private void showError(String title, String message) {
@@ -413,10 +415,8 @@ public class CourierController implements Initializable {
             System.out.println("Successfully navigated to profile page");
 
         } catch (IOException e) {
-            e.printStackTrace();
             showError("Navigation Error", "Gagal memuat halaman profile: " + e.getMessage());
         } catch (Exception e) {
-            e.printStackTrace();
             showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
         }
     }
@@ -497,9 +497,9 @@ public class CourierController implements Initializable {
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                ParcelRepository CourierRepo = new ParcelRepository();
+                CourierRepository courierRepo = new CourierRepository();
                 try {
-                    CourierRepo.delete(courier.getID());
+                    courierRepo.delete(courier.getID());
                 } catch (IOException e) {
                     showError("Delete Courier Exception", "Error deleting courier");
                 }
@@ -545,56 +545,6 @@ public class CourierController implements Initializable {
         nextBtn.setDisable(currentPage >= totalPages);
     }
 
-    // private void showAddCourierDialog() {
-    //     Dialog<ButtonType> dialog = new Dialog<>();
-    //     dialog.setTitle("Add New Courier");
-    //     dialog.setHeaderText("Enter courier information");
-
-    //     // Create form fields
-    //     TextField nameField = new TextField();
-    //     nameField.setPromptText("Full Name");
-
-    //     ComboBox<Gender> genderComboBox = new ComboBox<>();
-    //     genderComboBox.getItems().addAll(Gender.values());
-    //     genderComboBox.setPromptText("Select Gender");
-
-    //     DatePicker dateOfBirthPicker = new DatePicker();
-    //     dateOfBirthPicker.setPromptText("Date of Birth");
-
-    //     // Create form layout
-    //     javafx.scene.layout.VBox formLayout = new javafx.scene.layout.VBox(10);
-    //     formLayout.getChildren().addAll(
-    //             new Label("Name:"), nameField,
-    //             new Label("Gender:"), genderComboBox,
-    //             new Label("Date of Birth:"), dateOfBirthPicker
-    //     );
-    //     formLayout.setPadding(new Insets(20));
-
-    //     dialog.getDialogPane().setContent(formLayout);
-    //     dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
-
-    //     dialog.showAndWait().ifPresent(response -> {
-    //         if (response == ButtonType.OK) {
-    //             String name = nameField.getText();
-    //             Gender gender = genderComboBox.getValue();
-    //             LocalDate dateOfBirth = dateOfBirthPicker.getValue();
-
-    //             if (name != null && !name.trim().isEmpty() &&
-    //                     gender != null && dateOfBirth != null) {
-
-    //                 Courier newCourier = new Courier(name, gender, "default_photo.jpg", dateOfBirth);
-    //                 allCouriers.add(newCourier);
-
-    //                 calculateTotalPages();
-    //                 updatePagination();
-    //                 loadCurrentPageData();
-
-    //                 System.out.println("New courier added: " + name);
-    //             }
-    //         }
-    //     });
-    // }
-
     public void showAddCourierDialog() {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Add New Courier");
@@ -626,37 +576,53 @@ public class CourierController implements Initializable {
         dateOfBirthPicker.setPromptText("Date of Birth");
         dateOfBirthPicker.setStyle(fieldStyle);
 
-        // Placeholder for Photo Upload (example: a button to open file chooser)
+        // --- Photo Upload Components ---
         Button selectPhotoButton = new Button("Select Photo");
-        selectPhotoButton.setStyle(fieldStyle); // Re-use field style for consistent look
-        // Anda mungkin ingin menambahkan ImageView untuk menampilkan pratinjau foto yang dipilih
-        // ImageView photoPreview = new ImageView();
-        // selectPhotoButton.setOnAction(event -> {
-        //     FileChooser fileChooser = new FileChooser();
-        //     // Configure file chooser (e.g., set extension filters)
-        //     File selectedFile = fileChooser.showOpenDialog(dialog.getOwner());
-        //     if (selectedFile != null) {
-        //         // Save path to a variable, update photoPreview
-        //         // this.selectedPhotoPath = selectedFile.getAbsolutePath();
-        //         // photoPreview.setImage(new Image(selectedFile.toURI().toString()));
-        //     }
-        // });
+        selectPhotoButton.setStyle(fieldStyle);
 
+        ImageView photoPreview = new ImageView();
+        photoPreview.setFitWidth(100);
+        photoPreview.setFitHeight(100);
+        photoPreview.setPreserveRatio(true);
+        photoPreview.setStyle("-fx-padding: 0 0 10px 0;");
 
-        // --- Create labels with proper styling ---
+        selectPhotoButton.setOnAction(event -> {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Select Courier Photo");
+            fileChooser.getExtensionFilters().addAll(
+                    new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg", "*.gif"),
+                    new FileChooser.ExtensionFilter("All Files", "*.*")
+            );
+
+            File selectedFile = fileChooser.showOpenDialog(dialog.getOwner());
+            if (selectedFile != null) {
+                this.selectedPhotoPath = selectedFile.getAbsolutePath();
+                try {
+                    Image image = new Image(selectedFile.toURI().toString());
+                    photoPreview.setImage(image);
+                } catch (Exception e) {
+                    System.err.println("Error loading image: " + e.getMessage());
+                    Alert errorAlert = new Alert(Alert.AlertType.ERROR);
+                    errorAlert.setTitle("Image Load Error");
+                    errorAlert.setHeaderText("Failed to load selected image.");
+                    errorAlert.setContentText("Please ensure the selected file is a valid image.");
+                    errorAlert.showAndWait();
+                }
+            }
+        });
+
         String labelStyle = "-fx-font-size: 16px;" +
                             "-fx-font-weight: bold;" +
                             "-fx-text-fill: #333333;" +
-                            "-fx-padding: 0 0 8px 0;"; // Padding top only for the first label
+                            "-fx-padding: 0 0 8px 0;";
 
         Label nameLabel = new Label("Full Name:");
         nameLabel.setStyle(labelStyle);
 
-        // Adjust padding for subsequent labels to create vertical spacing
         String subsequentLabelStyle = "-fx-font-size: 16px;" +
                                       "-fx-font-weight: bold;" +
                                       "-fx-text-fill: #333333;" +
-                                      "-fx-padding: 15px 0 8px 0;"; // Add top padding
+                                      "-fx-padding: 15px 0 8px 0;";
 
         Label genderLabel = new Label("Gender:");
         genderLabel.setStyle(subsequentLabelStyle);
@@ -672,18 +638,14 @@ public class CourierController implements Initializable {
         formLayout.setSpacing(8);
         formLayout.getChildren().addAll(
                 photoLabel,
-                selectPhotoButton, // Add the photo selection button
-                // ImageView untuk pratinjau foto, tambahkan di sini
+                selectPhotoButton,
+                photoPreview,
                 nameLabel,
                 nameField,
                 genderLabel,
                 genderComboBox,
                 dateOfBirthLabel,
-                dateOfBirthPicker,
-                photoLabel,
-                selectPhotoButton
-                // Jika Anda punya ImageView untuk pratinjau foto, tambahkan di sini
-                // photoPreview
+                dateOfBirthPicker
         );
         formLayout.setPadding(new Insets(20, 20, 20, 20)); // Padding for the VBox itself
 
@@ -695,13 +657,10 @@ public class CourierController implements Initializable {
 
         dialog.getDialogPane().getButtonTypes().addAll(cancelButtonType, saveButtonType);
 
-        // --- Style the buttons after they are added to the dialog pane ---
-        // Use Platform.runLater to ensure buttons are created in the scene graph
-        Platform.runLater(() -> {
-            Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
-            if (saveButton != null) {
-                saveButton.setStyle(
-                        "-fx-background-color: #4CAF50;" +
+        // Style the buttons
+        Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
+        saveButton.setStyle(
+                "-fx-background-color: #4CAF50;" +
                         "-fx-text-fill: white;" +
                         "-fx-font-weight: bold;" +
                         "-fx-font-size: 14px;" +
@@ -709,6 +668,223 @@ public class CourierController implements Initializable {
                         "-fx-pref-width: 100px;" +
                         "-fx-pref-height: 40px;" +
                         "-fx-cursor: hand;"
+        );
+
+        Button cancelButton = (Button) dialog.getDialogPane().lookupButton(cancelButtonType);
+        cancelButton.setStyle(
+                "-fx-background-color: #F44336;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-font-size: 14px;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-pref-width: 100px;" +
+                        "-fx-pref-height: 40px;" +
+                        "-fx-cursor: hand;"
+        );
+
+        // Position buttons at the bottom
+        HBox buttonBox = new HBox(20);
+        buttonBox.setAlignment(Pos.CENTER);
+        buttonBox.getChildren().addAll(saveButton, cancelButton);
+        buttonBox.setPadding(new Insets(20, 0, 0, 0));
+
+        // Add close button (X) functionality
+        dialog.setOnCloseRequest(e -> dialog.close());
+
+        dialog.showAndWait().ifPresent(response -> {
+            if (response == saveButtonType) {
+                String name = nameField.getText();
+                Gender gender = genderComboBox.getValue();
+                LocalDate dateOfBirth = dateOfBirthPicker.getValue();
+                
+                // Gunakan selectedPhotoPath yang sudah disimpan
+                String photoPath = this.selectedPhotoPath; 
+                if (photoPath == null || photoPath.trim().isEmpty()) {
+                    photoPath = "default_photo.jpg";
+                    System.out.println("Please add a photo.");
+                }
+
+                if (name != null && !name.trim().isEmpty() &&
+                    gender != null &&
+                    dateOfBirth != null && 
+                    !photoPath.trim().isEmpty()) { 
+
+                    CourierRepository courierRepo = new CourierRepository();
+                    Courier newCourier = new Courier(name, gender, photoPath, dateOfBirth);
+                    try {
+                        courierRepo.addItem(newCourier);
+                    } catch (IOException e1) {
+                    }
+
+                    // Panggil method untuk refresh tampilan data
+                    calculateTotalPages();
+                    updatePagination();
+                    loadCurrentPageData();
+
+                    System.out.println("New courier added: " + newCourier.getCourierName() + " with photo: " + newCourier.getPhoto());
+
+                } else {
+                    Alert alert = new Alert(Alert.AlertType.WARNING);
+                    alert.setTitle("Incomplete Information");
+                    alert.setHeaderText("Please fill in all required fields and select a photo for the new courier.");
+                    alert.showAndWait();
+                }
+            }
+        });
+    }
+
+    public void showEditCourierDialog(Courier courier) {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Edit Courier");
+        dialog.setHeaderText(null);
+
+        // --- Salin gaya dialog utama ---
+        dialog.getDialogPane().setStyle(
+                "-fx-background-color: #B8D4F0;" +
+                        "-fx-padding: 20px;" +
+                        "-fx-font-family: 'System';"
+        );
+
+        // --- Create form fields with proper styling ---
+        TextField nameField = new TextField(courier.getCourierName());
+        nameField.setPromptText("Full Name");
+        String fieldStyle = "-fx-background-color: white;" +
+                "-fx-background-radius: 8px;" +
+                "-fx-padding: 12px;" +
+                "-fx-font-size: 14px;" +
+                "-fx-border-color: transparent;" +
+                "-fx-pref-height: 45px;";
+        nameField.setStyle(fieldStyle);
+
+        ComboBox<Gender> genderComboBox = new ComboBox<>();
+        genderComboBox.getItems().addAll(Gender.values());
+        genderComboBox.setPromptText("Select Gender");
+        genderComboBox.setValue(courier.getGender());
+        genderComboBox.setStyle(fieldStyle);
+
+        DatePicker dateOfBirthPicker = new DatePicker();
+        dateOfBirthPicker.setPromptText("Date of Birth");
+        dateOfBirthPicker.setValue(courier.getBirthDate());
+        dateOfBirthPicker.setStyle(fieldStyle);
+
+        // --- Photo Upload Components ---
+        Button selectPhotoButton = new Button("Select Photo");
+        selectPhotoButton.setStyle(fieldStyle);
+
+        ImageView photoPreview = new ImageView();
+        photoPreview.setFitWidth(100);
+        photoPreview.setFitHeight(100);
+        photoPreview.setPreserveRatio(true);
+        photoPreview.setStyle("-fx-padding: 0 0 10px 0;");
+
+        // Inisialisasi photoPreview dengan foto kurir yang sudah ada
+        if (courier.getPhoto() != null && !courier.getPhoto().trim().isEmpty()) {
+            try {
+                File existingPhotoFile = new File(courier.getPhoto());
+                if (existingPhotoFile.exists()) {
+                    Image existingImage = new Image(existingPhotoFile.toURI().toString());
+                    photoPreview.setImage(existingImage);
+                    this.selectedPhotoPath = courier.getPhoto();
+                } else {
+                    System.err.println("Existing photo file not found: " + courier.getPhoto());
+                    this.selectedPhotoPath = null;
+                }
+            } catch (Exception e) {
+                System.err.println("Error loading existing image: " + e.getMessage());
+                this.selectedPhotoPath = null;
+            }
+        } else {
+            this.selectedPhotoPath = null;
+        }
+
+
+        // --- Event handler for photo selection (sama seperti Add) ---
+        selectPhotoButton.setOnAction(event -> {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Select Courier Photo");
+            fileChooser.getExtensionFilters().addAll(
+                    new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg", "*.gif"),
+                    new FileChooser.ExtensionFilter("All Files", "*.*")
+            );
+
+            File newSelectedFile = fileChooser.showOpenDialog(dialog.getOwner());
+            if (newSelectedFile != null) {
+                this.selectedPhotoPath = newSelectedFile.getAbsolutePath();
+                try {
+                    Image image = new Image(newSelectedFile.toURI().toString());
+                    photoPreview.setImage(image);
+                } catch (Exception e) {
+                    System.err.println("Error loading image: " + e.getMessage());
+                    Alert errorAlert = new Alert(Alert.AlertType.ERROR);
+                    errorAlert.setTitle("Image Load Error");
+                    errorAlert.setHeaderText("Failed to load selected image.");
+                    errorAlert.setContentText("Please ensure the selected file is a valid image.");
+                    errorAlert.showAndWait();
+                }
+            }
+        });
+
+        // --- Create labels with proper styling ---
+        String labelStyle = "-fx-font-size: 16px;" +
+                "-fx-font-weight: bold;" +
+                "-fx-text-fill: #333333;" +
+                "-fx-padding: 0 0 8px 0;";
+
+        Label nameLabel = new Label("Full Name:");
+        nameLabel.setStyle(labelStyle);
+
+        String subsequentLabelStyle = "-fx-font-size: 16px;" +
+                "-fx-font-weight: bold;" +
+                "-fx-text-fill: #333333;" +
+                "-fx-padding: 15px 0 8px 0;";
+
+        Label genderLabel = new Label("Gender:");
+        genderLabel.setStyle(subsequentLabelStyle);
+
+        Label dateOfBirthLabel = new Label("Date of Birth:");
+        dateOfBirthLabel.setStyle(subsequentLabelStyle);
+
+        Label photoLabel = new Label("Photo:");
+        photoLabel.setStyle(subsequentLabelStyle);
+
+
+        // --- Create form layout (sama seperti Add) ---
+        VBox formLayout = new VBox();
+        formLayout.setSpacing(8);
+        formLayout.getChildren().addAll(
+                photoLabel,
+                selectPhotoButton,
+                photoPreview,
+                nameLabel,
+                nameField,
+                genderLabel,
+                genderComboBox,
+                dateOfBirthLabel,
+                dateOfBirthPicker
+        );
+        formLayout.setPadding(new Insets(20, 20, 20, 20));
+
+        dialog.getDialogPane().setContent(formLayout);
+
+        // --- Create custom buttons (sama seperti Add) ---
+        ButtonType saveButtonType = new ButtonType("SAVE", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButtonType = new ButtonType("CANCEL", ButtonBar.ButtonData.CANCEL_CLOSE);
+
+        dialog.getDialogPane().getButtonTypes().addAll(cancelButtonType, saveButtonType);
+
+        // --- Style the buttons after they are added to the dialog pane ---
+        Platform.runLater(() -> {
+            Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
+            if (saveButton != null) {
+                saveButton.setStyle(
+                        "-fx-background-color: #4CAF50;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-font-weight: bold;" +
+                                "-fx-font-size: 14px;" +
+                                "-fx-background-radius: 8px;" +
+                                "-fx-pref-width: 100px;" +
+                                "-fx-pref-height: 40px;" +
+                                "-fx-cursor: hand;"
                 );
             }
 
@@ -716,13 +892,13 @@ public class CourierController implements Initializable {
             if (cancelButton != null) {
                 cancelButton.setStyle(
                         "-fx-background-color: #F44336;" +
-                        "-fx-text-fill: white;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-font-size: 14px;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-pref-width: 100px;" +
-                        "-fx-pref-height: 40px;" +
-                        "-fx-cursor: hand;"
+                                "-fx-text-fill: white;" +
+                                "-fx-font-weight: bold;" +
+                                "-fx-font-size: 14px;" +
+                                "-fx-background-radius: 8px;" +
+                                "-fx-pref-width: 100px;" +
+                                "-fx-pref-height: 40px;" +
+                                "-fx-cursor: hand;"
                 );
             }
         });
@@ -735,85 +911,49 @@ public class CourierController implements Initializable {
                 String name = nameField.getText();
                 Gender gender = genderComboBox.getValue();
                 LocalDate dateOfBirth = dateOfBirthPicker.getValue();
-                String photoPath = "default_photo.jpg"; // gimana cara ambil path foto dari button selectPhotoButton?
+                
+                String photoPath = this.selectedPhotoPath; 
+                if (photoPath == null || photoPath.trim().isEmpty()) {
+                    photoPath = "default_photo.jpg";
+                    Alert noPhotoAlert = new Alert(Alert.AlertType.WARNING);
+                    noPhotoAlert.setTitle("Missing Photo");
+                    noPhotoAlert.setHeaderText(null);
+                    noPhotoAlert.setContentText("Please select a photo for the courier.");
+                    noPhotoAlert.showAndWait();
+                    return;
+                }
 
                 if (name != null && !name.trim().isEmpty() &&
                     gender != null &&
-                    dateOfBirth != null && 
-                    !photoPath.trim().isEmpty()) { 
-
-                    // Membuat objek Courier baru
-                    Courier newCourier = new Courier(name, gender, photoPath, dateOfBirth);
-                    allCouriers.add(newCourier);
-
-                    // Panggil method untuk refresh tampilan data
-                    calculateTotalPages();
-                    updatePagination();
-                    loadCurrentPageData();
-                    loadData();
-
-                    System.out.println("New courier added: " + newCourier.getCourierName());
-
-                } else {
-                    // Tampilkan peringatan jika ada field yang kosong
-                    Alert alert = new Alert(Alert.AlertType.WARNING);
-                    alert.setTitle("Incomplete Information");
-                    alert.setHeaderText("Please fill in all required fields for the new courier.");
-                    alert.showAndWait();
-                }
-            }
-        });
-    }
-
-    private void showEditCourierDialog(Courier courier) {
-        Dialog<ButtonType> dialog = new Dialog<>();
-        dialog.setTitle("Edit Courier");
-        dialog.setHeaderText("Edit courier information");
-
-        // Create form fields with current values
-        TextField nameField = new TextField(courier.getCourierName());
-
-        ComboBox<Gender> genderComboBox = new ComboBox<>();
-        genderComboBox.getItems().addAll(Gender.values()); // isi pakai enum-nya langsung
-        genderComboBox.setValue(courier.getGender());
-
-        DatePicker dateOfBirthPicker = new DatePicker();
-        // Parse the current date (assuming YYYY-MM-DD format)
-        try {
-            if (!courier.getBirthDate().equals("YYYY-MM-DD")) {
-                dateOfBirthPicker.setValue(courier.getBirthDate());
-            }
-        } catch (Exception e) {
-            // Handle parsing error
-        }
-
-        // Create form layout
-        javafx.scene.layout.VBox formLayout = new javafx.scene.layout.VBox(10);
-        formLayout.getChildren().addAll(
-                new Label("Name:"), nameField,
-                new Label("Gender:"), genderComboBox,
-                new Label("Date of Birth:"), dateOfBirthPicker
-        );
-        formLayout.setPadding(new Insets(20));
-
-        dialog.getDialogPane().setContent(formLayout);
-        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
-
-        dialog.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.OK) {
-                String name = nameField.getText();
-                Gender gender = genderComboBox.getValue();
-                LocalDate dateOfBirth = dateOfBirthPicker.getValue();
-
-                if (name != null && !name.trim().isEmpty() &&
-                        gender != null && dateOfBirth != null) {
-
+                    dateOfBirth != null) {
+                    
                     courier.setCourierName(name);
                     courier.setGender(gender);
                     courier.setBirthDate(dateOfBirth);
+                    courier.setPhoto(photoPath);
 
+                    CourierRepository courierRepo = new CourierRepository();
+                    try {
+                        courierRepo.update(courier);
+
+                    } catch (IOException e1) {
+                        Alert errorAlert = new Alert(Alert.AlertType.ERROR, "Failed to update courier: " + e1.getMessage());
+                        errorAlert.showAndWait();
+                    }
+
+                    calculateTotalPages();
+                    updatePagination();
+                    loadCurrentPageData();
+                    // loadData();
                     courierTable.refresh();
-                    System.out.println("Courier updated: " + name);
+
+                    System.out.println("Courier updated: " + courier.getCourierName() + " with photo: " + courier.getPhoto());
+
+                } else {
+                    Alert alert = new Alert(Alert.AlertType.WARNING);
+                    alert.setTitle("Incomplete Information");
+                    alert.setHeaderText("Please fill in all required fields.");
+                    alert.showAndWait();
                 }
             }
         });
