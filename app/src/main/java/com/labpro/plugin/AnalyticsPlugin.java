@@ -1,9 +1,5 @@
 package com.labpro.plugin;
 
-import com.labpro.enums.Status;
-import com.labpro.model.Shipment;
-import com.labpro.plugin.Plugin;
-import com.labpro.repository.ShipmentRepository;
 import javafx.collections.FXCollections;
 import javafx.scene.Node;
 import javafx.scene.chart.PieChart;
@@ -12,55 +8,62 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
 
-import java.io.IOException;
-import java.util.EnumMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
-public class AnalyticsPlugin implements Plugin {
-    private final List<Shipment> shipments;
+public class AnalyticsPlugin<T, K> implements Plugin {
+    private final String title;
+    private final String description;
+    private final Supplier<List<T>> dataSupplier;
+    private final Function<T, K> categoryExtractor;
+    private final Function<K, String> categoryDisplayName;
 
-    public AnalyticsPlugin() throws IOException {
-        ShipmentRepository repo = new ShipmentRepository();
-        this.shipments = repo.findAll();
+    public AnalyticsPlugin(String title,
+                                  String description,
+                                  Supplier<List<T>> dataSupplier,
+                                  Function<T, K> categoryExtractor,
+                                  Function<K, String> categoryDisplayName) {
+        this.title = title;
+        this.description = description;
+        this.dataSupplier = dataSupplier;
+        this.categoryExtractor = categoryExtractor;
+        this.categoryDisplayName = categoryDisplayName;
     }
 
     @Override
     public String getName() {
-        return "Shipment Status Analytics";
+        return title;
     }
 
     @Override
     public Node getWidget() {
-        Map<Status, Long> statusCounts = new EnumMap<>(Status.class);
+        List<T> data = dataSupplier.get();
+        Map<K, Long> categoryCounts = new HashMap<>();
 
-        // Initialize all statuses to 0
-        for (Status status : Status.values()) {
-            statusCounts.put(status, 0L);
+        // Count occurrences of each category
+        for (T item : data) {
+            K category = categoryExtractor.apply(item);
+            categoryCounts.put(category, categoryCounts.getOrDefault(category, 0L) + 1);
         }
 
-        // Count actual statuses from data
-        for (Shipment shipment : shipments) {
-            Status status = shipment.getCurrStatus();
-            statusCounts.put(status, statusCounts.getOrDefault(status, 0L) + 1);
-        }
+        long total = data.size();
+        javafx.collections.ObservableList<PieChart.Data> chartData = FXCollections.observableArrayList();
 
-        long total = shipments.size();
-        javafx.collections.ObservableList<PieChart.Data> chartData = FXCollections.<PieChart.Data>observableArrayList();
-
-        for (Map.Entry<Status, Long> entry : statusCounts.entrySet()) {
-            Status status = entry.getKey();
+        for (Map.Entry<K, Long> entry : categoryCounts.entrySet()) {
+            K category = entry.getKey();
             long count = entry.getValue();
             if (count == 0) continue; // skip empty categories
 
             double percent = (count * 100.0) / total;
-            PieChart.Data data = new PieChart.Data(status.getString(), count);
-            chartData.add(data);
+            String displayName = categoryDisplayName.apply(category);
+            PieChart.Data data_point = new PieChart.Data(displayName, count);
+            chartData.add(data_point);
 
             // Tooltip showing percentage + description
             Tooltip tooltip = new Tooltip(
-                    String.format("%s: %d shipment(s) (%.1f%%)\n",
-                            status.getString(),
+                    String.format("%s: %d item(s) (%.1f%%)",
+                            displayName,
                             count,
                             percent
                     )
@@ -68,7 +71,7 @@ public class AnalyticsPlugin implements Plugin {
             tooltip.setShowDelay(Duration.millis(100));
 
             // Delay installation until chart is rendered
-            data.nodeProperty().addListener((obs, oldNode, newNode) -> {
+            data_point.nodeProperty().addListener((obs, oldNode, newNode) -> {
                 if (newNode != null) {
                     Tooltip.install(newNode, tooltip);
                 }
@@ -76,9 +79,9 @@ public class AnalyticsPlugin implements Plugin {
         }
 
         PieChart pieChart = new PieChart(chartData);
-        pieChart.setTitle("Shipment Status Overview");
+        pieChart.setTitle(title);
 
-        VBox container = new VBox(10, new Text("Analytics Plugin - Shipment Status"), pieChart);
+        VBox container = new VBox(10, new Text(description), pieChart);
         return container;
     }
 }
