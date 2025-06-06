@@ -18,7 +18,7 @@ public class CourierRepository extends Repository<Courier, Integer> {
     @Override
     public void addItem(Courier item) throws IOException {
         Integer lastId = getLastID();
-        Integer newId = lastId + 1;
+        Integer newId = (lastId == null) ? 1 : lastId + 1;
         item.setID(newId);
         super.addItem(item);
     }
