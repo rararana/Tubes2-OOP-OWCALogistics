@@ -54,7 +54,7 @@
                         </HBox>
 
                         <!-- Shipment Menu Item -->
-                        <HBox fx:id="shipmentMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleShipmentClick" spacing="15.0" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 8; -fx-padding: 12 15;">
+                        <HBox fx:id="shipmentMenuItem" alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 8; -fx-padding: 12 15;">
                             <children>
                                 <Region style="-fx-background-color: white; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
                                 <Label text="Shipment" textFill="WHITE">
@@ -66,7 +66,7 @@
                         </HBox>
 
                         <!-- Courier Menu Item -->
-                        <HBox fx:id="courierMenuItem" alignment="CENTER_LEFT" spacing="15.0" style="-fx-padding: 12 15;">
+                        <HBox fx:id="courierMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleCourierClick" spacing="15.0" style="-fx-padding: 12 15;">
                             <children>
                                 <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
                                 <Label text="Courier" textFill="#A8B3FF">
@@ -298,6 +298,14 @@
                                         </TextField>
                                     </children>
                                 </VBox>
+                                <Label fx:id="errorLabelSendName" textFill="#E74C3C" visible="false">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets bottom="15.0" />
+                                    </VBox.margin>
+                                </Label>
 
                                 <!-- Sender Contact Field -->
                                 <VBox spacing="8.0">
@@ -314,6 +322,14 @@
                                         </TextField>
                                     </children>
                                 </VBox>
+                                <Label fx:id="errorLabelSendContact" textFill="#E74C3C" visible="false">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets bottom="15.0" />
+                                    </VBox.margin>
+                                </Label>
 
                                 <!-- Recipient Name Field -->
                                 <VBox spacing="8.0">
@@ -330,6 +346,14 @@
                                         </TextField>
                                     </children>
                                 </VBox>
+                                <Label fx:id="errorLabelRecName" textFill="#E74C3C" visible="false">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets bottom="15.0" />
+                                    </VBox.margin>
+                                </Label>
 
                                 <!-- Recipient Contact Field -->
                                 <VBox spacing="8.0">
@@ -346,6 +370,14 @@
                                         </TextField>
                                     </children>
                                 </VBox>
+                                <Label fx:id="errorLabelRecContact" textFill="#E74C3C" visible="false">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets bottom="15.0" />
+                                    </VBox.margin>
+                                </Label>
 
                                 <!-- Select Parcel(s) Section -->
                                 <VBox spacing="15.0">
@@ -387,7 +419,7 @@
                         <!-- Action Buttons -->
                         <HBox alignment="CENTER_RIGHT" spacing="15.0">
                             <children>
-                                <Button fx:id="cancelBtn" mnemonicParsing="false" onAction="#handleCancel" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #E0E0E0; -fx-text-fill: #666; -fx-background-radius: 8;" text="Cancel">
+                                <Button fx:id="cancelBtn" mnemonicParsing="false" onMouseClicked="#handleCancel" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #E0E0E0; -fx-text-fill: #666; -fx-background-radius: 8;" text="Cancel">
                                     <font>
                                         <Font name="System Bold" size="14.0" />
                                     </font>

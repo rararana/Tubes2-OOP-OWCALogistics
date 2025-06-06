@@ -4,10 +4,13 @@ import com.labpro.enums.ParcelStatus;
 import com.labpro.model.*;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
+import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
+import com.labpro.service.SessionManager;
 import javafx.animation.FadeTransition;
-import java.util.Set;
-import java.util.HashSet;
+
+import java.util.*;
+
 import javafx.collections.ListChangeListener;
 import javafx.application.Platform;
 import javafx.beans.property.BooleanProperty;
@@ -38,12 +41,7 @@ import javafx.util.Duration;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.ResourceBundle;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -56,6 +54,11 @@ public class EditShipmentController implements Initializable {
     @FXML private HBox parcelMenuItem;
     @FXML private HBox settingsMenuItem;
     @FXML private HBox logoutMenuItem;
+
+    @FXML private Label errorLabelSendName;
+    @FXML private Label errorLabelSendContact;
+    @FXML private Label errorLabelRecName;
+    @FXML private Label errorLabelRecContact;
 
     // Form Fields
     @FXML private TextField destinationField;
@@ -97,6 +100,7 @@ public class EditShipmentController implements Initializable {
     @FXML private Button avatarBtn;
 
     // Data and Pagination
+    private Authentication auth = new Authentication();
     private ObservableList<Parcel> parcelData;
     private List<Parcel> allParcels;
     private int currentPage = 1;
@@ -106,11 +110,8 @@ public class EditShipmentController implements Initializable {
     // Shipment data
     private Shipment currentShipment;
 
-    private Shipment editedShipment;
-
     public void setEditedShipment(Shipment shipment) {
         System.out.println("setEditedShipment called with shipment id = " + (shipment != null ? shipment.getID() : "null"));
-        this.editedShipment = shipment;
         this.currentShipment = shipment;
         if(currentShipment != null) System.out.println("WOW GAK NULL");
         populateFormWithShipmentData();
@@ -120,9 +121,12 @@ public class EditShipmentController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         System.out.println("Initialize called");
+        initializeErrorLabels();
         setupTable();
         setupTypeComboBox();
         setupFormFields();
+        setupMenuHoverEffects();
+        setupTextField();
 //        currentShipment = editedShipment;
 //        System.out.println(editedShipment.getID());
         //setEditedShipment();
@@ -136,6 +140,166 @@ public class EditShipmentController implements Initializable {
                 populateFormWithShipmentData();
             }
         });
+    }
+
+    private void setupMenuHoverEffects() {
+        addMenuHoverEffect(overviewMenuItem);
+        addMenuHoverEffect(courierMenuItem);
+        addMenuHoverEffect(parcelMenuItem);
+        addMenuHoverEffect(settingsMenuItem);
+        addMenuHoverEffect(logoutMenuItem);
+    }
+
+    private void addMenuHoverEffect(HBox menuItem) {
+        if (menuItem == null) return;
+
+        menuItem.setOnMouseEntered(e -> {
+            if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
+                menuItem.setStyle(menuItem.getStyle() + "; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;");
+            }
+        });
+
+        menuItem.setOnMouseExited(e -> {
+            if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
+                String style = menuItem.getStyle();
+                if (style.contains("; -fx-background-color: rgba(255,255,255,0.05)")) {
+                    style = style.replace("; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;", "");
+                    menuItem.setStyle(style);
+                }
+            }
+        });
+    }
+
+    private void initializeErrorLabels() {
+        errorLabelSendName.setVisible(false);
+        errorLabelSendName.setManaged(false);
+
+        errorLabelSendContact.setVisible(false);
+        errorLabelSendContact.setManaged(false);
+
+        errorLabelRecName.setVisible(false);
+        errorLabelRecName.setManaged(false);
+
+        errorLabelRecContact.setVisible(false);
+        errorLabelRecContact.setManaged(false);
+    }
+
+    private void setupTextField() {
+        senderNameField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.trim().length() < 3) {
+                showError("Sender name must be at least 3 characters long", "Sender Name");
+            } else {
+                hideError("Sender Name");
+            }
+        });
+
+        senderContactField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (!newVal.trim().matches("\\d+")) {
+                showError("Sender contact must contain only digits (0-9)", "Sender Contact");
+            } else if (newVal.trim().length() < 10 || newVal.trim().length() > 15) {
+                showError("Sender contact must be 10-15 digits long", "Sender Contact");
+            } else {
+                hideError("Sender Contact");
+            }
+        });
+
+        recipientNameField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.trim().length() < 3) {
+                showError("Recipient name must be at least 3 characters long", "Recipient Name");
+            } else {
+                hideError("Recipient Name");
+            }
+        });
+
+        recipientContactField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (!newVal.trim().matches("\\d+")) {
+                showError("Recipient contact must contain only digits (0-9)", "Recipient Contact");
+            } else if (newVal.trim().length() < 10 || newVal.trim().length() > 15) {
+                showError("Recipient contact must be 10-15 digits long", "Recipient Contact");
+            } else {
+                hideError("Recipient Contact");
+            }
+        });
+    }
+
+    private void hideError(String field) {
+        Label errorLabel = null;
+
+        switch (field) {
+            case "Sender Name":
+                errorLabel = errorLabelSendName;
+                break;
+            case "Sender Contact":
+                errorLabel = errorLabelSendContact;
+                break;
+            case "Recipient Name":
+                errorLabel = errorLabelRecName;
+                break;
+            case "Recipient Contact":
+                errorLabel = errorLabelRecContact;
+                break;
+        }
+
+        if (errorLabel != null && errorLabel.isVisible()) {
+            final Label finalErrorLabel = errorLabel; // Make it effectively final
+            FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabel);
+            fade.setFromValue(1.0);
+            fade.setToValue(0.0);
+            fade.setOnFinished(e -> {
+                finalErrorLabel.setVisible(false);
+                finalErrorLabel.setManaged(false);
+            });
+            fade.play();
+        }
+    }
+
+    private void showError(String message, String field) {
+        switch (field) {
+            case "Sender Name": {
+                errorLabelSendName.setText(message);
+                errorLabelSendName.setVisible(true);
+                errorLabelSendName.setManaged(true);
+
+                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelSendName);
+                fade.setFromValue(0.0);
+                fade.setToValue(1.0);
+                fade.play();
+                break;
+            }
+            case "Sender Contact": {
+                errorLabelSendContact.setText(message);
+                errorLabelSendContact.setVisible(true);
+                errorLabelSendContact.setManaged(true);
+
+                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelSendContact);
+                fade.setFromValue(0.0);
+                fade.setToValue(1.0);
+                fade.play();
+                break;
+            }
+            case "Recipient Name": {
+                errorLabelRecName.setText(message);
+                errorLabelRecName.setVisible(true);
+                errorLabelRecName.setManaged(true);
+
+                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelRecName);
+                fade.setFromValue(0.0);
+                fade.setToValue(1.0);
+                fade.play();
+                break;
+            }
+            default: {
+                errorLabelRecContact.setText(message);
+                errorLabelRecContact.setVisible(true);
+                errorLabelRecContact.setManaged(true);
+
+                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelRecContact);
+                fade.setFromValue(0.0);
+                fade.setToValue(1.0);
+                fade.play();
+                break;
+            }
+        }
     }
 
     private void setupFormFields() {
@@ -370,20 +534,20 @@ public class EditShipmentController implements Initializable {
     private void handleCancel(MouseEvent event) {
         System.out.println("Cancel clicked");
 
-        // Restore original parcel statuses
-        if (!originalParcelIds.isEmpty()) {
-            try {
-                // Reset deselected parcels back to Registered
-                for (Integer parcelId : originalParcelIds) {
-                    if (!selectedParcelIds.contains(parcelId)) {
-                        resetParcelStatus(parcelId, ParcelStatus.Registered);
-                    }
-                }
-            } catch (Exception e) {
-                System.err.println("Error during cancel operation: " + e.getMessage());
-            }
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Cancel Confirmation");
+        alert.setHeaderText("Are you sure you want to cancel?");
+        alert.setContentText("All unsaved changes will be lost.");
+
+        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
+        alert.getButtonTypes().setAll(yesButton, noButton);
+
+        Optional<ButtonType> result = alert.showAndWait();
+
+        if (result.isPresent() && result.get() == yesButton) {
+            navigateToPage(event, "shipment.fxml");
         }
-        navigateToShipment(event);
     }
 
     @FXML
@@ -427,13 +591,20 @@ public class EditShipmentController implements Initializable {
                 senderContact == null || senderContact.trim().isEmpty() ||
                 recipientName == null || recipientName.trim().isEmpty() ||
                 recipientContact == null || recipientContact.trim().isEmpty() ||
-                type == null || type.trim().isEmpty()) {
+                type == null || type.trim().isEmpty() || hasVisibleErrors()) {
 
             showValidationAlert();
             return false;
         }
 
         return true;
+    }
+
+    private boolean hasVisibleErrors() {
+        return (errorLabelSendName.isVisible() ||
+                errorLabelSendContact.isVisible() ||
+                errorLabelRecName.isVisible() ||
+                errorLabelRecContact.isVisible());
     }
 
     private void updateShipment() throws Exception {
@@ -576,39 +747,138 @@ public class EditShipmentController implements Initializable {
         }
     }
 
+    private void navigateToPage(MouseEvent event, String pageName) {
+        try {
+            URL fxmlLocation = getClass().getResource("/fxml/" + pageName);
+            if (fxmlLocation == null) {
+                showAlert("Navigation Error", "File " + pageName + " not found");
+                return;
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlLocation);
+            Parent root = loader.load();
+
+            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene scene = new Scene(root, width, height);
+            currentStage.setScene(scene);
+            currentStage.setTitle("Delivora");
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+        } catch (IOException e) {
+            showAlert("Navigation Error", "Failed to load page: " + e.getMessage());
+        }
+    }
+
     // Navigation Event Handlers
     @FXML
     private void handleOverviewClick(MouseEvent event) {
-        System.out.println("Overview clicked");
+        System.out.println("Overview Clicked");
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Cancel Confirmation");
+        alert.setHeaderText("Are you sure you want to cancel?");
+        alert.setContentText("All unsaved changes will be lost.");
+
+        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
+        alert.getButtonTypes().setAll(yesButton, noButton);
+
+        Optional<ButtonType> result = alert.showAndWait();
+
+        if (result.isPresent() && result.get() == yesButton) {
+            navigateToPage(event, "overview.fxml");
+        }
     }
 
+//    @FXML
+//    private void handleShipmentClick(MouseEvent event) {
+//        System.out.println("Shipment clicked");
+//        navigateToShipment(event);
+//    }
+
     @FXML
-    private void handleShipmentClick(MouseEvent event) {
-        System.out.println("Shipment clicked");
-        navigateToShipment(event);
+    private void handleCourierClick(MouseEvent event) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Cancel Confirmation");
+        alert.setHeaderText("Are you sure you want to cancel?");
+        alert.setContentText("All unsaved changes will be lost.");
+
+        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
+        alert.getButtonTypes().setAll(yesButton, noButton);
+
+        Optional<ButtonType> result = alert.showAndWait();
+
+        if (result.isPresent() && result.get() == yesButton) {
+            navigateToPage(event, "courier.fxml");
+        }
     }
 
     @FXML
     private void handleParcelClick(MouseEvent event) {
-        System.out.println("Parcel clicked");
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Cancel Confirmation");
+        alert.setHeaderText("Are you sure you want to cancel?");
+        alert.setContentText("All unsaved changes will be lost.");
+
+        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
+        alert.getButtonTypes().setAll(yesButton, noButton);
+
+        Optional<ButtonType> result = alert.showAndWait();
+
+        if (result.isPresent() && result.get() == yesButton) {
+            navigateToPage(event, "parcel.fxml");
+        }
     }
 
     @FXML
     private void handleSettingsClick(MouseEvent event) {
-        System.out.println("Settings clicked");
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Cancel Confirmation");
+        alert.setHeaderText("Are you sure you want to cancel?");
+        alert.setContentText("All unsaved changes will be lost.");
+
+        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
+        alert.getButtonTypes().setAll(yesButton, noButton);
+
+        Optional<ButtonType> result = alert.showAndWait();
+
+        if (result.isPresent() && result.get() == yesButton) {
+            navigateToPage(event, "settings.fxml");
+        }
     }
 
     @FXML
     private void handleLogoutClick(MouseEvent event) {
-        System.out.println("Logout clicked");
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Logout");
-        alert.setHeaderText("Are you sure you want to logout?");
-        alert.setContentText("You will be redirected to the login page.");
+        alert.setHeaderText("Confirm Logout");
+        alert.setContentText("Are you sure you want to logout?");
 
-        if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
-            Stage stage = (Stage) logoutMenuItem.getScene().getWindow();
-            stage.close();
-        }
+        alert.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+                auth.logout();
+                if (!SessionManager.getInstance().isLoggedIn()){
+                    navigateToPage(event, "login.fxml");
+                }
+            }
+        });
+    }
+
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

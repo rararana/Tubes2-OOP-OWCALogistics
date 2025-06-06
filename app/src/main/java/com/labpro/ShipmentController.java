@@ -230,7 +230,6 @@ public class ShipmentController implements Initializable {
         addMenuHoverEffect(overviewMenuItem);
         addMenuHoverEffect(courierMenuItem);
         addMenuHoverEffect(parcelMenuItem);
-        addMenuHoverEffect(profileMenuItem);
         addMenuHoverEffect(settingsMenuItem);
         addMenuHoverEffect(logoutMenuItem);
     }

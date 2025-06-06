@@ -186,7 +186,7 @@
                                     </font>
                                 </Label>
                                 <Region HBox.hgrow="ALWAYS" />
-                                <Button fx:id="addBtn" mnemonicParsing="false" onAction="#handleAdd" prefHeight="21.0" prefWidth="92.0" style="-fx-background-color: #4A5FBF; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold;" text="+ Add">
+                                <Button fx:id="addBtn" mnemonicParsing="false" onMouseClicked="#handleAdd" prefHeight="21.0" prefWidth="92.0" style="-fx-background-color: #4A5FBF; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold;" text="+ Add">
                                     <padding>
                                         <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
                                     </padding>
