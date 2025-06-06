@@ -1,5 +1,6 @@
 package com.labpro;
 
+import com.labpro.enums.ParcelStatus;
 import com.labpro.model.Parcel;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.service.Authentication;
@@ -348,33 +349,41 @@ public class ParcelController implements Initializable {
     }
 
     private void handleDeleteParcel(Parcel parcel) {
-        System.out.println("Delete parcel: " + parcel.getID());
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Delete Parcel");
-        alert.setHeaderText("Delete Parcel Confirmation");
-        alert.setContentText("Are you sure you want to delete parcel " + parcel.getID() + "?");
+        if(parcel.getStatus() == ParcelStatus.Registered){
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Cannot Delete Parcel");
+            alert.setHeaderText("Parcel Already Registered");
+            alert.setContentText("Parcel " + parcel.getID() + " is already registered and cannot be deleted.");
+            alert.showAndWait();
+        } else {
+            System.out.println("Delete parcel: " + parcel.getID());
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Delete Parcel");
+            alert.setHeaderText("Delete Parcel Confirmation");
+            alert.setContentText("Are you sure you want to delete parcel " + parcel.getID() + "?");
 
-        alert.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.OK) {
+            alert.showAndWait().ifPresent(response -> {
+                if (response == ButtonType.OK) {
 //                ParcelRepository parcelRepo = new ParcelRepository();
-                try {
-                    parcelRepo.delete(parcel.getID());
-                } catch (IOException e) {
-                    showError("Delete Parcel Exception", "Error deleting parcel");
-                }
-                calculateTotalPages();
+                    try {
+                        parcelRepo.delete(parcel.getID());
+                    } catch (IOException e) {
+                        showError("Delete Parcel Exception", "Error deleting parcel");
+                    }
+                    calculateTotalPages();
 
-                // Adjust current page if necessary
-                if (currentPage > totalPages && totalPages > 0) {
-                    currentPage = totalPages;
-                }
+                    // Adjust current page if necessary
+                    if (currentPage > totalPages && totalPages > 0) {
+                        currentPage = totalPages;
+                    }
 
-                updatePagination();
-                //loadCurrentPageData();
-                System.out.println("Parcel deleted: " + parcel.getID());
-                loadData();
-            }
-        });
+                    updatePagination();
+                    //loadCurrentPageData();
+                    System.out.println("Parcel deleted: " + parcel.getID());
+                    loadData();
+                }
+            });
+        }
     }
 
     // Pagination handlers
