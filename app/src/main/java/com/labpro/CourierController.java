@@ -15,6 +15,7 @@ import com.labpro.repository.CourierRepository;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
+import com.labpro.service.CourierManager;
 
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
@@ -98,7 +99,8 @@ public class CourierController implements Initializable {
     private Authentication auth = new Authentication();
     private ObservableList<Courier> courierData;
     private CourierRepository courierRepo;
-    private List<Courier> allCouriers; // Store all courier data
+    private List<Courier> allCouriers;
+    private CourierManager courierManager = new CourierManager();
     private int currentPage = 1;
     private int totalPages = 1;
     private final int itemsPerPage = 5;
@@ -343,22 +345,17 @@ public class CourierController implements Initializable {
 
     private void loadData() {
         try {
-            ObservableList<com.labpro.model.Courier> repoCouriers = courierRepo.findAll();
+            allCouriers = courierManager.getAllCouriers(false); 
 
-            allCouriers = new ArrayList<>();
-
-            for (com.labpro.model.Courier repoCourier : repoCouriers) {
-                allCouriers.add(repoCourier);
-            }
-
-            System.out.println("Loaded " + allCouriers.size() + " couriers");
+            System.out.println("Loaded " + allCouriers.size() + " non-deleted couriers");
 
             calculateTotalPages();
+            updatePagination();
             loadCurrentPageData();
+
 
         } catch (IOException exception) {
             System.err.println("Error loading courier data: " + exception.getMessage());
-            exception.printStackTrace();
             allCouriers = new ArrayList<>();
             courierData = FXCollections.observableArrayList();
             courierTable.setItems(courierData);
@@ -497,23 +494,14 @@ public class CourierController implements Initializable {
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                CourierRepository courierRepo = new CourierRepository();
+                // CourierRepository courierRepo = new CourierRepository();
                 try {
-                    courierRepo.delete(courier.getID());
+                    courierManager.softDeleteCourier(courier.getID());
+                    System.out.println("Courier deleted (soft): " + courier.getID());                    
+                    loadData();                 
                 } catch (IOException e) {
                     showError("Delete Courier Exception", "Error deleting courier");
                 }
-                calculateTotalPages();
-
-                // Adjust current page if necessary
-                if (currentPage > totalPages && totalPages > 0) {
-                    currentPage = totalPages;
-                }
-
-                updatePagination();
-                //loadCurrentPageData();
-                System.out.println("Courier deleted: " + courier.getID());
-                loadData();
             }
         });
     }
@@ -709,14 +697,13 @@ public class CourierController implements Initializable {
                     dateOfBirth != null && 
                     !photoPath.trim().isEmpty()) { 
 
-                    CourierRepository courierRepo = new CourierRepository();
+                    // CourierRepository courierRepo = new CourierRepository();
                     Courier newCourier = new Courier(name, gender, photoPath, dateOfBirth);
                     try {
                         courierRepo.addItem(newCourier);
                     } catch (IOException e1) {
                     }
 
-                    // Panggil method untuk refresh tampilan data
                     calculateTotalPages();
                     updatePagination();
                     loadCurrentPageData();
@@ -914,7 +901,6 @@ public class CourierController implements Initializable {
                 
                 String photoPath = this.selectedPhotoPath; 
                 if (photoPath == null || photoPath.trim().isEmpty()) {
-                    photoPath = "default_photo.jpg";
                     Alert noPhotoAlert = new Alert(Alert.AlertType.WARNING);
                     noPhotoAlert.setTitle("Missing Photo");
                     noPhotoAlert.setHeaderText(null);
@@ -932,7 +918,7 @@ public class CourierController implements Initializable {
                     courier.setBirthDate(dateOfBirth);
                     courier.setPhoto(photoPath);
 
-                    CourierRepository courierRepo = new CourierRepository();
+                    // CourierRepository courierRepo = new CourierRepository();
                     try {
                         courierRepo.update(courier);
 
@@ -944,8 +930,7 @@ public class CourierController implements Initializable {
                     calculateTotalPages();
                     updatePagination();
                     loadCurrentPageData();
-                    // loadData();
-                    courierTable.refresh();
+                    // courierTable.refresh();
 
                     System.out.println("Courier updated: " + courier.getCourierName() + " with photo: " + courier.getPhoto());
 
