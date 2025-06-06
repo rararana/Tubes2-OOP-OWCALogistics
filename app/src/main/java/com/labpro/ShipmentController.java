@@ -41,8 +41,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
+import javafx.stage.Modality;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
 public class ShipmentController implements Initializable {
@@ -479,7 +481,44 @@ public class ShipmentController implements Initializable {
     private void handleView(Shipment shipment) {
         if (shipment != null) {
             System.out.println("View shipment: " + shipment.getID());
-            navigateToTracking(shipment);
+            showParcelDetailPopup(shipment);
+        }
+    }
+
+    // Tambahkan method ini untuk menampilkan popup FXML
+    private void showParcelDetailPopup(Shipment shipment) {
+        try {
+            // Load FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/parcelpopup.fxml"));
+            Parent root = loader.load();
+
+            // Get controller and set data
+            ParcelPopupController controller = loader.getController();
+            controller.setShipmentData(shipment);
+
+            // Create new stage for popup
+            Stage dialogStage = new Stage();
+            dialogStage.setTitle("Parcel Detail - Shipment " + shipment.getID());
+            dialogStage.initModality(Modality.WINDOW_MODAL);
+            dialogStage.initOwner(shipmentTable.getScene().getWindow());
+            dialogStage.initStyle(StageStyle.DECORATED);
+
+            // Set scene
+            Scene scene = new Scene(root);
+            dialogStage.setScene(scene);
+
+            // Configure stage
+            dialogStage.setResizable(true);
+            dialogStage.setMinWidth(500);
+            dialogStage.setMinHeight(400);
+
+            // Show and wait
+            dialogStage.showAndWait();
+
+        } catch (IOException e) {
+            System.err.println("Error showing parcel detail popup: " + e.getMessage());
+            e.printStackTrace();
+            showError("Popup Error", "Failed to show parcel details: " + e.getMessage());
         }
     }
 
@@ -687,11 +726,6 @@ public class ShipmentController implements Initializable {
     @FXML
     private void handleParcelClick(MouseEvent event) {
         navigateToPage(event, "parcel.fxml");
-    }
-
-    @FXML
-    private void handleProfileClick(MouseEvent event) {
-        navigateToPage(event, "profile.fxml");
     }
 
     @FXML
