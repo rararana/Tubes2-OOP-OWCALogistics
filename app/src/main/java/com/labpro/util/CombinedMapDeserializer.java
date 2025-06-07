@@ -1,21 +1,21 @@
 package com.labpro.util;
 
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
+
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.labpro.enums.Status;
 
-import java.io.IOException;
-import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.Map;
-
 /**
  * Combined deserializer that can handle both dimension maps and status logs maps
  * by analyzing the content structure to determine the appropriate deserialization strategy.
  */
-public class CombinedMapDeserializer extends JsonDeserializer<Map<String, Object>> {
+public class CombinedMapDeserializer extends JsonDeserializer<Map<?, ?>> {
     
     private final DimensionMapDeserializer dimensionDeserializer;
     private final LogsMapDeserializer logsDeserializer;
@@ -27,7 +27,7 @@ public class CombinedMapDeserializer extends JsonDeserializer<Map<String, Object
     
     @Override
     @SuppressWarnings("unchecked")
-    public Map<String, Object> deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
+    public Map<?, ?> deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
         JsonNode node = p.getCodec().readTree(p);
         
         // Determine the type of map based on content structure
@@ -45,8 +45,8 @@ public class CombinedMapDeserializer extends JsonDeserializer<Map<String, Object
             Map<Status, LocalDateTime> logs = logsDeserializer.deserialize(logsParser, ctxt);
             
             // Convert to Map<String, Object> for return
-            Map<String, Object> result = new HashMap<>();
-            logs.forEach((status, dateTime) -> result.put(status.toString(), dateTime));
+            Map<Status, LocalDateTime> result = new HashMap<>();
+            logs.forEach((status, dateTime) -> result.put(status, dateTime));
             return result;
             
         } else {

@@ -42,11 +42,11 @@ public class Shipment implements Identifiable<Integer> {
     @JacksonXmlProperty(localName="remainingStatus")
     protected Queue<Status> remainingStatus; // remaining currStatus (queue)
 
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     @JacksonXmlProperty(localName = "createDate")
     protected LocalDateTime createDate;
 
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     @JacksonXmlProperty(localName = "updateDate")
     protected LocalDateTime updateDate;
 
