@@ -25,6 +25,12 @@ public class CourierManager {
         this.shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
     }
 
+    public CourierManager(CourierRepository courierRepository) {
+        this.courierRepo = courierRepository;
+        this.parcelRepo = RepositoryManager.getInstance().getParcelRepository();
+        this.shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
+    }
+
     public boolean createCourier(Courier courier) throws IOException {
         if (!isValidCourier(courier)) return false;
         courier.setDeleted(false);
@@ -34,78 +40,120 @@ public class CourierManager {
 
     public List<Courier> getAllCouriers(boolean includeDeleted) throws IOException {
         List<Courier> all = courierRepo.findAll();
-        return includeDeleted ? all : all.stream()
-                .filter(c -> !c.getDeleted())
-                .collect(Collectors.toList());
+        if (includeDeleted) {
+            return all;
+        } else {
+            return all.stream()
+                    .filter(c -> !c.getDeleted())
+                    .collect(Collectors.toList());
+        }
     }
 
     public Courier getCourierByID(int id) {
-        Courier c = new Courier();
         try {
-            c = courierRepo.findByID(id);
-        } catch (IOException e) {
+            return courierRepo.findByID(id);
+        } catch (Exception e) {
             System.err.println(e.getMessage());
+            return null;
         }
-        return c;
     }
 
     public boolean updateCourier(Courier courier) throws IOException {
         if (!isValidCourier(courier)) return false;
-        List<Courier> all = courierRepo.findAll();
-        for (int i = 0; i < all.size(); i++) {
-            if (all.get(i).getID().equals(courier.getID())) {
-                all.set(i, courier);
+
+        try {
+            Courier existingCourier = courierRepo.findByID(courier.getID());
+            if (existingCourier == null) {
+                return false;
+            }
+
+            courierRepo.update(courier);
+            return true;
+        } catch (Exception e) {
+            // Fallback to manual update
+            List<Courier> all = courierRepo.findAll();
+            boolean found = false;
+
+            for (int i = 0; i < all.size(); i++) {
+                if (all.get(i).getID().equals(courier.getID())) {
+                    all.set(i, courier);
+                    found = true;
+                    break;
+                }
+            }
+
+            if (found) {
                 courierRepo.saveAll(all);
                 return true;
+            } else {
+                return false;
             }
         }
-        return false;
     }
 
     public boolean softDeleteCourier(int id) throws IOException {
-        List<Courier> allCouriers = courierRepo.findAll();
-        Courier courierToDelete = null;
+        System.out.println("DEBUG: Attempting to soft delete courier ID: " + id);
 
-        for (Courier c : allCouriers) {
-            if (c.getID() == id) {
-                courierToDelete = c;
-                break;
+        try {
+            Courier courier = courierRepo.findByID(id);
+            if (courier != null) {
+                courier.setDeleted(true);
+
+                try {
+                    courierRepo.update(courier);
+                    updateParcelsForDeletedCourier(id);
+                    return true;
+                } catch (Exception updateException) {
+                    List<Courier> all = courierRepo.findAll();
+                    for (int i = 0; i < all.size(); i++) {
+                        if (all.get(i).getID() == id) {
+                            all.get(i).setDeleted(true);
+                            courierRepo.saveAll(all);
+                            
+                            updateParcelsForDeletedCourier(id);
+                            
+                            return true;
+                        }
+                    }
+                }
+            } else {
             }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
 
-        if (courierToDelete != null) {
-            courierToDelete.setDeleted(true);
-            courierRepo.saveAll(allCouriers);
+        return false;
+    }
 
-            List<Parcel> allParcels = parcelRepo.findAll();
-            List<Shipment> allShipments = shipmentRepo.findAll();
+    private void updateParcelsForDeletedCourier(int courierId) throws IOException {
+        List<Parcel> allParcels = parcelRepo.findAll();
+        List<Shipment> allShipments = shipmentRepo.findAll();
 
-            for (Shipment s : allShipments) {
-                if (s.getIdc() == id) {
-                    if (s.getCurrStatus() != null && !"Arrived".equals(s.getCurrStatus().getString())) {
-                        List<Integer> parcelIDsInShipment = s.getParcels();
-                        for (Integer parcelId : parcelIDsInShipment) {
-                            Optional<Parcel> foundParcel = allParcels.stream()
-                                    .filter(p -> Objects.equals(p.getID(), parcelId))
-                                    .findFirst();
+        for (Shipment s : allShipments) {
+            if (s.getIdc() == courierId) {
+                if (s.getCurrStatus() != null && !"Arrived".equals(s.getCurrStatus().getString())) {
+                    List<Integer> parcelIDsInShipment = s.getParcels();
+                    for (Integer parcelId : parcelIDsInShipment) {
+                        Optional<Parcel> foundParcel = allParcels.stream()
+                                .filter(p -> Objects.equals(p.getID(), parcelId))
+                                .findFirst();
 
-                            if (foundParcel.isPresent()) {
-                                Parcel parcel = foundParcel.get();
-                                parcel.setStatus(ParcelStatus.Unregistered);
-                            }
+                        if (foundParcel.isPresent()) {
+                            Parcel parcel = foundParcel.get();
+                            parcel.setStatus(ParcelStatus.Unregistered);
                         }
                     }
                 }
             }
-            parcelRepo.saveAll(allParcels);
-            return true;
         }
-        return false;
+        parcelRepo.saveAll(allParcels);
     }
 
     private boolean isValidCourier(Courier courier) {
-        if (courier.getCourierName() == null || courier.getCourierName().length() < 3) return false;
-        return courier.getGender() != null;
+        if (courier == null) return false;
+        if (courier.getCourierName() == null || courier.getCourierName().trim().length() < 3) return false;
+        if (courier.getGender() == null) return false;
+        return true;
     }
 
     public void printAllCouriers(boolean includeDeleted) throws IOException {

@@ -80,6 +80,11 @@ public class Courier implements Identifiable<Integer> {
     }
 
     public String toString(){
-        return id + ", " + courierName + ", " + gender.toString() + ", " + photo + ", " + birthDate.toString();
+        String genderStr = (gender != null) ? gender.toString() : "Unknown";
+        String birthStr = (birthDate != null) ? birthDate.toString() : "Unknown";
+        String photoStr = (photo != null) ? photo : "No photo";
+        String nameStr = (courierName != null) ? courierName : "Unknown";
+
+        return id + ", " + nameStr + ", " + genderStr + ", " + photoStr + ", " + birthStr;
     }
 }

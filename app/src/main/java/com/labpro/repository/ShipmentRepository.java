@@ -15,12 +15,12 @@ public class ShipmentRepository extends Repository<Shipment, Integer> {
 
     @Override
     public void addItem(Shipment item) throws IOException {
-        Integer lastId = getLastID();
-        Integer newId = lastId + 1;
-        String padded = String.format("%05d", newId);
+        Integer lastID = getLastID();
+        Integer newID = (lastID == null) ? 1 : lastID + 1;
+        String padded = String.format("%05d", newID);
         String newReceiptNumber = "LM".concat(padded);
         item.setReceiptNumber(newReceiptNumber);
-        item.setID(newId);
+        item.setID(newID);
         super.addItem(item);
     }
 }
