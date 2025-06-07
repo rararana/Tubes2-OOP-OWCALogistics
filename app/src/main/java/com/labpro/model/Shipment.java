@@ -41,6 +41,7 @@ public class Shipment implements Identifiable<Integer> {
     protected int idc;
     protected Map<Status, LocalDateTime> logs;
     protected List<Integer> parcels;
+    protected String type;
 
     public Shipment(){}
 
@@ -162,6 +163,8 @@ public class Shipment implements Identifiable<Integer> {
         logs.put(currStatus, LocalDateTime.now());
         setUpdateDate();
     }
+
+    public String getType(){ return this.type; }
 
     public String toString() {
         return id + ", " + receiptNumber + " sent by " + senderName + " " + senderTelp + " to " + receiverName + " " + receiverTelp + " - " + currStatus.toString() + " created at " + createDate.toString() + " updated at " + updateDate.toString();

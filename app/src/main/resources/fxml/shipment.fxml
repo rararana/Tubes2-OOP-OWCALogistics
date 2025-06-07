@@ -196,7 +196,7 @@
 
                         <!-- Search and Filter Row -->
                         <HBox fx:id="menuShipment" alignment="CENTER_LEFT" spacing="15.0">
-                            <children >
+                            <children>
                                 <!-- Search Field -->
                                 <TextField fx:id="searchField" prefHeight="37.0" prefWidth="250.0" promptText="Search by ID, destination, sender, receiver, receipt..." style="-fx-background-radius: 8; -fx-border-radius: 8;">
                                     <padding>
@@ -226,7 +226,7 @@
                                 </ComboBox>
 
                                 <!-- Clear Filters Button -->
-                                <Button fx:id="clearBtn" mnemonicParsing="false" onAction="#handleClearFilters" prefHeight="33.0" prefWidth="80.0" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-background-radius: 8;" text="Clear">
+                                <Button fx:id="clearBtn" mnemonicParsing="false" onAction="#handleClearFilters" prefHeight="33.0" prefWidth="80.0" style="-fx-background-color: #F16350; -fx-text-fill: white; -fx-background-radius: 8;" text="Clear">
                                     <padding>
                                         <Insets bottom="8.0" left="16.0" right="16.0" top="8.0" />
                                     </padding>
