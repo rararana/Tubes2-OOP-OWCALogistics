@@ -5,12 +5,12 @@ import java.io.IOException;
 import com.labpro.model.Shipment;
 
 public class ShipmentRepository extends Repository<Shipment, Integer> {
-    public ShipmentRepository(){
-        super("data/shipment.json", Shipment.class);
+    public ShipmentRepository(boolean isJson){
+        super("data/shipment.json", Shipment.class, isJson);
     }
 
-    public ShipmentRepository(String filepath){
-        super(filepath, Shipment.class);
+    public ShipmentRepository(String filepath, boolean isJson){
+        super(filepath, Shipment.class, isJson);
     }
 
     @Override

@@ -35,14 +35,14 @@ public class RepositoryManager {
 
     private void regenerateRepositories() {
         if (isJson){
-            this.courierRepository = new CourierRepository(baseFilePath + "courier.json");
-            this.parcelRepository = new ParcelRepository(baseFilePath + "parcel.json");
-            this.shipmentRepository = new ShipmentRepository(baseFilePath + "shipment.json");
+            this.courierRepository = new CourierRepository(baseFilePath + "courier.json", true);
+            this.parcelRepository = new ParcelRepository(baseFilePath + "parcel.json", true);
+            this.shipmentRepository = new ShipmentRepository(baseFilePath + "shipment.json", true);
             System.out.println("[RepoMgr] Base path now: " + baseFilePath);
         } else {
-            this.courierRepository = new CourierRepository(baseFilePath + "courier.xml");
-            this.parcelRepository = new ParcelRepository(baseFilePath + "parcel.xml");
-            this.shipmentRepository = new ShipmentRepository(baseFilePath + "shipment.xml");
+            this.courierRepository = new CourierRepository(baseFilePath + "courier.xml", false);
+            this.parcelRepository = new ParcelRepository(baseFilePath + "parcel.xml", false);
+            this.shipmentRepository = new ShipmentRepository(baseFilePath + "shipment.xml", false);
             System.out.println("[RepoMgr] Base path now: " + baseFilePath);
         }
     }

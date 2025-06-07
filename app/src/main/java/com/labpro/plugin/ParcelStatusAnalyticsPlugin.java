@@ -1,17 +1,20 @@
 package com.labpro.plugin;
 
+import java.io.IOException;
+
 import com.labpro.enums.ParcelStatus;
 import com.labpro.model.Parcel;
 import com.labpro.repository.ParcelRepository;
+import com.labpro.service.RepositoryManager;
+
 import javafx.scene.Node;
-import java.io.IOException;
 
 
 public class ParcelStatusAnalyticsPlugin implements Plugin {
     private final AnalyticsPlugin<Parcel, ParcelStatus> genericPlugin;
+    ParcelRepository repo = RepositoryManager.getInstance().getParcelRepository();
 
     public ParcelStatusAnalyticsPlugin() throws IOException {
-        ParcelRepository repo = new ParcelRepository();
 
         this.genericPlugin = new AnalyticsPlugin<>(
                 "Parcel Status Overview",

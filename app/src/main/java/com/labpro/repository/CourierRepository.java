@@ -7,12 +7,12 @@ import java.util.List;
 import com.labpro.model.Courier;
 
 public class CourierRepository extends Repository<Courier, Integer> {
-    public CourierRepository(){
-        super("data/courier.json", Courier.class); 
+    public CourierRepository(boolean isJson){
+        super("data/courier.json", Courier.class, isJson); 
     }
 
-    public CourierRepository(String filepath){
-        super(filepath, Courier.class);
+    public CourierRepository(String filepath, boolean isJson){
+        super(filepath, Courier.class, isJson);
     }
 
     @Override

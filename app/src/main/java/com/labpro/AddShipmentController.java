@@ -1,31 +1,50 @@
 package com.labpro;
 
+import java.io.File;
+import java.io.IOException;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.ResourceBundle;
+import java.util.Set;
+
 import com.labpro.enums.ParcelStatus;
-import com.labpro.model.*;
+import com.labpro.model.CustomsInfo;
+import com.labpro.model.DomesticShipment;
+import com.labpro.model.InternationalShipment;
+import com.labpro.model.Parcel;
+import com.labpro.model.Shipment;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
+import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
+
 import javafx.animation.FadeTransition;
-
-import java.util.*;
-
-import javafx.collections.ListChangeListener;
 import javafx.application.Platform;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.CheckBoxTableCell;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
@@ -34,15 +53,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import javafx.util.Callback;
 import javafx.util.Duration;
-
-import java.io.File;
-import java.io.IOException;
-import java.net.URL;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 public class AddShipmentController implements Initializable {
 
@@ -101,6 +112,9 @@ public class AddShipmentController implements Initializable {
     private int currentPage = 1;
     private final int itemsPerPage = 5;
     private int totalPages = 1;
+
+    ParcelRepository parcelRepo = RepositoryManager.getInstance().getParcelRepository();
+    ShipmentRepository shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -364,7 +378,6 @@ public class AddShipmentController implements Initializable {
 
     private void loadData() {
         try {
-            ParcelRepository parcelRepo = new ParcelRepository();
             ObservableList<Parcel> repoParcels = parcelRepo.findAll();
 
             allParcels = new ArrayList<>();
@@ -632,7 +645,6 @@ public class AddShipmentController implements Initializable {
                 System.out.println("- Selected parcels: " + selectedParcelIds.size());
 
                 // Create shipment repository
-                ShipmentRepository shipmentRepo = new ShipmentRepository();
                 Shipment newShipment;
 
                 if("international".equals(type)){
@@ -657,7 +669,6 @@ public class AddShipmentController implements Initializable {
                 System.out.println("Shipment saved successfully with ID: " + newShipment.getID());
 
                 // Update parcel status to Registered
-                ParcelRepository parcelRepo = new ParcelRepository();
                 int successfulUpdates = 0;
 
                 for (Integer parcelId : selectedParcelIds) {
