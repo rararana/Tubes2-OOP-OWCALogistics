@@ -4,6 +4,8 @@ import com.labpro.model.Courier;
 import com.labpro.model.Shipment;
 import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ShipmentRepository;
+import com.labpro.service.RepositoryManager;
+
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
@@ -14,13 +16,13 @@ import java.io.IOException;
 import java.util.List;
 
 public class Tester extends Application {
+    ShipmentRepository shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
+    CourierRepository courierRepo = RepositoryManager.getInstance().getCourierRepository();
 
     @Override
     public void start(Stage primaryStage) throws IOException {
-        CourierRepository courierRepo = new CourierRepository();
         List<Courier> data = courierRepo.findAll();
 
-        ShipmentRepository shipmentRepo = new ShipmentRepository();
         List<Shipment> data2 = shipmentRepo.findAll();
 
         for (Shipment s : data2) {

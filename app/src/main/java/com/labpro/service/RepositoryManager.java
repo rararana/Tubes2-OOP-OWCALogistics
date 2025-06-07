@@ -11,6 +11,7 @@ public class RepositoryManager {
     private CourierRepository courierRepository;
     private ParcelRepository parcelRepository;
     private ShipmentRepository shipmentRepository;
+    private boolean isJson = true;
 
     private RepositoryManager() {
         regenerateRepositories();
@@ -18,6 +19,11 @@ public class RepositoryManager {
 
     public static RepositoryManager getInstance() {
         return currentInstance;
+    }
+
+    public void setIsJson(boolean b){
+        this.isJson = b;
+        regenerateRepositories();
     }
 
     public void setBaseFilePath(String path) {
@@ -28,10 +34,17 @@ public class RepositoryManager {
     }
 
     private void regenerateRepositories() {
-        this.courierRepository = new CourierRepository(baseFilePath + "courier.json");
-        this.parcelRepository = new ParcelRepository(baseFilePath + "parcel.json");
-        this.shipmentRepository = new ShipmentRepository(baseFilePath + "shipment.json");
-        System.out.println("[RepoMgr] Base path now: " + baseFilePath);
+        if (isJson){
+            this.courierRepository = new CourierRepository(baseFilePath + "courier.json", true);
+            this.parcelRepository = new ParcelRepository(baseFilePath + "parcel.json", true);
+            this.shipmentRepository = new ShipmentRepository(baseFilePath + "shipment.json", true);
+            System.out.println("[RepoMgr] Base path now: " + baseFilePath);
+        } else {
+            this.courierRepository = new CourierRepository(baseFilePath + "courier.xml", false);
+            this.parcelRepository = new ParcelRepository(baseFilePath + "parcel.xml", false);
+            this.shipmentRepository = new ShipmentRepository(baseFilePath + "shipment.xml", false);
+            System.out.println("[RepoMgr] Base path now: " + baseFilePath);
+        }
     }
 
     public CourierRepository getCourierRepository() {

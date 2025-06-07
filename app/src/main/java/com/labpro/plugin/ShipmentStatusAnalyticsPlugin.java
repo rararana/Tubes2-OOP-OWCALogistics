@@ -1,15 +1,18 @@
 package com.labpro.plugin;
+import java.io.IOException;
+
 import com.labpro.enums.Status;
 import com.labpro.model.Shipment;
 import com.labpro.repository.ShipmentRepository;
+import com.labpro.service.RepositoryManager;
+
 import javafx.scene.Node;
-import java.io.IOException;
 
 public class ShipmentStatusAnalyticsPlugin implements Plugin {
     private final AnalyticsPlugin<Shipment, Status> genericPlugin;
+    ShipmentRepository repo = RepositoryManager.getInstance().getShipmentRepository();
 
     public ShipmentStatusAnalyticsPlugin() throws IOException {
-        ShipmentRepository repo = new ShipmentRepository();
 
         this.genericPlugin = new AnalyticsPlugin<>(
                 "Shipment Status Overview",
