@@ -5,6 +5,7 @@ import com.labpro.model.*;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
+import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
 import javafx.animation.FadeTransition;
 
@@ -36,8 +37,6 @@ import javafx.util.Duration;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.util.HashSet;
-import java.util.Set;
 
 public class AddShipmentController implements Initializable {
 
@@ -96,6 +95,8 @@ public class AddShipmentController implements Initializable {
     private int currentPage = 1;
     private final int itemsPerPage = 5;
     private int totalPages = 1;
+    ParcelRepository parcelRepo = RepositoryManager.getInstance().getParcelRepository();
+    ShipmentRepository shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -354,7 +355,6 @@ public class AddShipmentController implements Initializable {
 
     private void loadData() {
         try {
-            ParcelRepository parcelRepo = new ParcelRepository();
             ObservableList<Parcel> repoParcels = parcelRepo.findAll();
 
             allParcels = new ArrayList<>();
@@ -622,7 +622,6 @@ public class AddShipmentController implements Initializable {
                 System.out.println("- Selected parcels: " + selectedParcelIds.size());
 
                 // Create shipment repository
-                ShipmentRepository shipmentRepo = new ShipmentRepository();
                 Shipment newShipment;
 
                 if("international".equals(type)){
@@ -647,7 +646,6 @@ public class AddShipmentController implements Initializable {
                 System.out.println("Shipment saved successfully with ID: " + newShipment.getID());
 
                 // Update parcel status to Registered
-                ParcelRepository parcelRepo = new ParcelRepository();
                 int successfulUpdates = 0;
 
                 for (Integer parcelId : selectedParcelIds) {
