@@ -333,5 +333,23 @@
   },
   "parcels" : [ 41 ],
   "type" : "domestic"
+}, {
+  "id" : 17,
+  "destination" : "Jakarta",
+  "receiptNumber" : "LM00016",
+  "currStatus" : "WaitingConfirm",
+  "remainingStatus" : [ "Proceed", "WaitingCourier", "Sent", "Arrived", "Failed" ],
+  "createDate" : [ 2025, 6, 2, 22, 11, 23, 162842700 ],
+  "updateDate" : [ 2025, 6, 2, 22, 11, 23, 163351900 ],
+  "senderName" : "Alice Kurniawati",
+  "senderTelp" : "0811111111",
+  "receiverName" : "Bob Peter",
+  "receiverTelp" : "0822222222",
+  "idc" : 3,
+  "logs" : {
+    "WaitingConfirm" : [ 2025, 6, 2, 22, 11, 23, 163351900 ]
+  },
+  "parcels" : [ 47 ],
+  "type" : "domestic"
 }
 ]

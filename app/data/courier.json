@@ -123,5 +123,5 @@
   "gender" : "Woman",
   "photo" : "data/images/couriers/courier11.jpg",
   "birthDate" : [ 2005, 6, 8 ],
-  "deleted" : false
+  "deleted" : true
 } ]
