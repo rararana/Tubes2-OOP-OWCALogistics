@@ -1,4 +1,4 @@
-package com.labpro;
+package com.labpro.controller;
 
 import com.labpro.model.Courier;
 import com.labpro.model.Parcel;
@@ -8,13 +8,11 @@ import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
-import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
 import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -119,10 +117,6 @@ public class OverviewController implements Initializable {
     private final Button prevButton = new Button("Previous");
     private final HBox pluginDisplayBox = new HBox(10); // 10px spacing
 
-    private ParcelRepository parcelRepo = RepositoryManager.getInstance().getParcelRepository();
-    private CourierRepository courierRepo = RepositoryManager.getInstance().getCourierRepository();
-    private ShipmentRepository shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
-
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         initializeData();
@@ -193,6 +187,7 @@ public class OverviewController implements Initializable {
 
     private int getTotalShipments(){
         try{
+            ShipmentRepository shipmentRepo = new ShipmentRepository();
             ObservableList<com.labpro.model.Shipment> repoShipments = shipmentRepo.findAll();
             return repoShipments.size();
         } catch (IOException exception){
@@ -204,6 +199,7 @@ public class OverviewController implements Initializable {
 
     private int getTotalCouriers(){
         try{
+            CourierRepository courierRepo = new CourierRepository();
             ObservableList<Courier> repoCouriers = courierRepo.findAll();
             return repoCouriers.size();
         } catch (IOException exception){
@@ -215,6 +211,7 @@ public class OverviewController implements Initializable {
 
     private int getTotalParcels(){
         try{
+            ParcelRepository parcelRepo = new ParcelRepository();
             ObservableList<Parcel> repoParcels = parcelRepo.findAll();
             return repoParcels.size();
         } catch (IOException exception){
@@ -247,6 +244,7 @@ public class OverviewController implements Initializable {
 
     private void loadRecentShipments() {
         try{
+            ShipmentRepository shipmentRepo = new ShipmentRepository();
             recentShipments = shipmentRepo.findAll();
 
             // Update recent shipment list UI would be handled here

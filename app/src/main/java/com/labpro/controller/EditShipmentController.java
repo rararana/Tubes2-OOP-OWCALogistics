@@ -1,4 +1,4 @@
-package com.labpro;
+package com.labpro.controller;
 
 import com.labpro.enums.ParcelStatus;
 import com.labpro.enums.Status;
@@ -12,18 +12,15 @@ import javafx.animation.FadeTransition;
 
 import java.util.*;
 
-import javafx.collections.ListChangeListener;
 import javafx.application.Platform;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -36,7 +33,6 @@ import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import javafx.util.Callback;
 import javafx.util.Duration;
 
 import java.io.File;
@@ -44,7 +40,6 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public class EditShipmentController implements Initializable {
 

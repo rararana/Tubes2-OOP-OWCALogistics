@@ -1,4 +1,4 @@
-package com.labpro;
+package com.labpro.controller;
 
 import java.io.File;
 import java.io.IOException;
@@ -186,13 +186,7 @@ import javafx.util.Duration;
         }
 
         String newPath = selectedDirectory.getAbsolutePath();
-        fileStorageField.setText(newPath);
-
-        String fmt = fileFormatComboBox.getValue();
-        boolean isJson = fmt != null && fmt.startsWith("JSON"); 
-
         RepositoryManager.getInstance().setBaseFilePath(newPath);
-        RepositoryManager.getInstance().setIsJson(isJson);
 
         showSuccessAlert("Directory Saved", "All repository file paths have been updated to:\n" + newPath);
     }
@@ -284,22 +278,6 @@ import javafx.util.Duration;
 
     private void showSuccessAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
-
-    private void showInfoAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
-
-    private void showConfirmationAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);

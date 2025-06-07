@@ -1,4 +1,4 @@
-package com.labpro;
+package com.labpro.controller;
 
 import com.labpro.enums.ParcelStatus;
 import com.labpro.model.Parcel;

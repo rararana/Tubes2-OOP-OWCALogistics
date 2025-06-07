@@ -1,4 +1,4 @@
-package com.labpro;
+package com.labpro.controller;
 
 import java.io.IOException;
 import java.net.URL;
@@ -13,7 +13,6 @@ import com.labpro.model.SearchCriteria;
 import com.labpro.model.Shipment;
 import com.labpro.plugin.Plugin;
 import com.labpro.plugin.PluginLoader;
-import com.labpro.plugin.ReportCourierPlugin;
 import com.labpro.plugin.ReportShipmentPlugin;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;

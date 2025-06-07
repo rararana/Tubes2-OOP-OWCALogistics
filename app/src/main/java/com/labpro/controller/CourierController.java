@@ -1,4 +1,4 @@
-package com.labpro;
+package com.labpro.controller;
 
 // import com.labpro.base.Identifiable;
 import java.io.File;

@@ -1,4 +1,4 @@
-package com.labpro;
+package com.labpro.controller;
 
 import java.io.IOException;
 import java.net.URL;
@@ -33,7 +33,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -95,8 +94,6 @@ public class TrackingController implements Initializable {
     private Shipment currentShipment;
     private List<Parcel> allParcels = new ArrayList<>();
     private List<LogEntry> allLogs = new ArrayList<>();
-    private ObservableList<Parcel> parcelData = FXCollections.observableArrayList();
-    private ObservableList<LogEntry> logData = FXCollections.observableArrayList();
 
     // Pagination
     private int currentParcelPage = 1;
@@ -113,7 +110,7 @@ public class TrackingController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         setupParcelTable();
         setupLogTable();
-        //setupMenuHoverEffects();
+        setupMenuHoverEffects();
         // Data will be loaded when setShipmentData is called
     }
 
