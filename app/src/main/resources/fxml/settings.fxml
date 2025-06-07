@@ -18,18 +18,16 @@
 <BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.SettingsController">
     <left>
         <!-- Sidebar Menu -->
-        <VBox prefWidth="250.0" spacing="0.0" style="-fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #334EAC, #5D79C0);" BorderPane.alignment="CENTER">
+        <VBox prefWidth="250.0" spacing="0.0" style="-fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #334EAC, #5D79C0);" BorderPane.alignment="CENTER" alignment="TOP_CENTER">
             <children>
                 <!-- Logo Section -->
-                <VBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-padding: 30 20 40 20;">
-                    <children>
-                        <Label text="Delivora" textFill="WHITE">
-                            <font>
-                                <Font name="System Bold" size="28.0" />
-                            </font>
-                        </Label>
-                    </children>
-                </VBox>
+                <ImageView fitHeight="120" fitWidth="120" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../icon/LogoIcon.png" />
+                    </image>
+                    <VBox.margin>
+                        <Insets top="30.0" bottom="30.0" /> </VBox.margin>
+                </ImageView>
 
                 <!-- Management Section -->
                 <VBox spacing="5.0" style="-fx-padding: 0 20 20 20;">
