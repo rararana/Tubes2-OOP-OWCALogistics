@@ -17,9 +17,9 @@ public class CourierRepository extends Repository<Courier, Integer> {
 
     @Override
     public void addItem(Courier item) throws IOException {
-        Integer lastId = getLastID();
-        Integer newId = (lastId == null) ? 1 : lastId + 1;
-        item.setID(newId);
+        Integer lastID = getLastID();
+        Integer newID = (lastID == null) ? 1 : lastID + 1;
+        item.setID(newID);
         super.addItem(item);
     }
 
@@ -32,7 +32,7 @@ public class CourierRepository extends Repository<Courier, Integer> {
         }
         return allCouriers;
     }
-  
+
 //    @Override // soft delete for courier
 //    public boolean delete(Integer id) throws IOException {
 //        List<Courier> data = dataStore.readList(type);

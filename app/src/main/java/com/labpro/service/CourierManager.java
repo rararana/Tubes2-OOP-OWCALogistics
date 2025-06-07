@@ -14,6 +14,10 @@ public class CourierManager {
         this.courierRepo = RepositoryManager.getInstance().getCourierRepository();
     }
 
+    public CourierManager(CourierRepository courierRepository) {
+        this.courierRepo = courierRepository;
+    }
+
     public boolean createCourier(Courier courier) throws IOException {
         if (!isValidCourier(courier)) return false;
         courier.setDeleted(false);
@@ -30,42 +34,60 @@ public class CourierManager {
     }
 
     public Courier getCourierByID(int id) {
-        Courier c = new Courier();
         try {
-            c = courierRepo.findByID(id);
+            return courierRepo.findByID(id);
         } catch (Exception e) {
             System.err.println(e.getMessage());
+            return null;
         }
-        return c;
     }
 
     public boolean updateCourier(Courier courier) throws IOException {
         if (!isValidCourier(courier)) return false;
-        List<Courier> all = courierRepo.findAll();
-        for (int i = 0; i < all.size(); i++) {
-            if (all.get(i).getID().equals(courier.getID())) {
-                all.set(i, courier);
-                courierRepo.saveAll(all);
-                return true;
+
+        // Fix: Use proper update method instead of manual list manipulation
+        try {
+            courierRepo.update(courier);
+            return true;
+        } catch (Exception e) {
+            // Fallback to manual update if update method doesn't exist
+            List<Courier> all = courierRepo.findAll();
+            for (int i = 0; i < all.size(); i++) {
+                if (all.get(i).getID().equals(courier.getID())) {
+                    all.set(i, courier);
+                    courierRepo.saveAll(all);
+                    return true;
+                }
             }
+            return false;
         }
-        return false;
     }
 
     public boolean softDeleteCourier(int id) throws IOException {
-        List<Courier> all = courierRepo.findAll();
-        for (Courier c : all) {
-            if (c.getID() == id) {
-                c.setDeleted(true);
-                courierRepo.saveAll(all);
+        try {
+            Courier courier = courierRepo.findByID(id);
+            if (courier != null) {
+                courier.setDeleted(true);
+                courierRepo.update(courier);
                 return true;
+            }
+        } catch (Exception e) {
+            // Fallback to manual update
+            List<Courier> all = courierRepo.findAll();
+            for (Courier c : all) {
+                if (c.getID() == id) {
+                    c.setDeleted(true);
+                    courierRepo.saveAll(all);
+                    return true;
+                }
             }
         }
         return false;
     }
 
     private boolean isValidCourier(Courier courier) {
-        if (courier.getCourierName() == null || courier.getCourierName().length() < 3) return false;
+        if (courier == null) return false;
+        if (courier.getCourierName() == null || courier.getCourierName().trim().length() < 3) return false;
         if (courier.getGender() == null) return false;
         return true;
     }

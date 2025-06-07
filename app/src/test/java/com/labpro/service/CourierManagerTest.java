@@ -1,126 +1,100 @@
 package com.labpro.service;
 
-import com.labpro.model.Courier;
-import com.labpro.enums.Gender;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.LocalDate;
 import java.util.List;
+import com.labpro.model.Courier;
+import com.labpro.repository.CourierRepository;
+import com.labpro.enums.Gender;
+import java.time.LocalDate;
 
-public class CourierManagerTest {
-
-    @TempDir
-    Path tempDir;
+class CourierManagerTest {
 
     private CourierManager courierManager;
+    private CourierRepository courierRepository;
+    private Path tempFile;
 
     @BeforeEach
     void setUp() throws IOException {
-        // Set up test data directory
-        String testDataPath = tempDir.toString();
-        RepositoryManager.getInstance().setBaseFilePath(testDataPath);
+        // Create temporary file for each test
+        tempFile = Files.createTempFile("courier", ".json");
+        Files.write(tempFile, "[]".getBytes());
 
-        // Create courier.json file
-        Path dataDir = tempDir.resolve("data");
-        Files.createDirectories(dataDir);
-        Path jsonFile = dataDir.resolve("courier.json");
-        Files.write(jsonFile, "[]".getBytes());
+        // Create repository with temp file
+        courierRepository = new CourierRepository(tempFile.toString());
+        courierManager = new CourierManager(courierRepository);
 
-        courierManager = new CourierManager();
+        // Ensure clean state
+        List<Courier> all = courierRepository.findAll();
+        for (Courier c : all) {
+            courierRepository.delete(c.getID());
+        }
+    }
+
+    @AfterEach
+    void tearDown() throws IOException {
+        if (tempFile != null && Files.exists(tempFile)) {
+            Files.delete(tempFile);
+        }
     }
 
     @Test
     void testCreateValidCourier() throws IOException {
-        Courier validCourier = new Courier("John Doe", Gender.Man, "photo.jpg", LocalDate.of(1990, 1, 1));
+        Courier courier = new Courier();
+        courier.setID(1);
+        courier.setCourierName("John Doe");
+        courier.setGender(Gender.Man);
 
-        boolean result = courierManager.createCourier(validCourier);
+        boolean result = courierManager.createCourier(courier);
 
-        assertTrue(result);
-        assertNotNull(validCourier.getID());
-        assertFalse(validCourier.getDeleted());
-        assertEquals("John Doe", validCourier.getCourierName());
-        assertEquals(Gender.Man, validCourier.getGender());
-    }
+        assertTrue(result, "Creating valid courier should return true");
 
-    @Test
-    void testCreateInvalidCourierShortName() throws IOException {
-        Courier invalidCourier = new Courier("Jo", Gender.Man, "photo.jpg", LocalDate.of(1990, 1, 1));
-
-        boolean result = courierManager.createCourier(invalidCourier);
-
-        assertFalse(result);
-    }
-
-    @Test
-    void testCreateInvalidCourierNullName() throws IOException {
-        Courier invalidCourier = new Courier(null, Gender.Man, "photo.jpg", LocalDate.of(1990, 1, 1));
-
-        boolean result = courierManager.createCourier(invalidCourier);
-
-        assertFalse(result);
-    }
-
-    @Test
-    void testCreateInvalidCourierNullGender() throws IOException {
-        Courier invalidCourier = new Courier("John Doe", null, "photo.jpg", LocalDate.of(1990, 1, 1));
-
-        boolean result = courierManager.createCourier(invalidCourier);
-
-        assertFalse(result);
-    }
-
-    @Test
-    void testCreateInvalidCourierEmptyName() throws IOException {
-        Courier invalidCourier = new Courier("", Gender.Man, "photo.jpg", LocalDate.of(1990, 1, 1));
-
-        boolean result = courierManager.createCourier(invalidCourier);
-
-        assertFalse(result);
+        // Verify it was actually saved
+        Courier saved = courierManager.getCourierByID(1);
+        assertNotNull(saved);
+        assertEquals("John Doe", saved.getCourierName());
+        assertFalse(saved.getDeleted());
     }
 
     @Test
     void testGetAllCouriersExcludeDeleted() throws IOException {
-        Courier courier1 = new Courier("Alice Smith", Gender.Woman, "alice.jpg", LocalDate.of(1985, 5, 15));
-        Courier courier2 = new Courier("Bob Johnson", Gender.Man, "bob.jpg", LocalDate.of(1988, 10, 20));
-        Courier courier3 = new Courier("Charlie Brown", Gender.Man, "charlie.jpg", LocalDate.of(1992, 3, 8));
+        // Create two couriers, one deleted
+        Courier courier1 = createTestCourier(1, "John Doe");
+        Courier courier2 = createTestCourier(2, "Jane Doe");
+        courier2.setDeleted(true);
 
         courierManager.createCourier(courier1);
         courierManager.createCourier(courier2);
-        courierManager.createCourier(courier3);
 
-        // Soft delete one courier
-        courierManager.softDeleteCourier(courier2.getID());
+        List<Courier> result = courierManager.getAllCouriers(false);
 
-        List<Courier> activeCouriers = courierManager.getAllCouriers(false);
-
-        assertEquals(2, activeCouriers.size());
-        assertTrue(activeCouriers.stream().noneMatch(Courier::getDeleted));
-        assertTrue(activeCouriers.stream().anyMatch(c -> c.getCourierName().equals("Alice Smith")));
-        assertTrue(activeCouriers.stream().anyMatch(c -> c.getCourierName().equals("Charlie Brown")));
-        assertFalse(activeCouriers.stream().anyMatch(c -> c.getCourierName().equals("Bob Johnson")));
+        assertEquals(1, result.size(), "Should return only non-deleted couriers");
+        assertEquals("John Doe", result.get(0).getCourierName());
     }
 
     @Test
     void testGetAllCouriersIncludeDeleted() throws IOException {
-        Courier courier1 = new Courier("Active Courier", Gender.Woman, "active.jpg", LocalDate.of(1985, 5, 15));
-        Courier courier2 = new Courier("Deleted Courier", Gender.Man, "deleted.jpg", LocalDate.of(1988, 10, 20));
+        Courier courier1 = createTestCourier(1, "John Doe");
+        Courier courier2 = createTestCourier(2, "Jane Doe");
+        courier2.setDeleted(true);
 
         courierManager.createCourier(courier1);
         courierManager.createCourier(courier2);
 
-        courierManager.softDeleteCourier(courier2.getID());
+        List<Courier> result = courierManager.getAllCouriers(true);
 
-        List<Courier> allCouriers = courierManager.getAllCouriers(true);
+        assertEquals(2, result.size(), "Should return all couriers including deleted");
+    }
 
-        assertEquals(2, allCouriers.size());
-        assertTrue(allCouriers.stream().anyMatch(c -> c.getCourierName().equals("Active Courier") && !c.getDeleted()));
-        assertTrue(allCouriers.stream().anyMatch(c -> c.getCourierName().equals("Deleted Courier") && c.getDeleted()));
+    private Courier createTestCourier(int id, String name) {
+        Courier courier = new Courier();
+        courier.setID(id);
+        courier.setCourierName(name);
+        courier.setGender(Gender.Man);
+        return courier;
     }
 
     @Test

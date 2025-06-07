@@ -16,7 +16,7 @@ public class ParcelRepository extends Repository<Parcel, Integer> {
     @Override
     public void addItem(Parcel item) throws IOException {
         Integer lastID = getLastID();
-        Integer newID = lastID + 1;
+        Integer newID = (lastID == null) ? 1 : lastID + 1;
         item.setID(newID);
         super.addItem(item);
     }
