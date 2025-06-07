@@ -150,7 +150,6 @@ public class ParcelManagerTest {
         Parcel parcel = new Parcel(10.0, 5.0, 3.0, 500.0, "Document");
         parcelManager.addParcel(parcel);
 
-        // Create a shipment and add the parcel to it (making it registered)
         DomesticShipment shipment = new DomesticShipment("Jakarta", "Sender", "081111111111", "Receiver", "082222222222");
         shipmentManager.addShipment(shipment);
         shipmentManager.addParcelToShipment(shipment.getID(), parcel.getID());
@@ -230,30 +229,22 @@ public class ParcelManagerTest {
 
     @Test
     void testGetParcelStatusAfterShipmentStatusUpdate() throws IOException {
-        System.out.println("=== DEBUG: Starting parcel registration status test ===");
-
-        // 1. Buat parcel
         Parcel parcel = new Parcel(10.0, 5.0, 3.0, 500.0, "Document");
         parcelManager.addParcel(parcel);
         System.out.println("Created parcel with ID: " + parcel.getID());
 
-        // 2. Cek status parcel sebelum shipment (harusnya "Unregistered")
         String statusBeforeRegistration = parcelManager.getParcelStatus(parcel);
-        System.out.println("Parcel status BEFORE shipment registration: " + statusBeforeRegistration);
         assertEquals("Unregistered", statusBeforeRegistration, "Parcel should initially be unregistered");
 
-        // 3. Buat shipment dan assign parcel
         DomesticShipment shipment = new DomesticShipment(
                 "Surabaya", "Sender", "081111111111", "Receiver", "082222222222"
         );
         shipmentManager.addShipment(shipment);
         shipmentManager.addParcelToShipment(shipment.getID(), parcel.getID());
 
-        // 4. Cek status parcel setelah dimasukkan ke shipment
         String statusAfterRegistration = parcelManager.getParcelStatus(parcel);
-        System.out.println("Parcel status AFTER shipment registration: " + statusAfterRegistration);
         assertEquals(shipment.getCurrStatus().toString(), statusAfterRegistration,
-                "Parcel status should match shipment status after registration");
+                "Parcel status should change after registration");
     }
 
     @Test
@@ -271,14 +262,12 @@ public class ParcelManagerTest {
         assertEquals(18.3, retrieved.getWidth(), "Width should match");
         assertEquals(12.7, retrieved.getHeight(), "Height should match");
 
-        // Test dimension map
         assertNotNull(retrieved.getDimension(), "Dimension map should not be null");
         assertEquals(3, retrieved.getDimension().size(), "Should have 3 dimensions");
         assertEquals(25.5, retrieved.getDimension().get("length"), "Length in map should match");
         assertEquals(18.3, retrieved.getDimension().get("width"), "Width in map should match");
         assertEquals(12.7, retrieved.getDimension().get("height"), "Height in map should match");
 
-        // Update dimensions
         try {
             retrieved.setLength(30.0);
             retrieved.setWidth(20.0);

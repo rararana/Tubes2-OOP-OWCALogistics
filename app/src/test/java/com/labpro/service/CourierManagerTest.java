@@ -61,52 +61,28 @@ class CourierManagerTest {
 
     @Test
     void testGetAllCouriersExcludeDeletedDebug() throws IOException {
-        System.out.println("=== DEBUG TEST START ===");
 
-        // Clear existing data
         List<Courier> existing = courierManager.getAllCouriers(true);
-        System.out.println("Existing couriers at start: " + existing.size());
 
-        // Create first courier
         Courier courier1 = new Courier();
         courier1.setID(1);
         courier1.setCourierName("John Doe");
         courier1.setGender(Gender.Man);
         courierManager.createCourier(courier1);
-        System.out.println("Created courier1 - ID: " + courier1.getID() + ", Deleted: " + courier1.getDeleted());
 
-        // Create second courier
         Courier courier2 = new Courier();
         courier2.setID(2);
         courier2.setCourierName("Jane Doe");
         courier2.setGender(Gender.Woman);
         courierManager.createCourier(courier2);
-        System.out.println("Created courier2 - ID: " + courier2.getID() + ", Deleted: " + courier2.getDeleted());
 
-        // Check total couriers
         List<Courier> allBefore = courierManager.getAllCouriers(true);
-        System.out.println("Total couriers after creation: " + allBefore.size());
-        for (Courier c : allBefore) {
-            System.out.println("  - ID: " + c.getID() + ", Name: " + c.getCourierName() + ", Deleted: " + c.getDeleted());
-        }
 
-        // Soft delete second courier
         boolean deleteResult = courierManager.softDeleteCourier(2);
-        System.out.println("Soft delete result: " + deleteResult);
 
-        // Check all couriers after deletion
         List<Courier> allAfter = courierManager.getAllCouriers(true);
-        System.out.println("All couriers after soft delete: " + allAfter.size());
-        for (Courier c : allAfter) {
-            System.out.println("  - ID: " + c.getID() + ", Name: " + c.getCourierName() + ", Deleted: " + c.getDeleted());
-        }
 
-        // Get non-deleted couriers
         List<Courier> nonDeleted = courierManager.getAllCouriers(false);
-        System.out.println("Non-deleted couriers: " + nonDeleted.size());
-        for (Courier c : nonDeleted) {
-            System.out.println("  - ID: " + c.getID() + ", Name: " + c.getCourierName() + ", Deleted: " + c.getDeleted());
-        }
 
         assertEquals(1, nonDeleted.size(), "Should have exactly 1 non-deleted courier");
     }
@@ -177,8 +153,7 @@ class CourierManagerTest {
         Courier courier = new Courier("Valid Name", Gender.Man, "photo.jpg", LocalDate.of(1990, 1, 1));
         courierManager.createCourier(courier);
 
-        // Make it invalid
-        courier.setCourierName("Ab"); // Too short
+        courier.setCourierName("Ab");
         boolean result = courierManager.updateCourier(courier);
 
         assertFalse(result);
