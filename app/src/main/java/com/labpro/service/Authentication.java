@@ -1,5 +1,4 @@
 package com.labpro.service;
-import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -10,8 +9,8 @@ import com.labpro.repository.CourierRepository;
 
 public class Authentication {
     public static final String adminUsername = "admin";
-    private final CourierRepository courierRepo = new CourierRepository();
-    private final CourierManager courierMgr = new CourierManager();
+    private CourierRepository courierRepo = RepositoryManager.getInstance().getCourierRepository();
+    private CourierManager courierMgr = new CourierManager();
 
     public void login(String username) {
         if (SessionManager.getInstance().isLoggedIn()){

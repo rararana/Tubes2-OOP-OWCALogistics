@@ -126,7 +126,6 @@ public class TrackingController implements Initializable {
         System.out.println("=== SET SHIPMENT DATA CALLED ===");
         System.out.println("Shipment Receipt Number: " + shipment.getID());
         System.out.println("Logs: " + shipment.getLogs());
-        
     }
 
     private void loadShipmentDetails() {

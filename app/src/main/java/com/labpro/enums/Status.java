@@ -20,4 +20,13 @@ public enum Status {
     public String getMessage() {
         return message;
     }
+
+    public static Status fromString(String statusString) {
+        for (Status s : Status.values()) {
+            if (s.status.equals(statusString)) {
+                return s;
+            }
+        }
+        return null;
+    }
 }

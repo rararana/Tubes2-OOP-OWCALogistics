@@ -186,7 +186,13 @@ import javafx.util.Duration;
         }
 
         String newPath = selectedDirectory.getAbsolutePath();
+        fileStorageField.setText(newPath);
+
+        String fmt = fileFormatComboBox.getValue();
+        boolean isJson = fmt != null && fmt.startsWith("JSON"); 
+
         RepositoryManager.getInstance().setBaseFilePath(newPath);
+        RepositoryManager.getInstance().setIsJson(isJson);
 
         showSuccessAlert("Directory Saved", "All repository file paths have been updated to:\n" + newPath);
     }

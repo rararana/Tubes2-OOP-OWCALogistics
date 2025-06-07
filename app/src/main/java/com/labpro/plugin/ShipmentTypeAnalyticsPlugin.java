@@ -1,15 +1,18 @@
 package com.labpro.plugin;
-import com.labpro.model.Shipment;
-import com.labpro.model.DomesticShipment;
-import com.labpro.repository.ShipmentRepository;
-import javafx.scene.Node;
 import java.io.IOException;
+
+import com.labpro.model.DomesticShipment;
+import com.labpro.model.Shipment;
+import com.labpro.repository.ShipmentRepository;
+import com.labpro.service.RepositoryManager;
+
+import javafx.scene.Node;
 
 public class ShipmentTypeAnalyticsPlugin implements Plugin {
     private final AnalyticsPlugin<Shipment, String> genericPlugin;
+    ShipmentRepository repo = RepositoryManager.getInstance().getShipmentRepository();
 
     public ShipmentTypeAnalyticsPlugin() throws IOException {
-        ShipmentRepository repo = new ShipmentRepository();
 
         this.genericPlugin = new AnalyticsPlugin<>(
                 "Shipment Type Overview",
