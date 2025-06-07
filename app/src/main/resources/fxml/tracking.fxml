@@ -220,7 +220,11 @@
                                 <!-- Shipment ID Section -->
                                 <HBox alignment="CENTER_LEFT" spacing="15.0">
                                     <children>
-                                        <Region minHeight="30.0" prefHeight="30.0" prefWidth="40.0" style="-fx-background-color: #4A5FBF; -fx-min-width: 40; -fx-min-height: 40; -fx-background-radius: 8;" />
+                                        <ImageView fitHeight="40" fitWidth="40" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../icon/TotalShipmentIcon.png" />
+                                            </image>
+                                        </ImageView>
                                         <VBox spacing="5.0">
                                             <children>
                                                 <Label prefHeight="17.0" prefWidth="204.0" text="Shipment Receipt Number" textFill="GRAY">
