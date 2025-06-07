@@ -425,101 +425,104 @@ public class ParcelController implements Initializable {
         );
 
         // Create form fields with proper styling
+        String fieldStyle = "-fx-background-color: white;" +
+                "-fx-background-radius: 8px;" +
+                "-fx-padding: 12px;" +
+                "-fx-font-size: 14px;" +
+                "-fx-border-color: transparent;" +
+                "-fx-pref-height: 45px;";
+
         TextField lengthField = new TextField();
         lengthField.setPromptText("Length");
-        lengthField.setStyle(
-                "-fx-background-color: white;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-padding: 12px;" +
-                        "-fx-font-size: 14px;" +
-                        "-fx-border-color: transparent;" +
-                        "-fx-pref-height: 45px;"
-        );
+        lengthField.setStyle(fieldStyle);
 
         TextField widthField = new TextField();
         widthField.setPromptText("Width");
-        widthField.setStyle(
-                "-fx-background-color: white;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-padding: 12px;" +
-                        "-fx-font-size: 14px;" +
-                        "-fx-border-color: transparent;" +
-                        "-fx-pref-height: 45px;"
-        );
+        widthField.setStyle(fieldStyle);
 
         TextField heightField = new TextField();
         heightField.setPromptText("Height");
-        heightField.setStyle(
-                "-fx-background-color: white;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-padding: 12px;" +
-                        "-fx-font-size: 14px;" +
-                        "-fx-border-color: transparent;" +
-                        "-fx-pref-height: 45px;"
-        );
+        heightField.setStyle(fieldStyle);
 
         TextField weightField = new TextField();
-        weightField.setPromptText("XXX");
-        weightField.setStyle(
-                "-fx-background-color: white;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-padding: 12px;" +
-                        "-fx-font-size: 14px;" +
-                        "-fx-border-color: transparent;" +
-                        "-fx-pref-height: 45px;"
-        );
+        weightField.setPromptText("Weight");
+        weightField.setStyle(fieldStyle);
 
         ComboBox<String> typeComboBox = new ComboBox<>();
         typeComboBox.getItems().addAll("electronics", "fashion", "books", "food", "document", "medicine", "other");
         typeComboBox.setPromptText("Type");
-        typeComboBox.setStyle(
-                "-fx-background-color: white;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-padding: 12px;" +
-                        "-fx-font-size: 14px;" +
-                        "-fx-border-color: transparent;" +
-                        "-fx-pref-height: 45px;"
-        );
+        typeComboBox.setStyle(fieldStyle);
 
         // Create labels with proper styling
         Label dimensionLabel = new Label("Dimension (cm)");
-        dimensionLabel.setStyle(
-                "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-text-fill: #333333;" +
-                        "-fx-padding: 0 0 8px 0;"
-        );
-
         Label weightLabel = new Label("Weight (g)");
-        weightLabel.setStyle(
-                "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-text-fill: #333333;" +
-                        "-fx-padding: 15px 0 8px 0;"
-        );
-
         Label typeLabel = new Label("Type");
-        typeLabel.setStyle(
-                "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-text-fill: #333333;" +
-                        "-fx-padding: 15px 0 8px 0;"
+
+        String labelStyle = "-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333333; -fx-padding: 15px 0 8px 0;";
+        dimensionLabel.setStyle(labelStyle);
+        weightLabel.setStyle(labelStyle);
+        typeLabel.setStyle(labelStyle);
+
+        // Error Labels - initially hidden and not managed
+        Label errorLabelLength = new Label("Length is required.");
+        errorLabelLength.setStyle(
+                "-fx-text-fill: #E74C3C;" +
+                        "-fx-font-size: 12px;" +
+                        "-fx-padding: 0 0 15px 0;"
         );
+        errorLabelLength.setVisible(false);
+        errorLabelLength.setManaged(false);
+
+        Label errorLabelWidth = new Label("Width is required.");
+        errorLabelWidth.setStyle("-fx-text-fill: #E74C3C; -fx-font-size: 12px;");
+        errorLabelWidth.setVisible(false);
+        errorLabelWidth.setManaged(false);
+
+        Label errorLabelHeight = new Label("Height is required.");
+        errorLabelHeight.setStyle("-fx-text-fill: #E74C3C; -fx-font-size: 12px;");
+        errorLabelHeight.setVisible(false);
+        errorLabelHeight.setManaged(false);
+
+        Label errorLabelWeight = new Label("Weight is required.");
+        errorLabelWeight.setStyle("-fx-text-fill: #E74C3C; -fx-font-size: 12px;");
+        errorLabelWeight.setVisible(false);
+        errorLabelWeight.setManaged(false);
+
+        Label errorLabelType = new Label("Please select a type.");
+        errorLabelType.setStyle("-fx-text-fill: #E74C3C; -fx-font-size: 12px;");
+        errorLabelType.setVisible(false);
+        errorLabelType.setManaged(false);
+
+        Label errorLabelInvalidNumber = new Label("Please enter valid numbers for dimensions and weight.");
+        errorLabelInvalidNumber.setStyle("-fx-text-fill: #E74C3C; -fx-font-size: 12px; -fx-padding: 10px 0 0 0;");
+        errorLabelInvalidNumber.setVisible(false);
+        errorLabelInvalidNumber.setManaged(false);
+
+        Label errorLabelGeneral = new Label("Something went wrong when adding the parcel. Please try again.");
+        errorLabelGeneral.setStyle("-fx-text-fill: #E74C3C; -fx-font-size: 12px; -fx-padding: 10px 0 0 0;");
+        errorLabelGeneral.setVisible(false);
+        errorLabelGeneral.setManaged(false);
 
         // Create form layout
-        VBox formLayout = new VBox();
-        formLayout.setSpacing(8);
+        VBox formLayout = new VBox(8);
+        formLayout.setPadding(new Insets(20));
         formLayout.getChildren().addAll(
                 dimensionLabel,
                 lengthField,
+                errorLabelLength,
                 widthField,
+                errorLabelWidth,
                 heightField,
+                errorLabelHeight,
                 weightLabel,
                 weightField,
+                errorLabelWeight,
                 typeLabel,
-                typeComboBox
+                typeComboBox,
+                errorLabelType,
+                errorLabelInvalidNumber,
+                errorLabelGeneral
         );
-        formLayout.setPadding(new Insets(20, 20, 60, 20)); // Extra bottom padding for buttons
 
         dialog.getDialogPane().setContent(formLayout);
 
@@ -529,7 +532,6 @@ public class ParcelController implements Initializable {
 
         dialog.getDialogPane().getButtonTypes().addAll(cancelButtonType, saveButtonType);
 
-        // Style the buttons
         Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
         saveButton.setStyle(
                 "-fx-background-color: #4CAF50;" +
@@ -554,63 +556,376 @@ public class ParcelController implements Initializable {
                         "-fx-cursor: hand;"
         );
 
-        // Position buttons at the bottom
-        HBox buttonBox = new HBox(20);
-        buttonBox.setAlignment(Pos.CENTER);
-        buttonBox.getChildren().addAll(saveButton, cancelButton);
-        buttonBox.setPadding(new Insets(20, 0, 0, 0));
+        // Method to validate form and update save button state
+        Runnable validateForm = () -> {
+            String length = lengthField.getText();
+            String width = widthField.getText();
+            String height = heightField.getText();
+            String weight = weightField.getText();
+            String type = typeComboBox.getValue();
 
-        // Add close button (X) functionality
-        dialog.setOnCloseRequest(e -> dialog.close());
+            boolean isValid = true;
+            boolean isValidNumber = true;
 
-        dialog.showAndWait().ifPresent(response -> {
-            if (response == saveButtonType) {
-                String lengthStr = lengthField.getText();
-                String widthStr = widthField.getText();
-                String heightStr = heightField.getText();
-                String weightStr = weightField.getText();
-                String type = typeComboBox.getValue();
-
-                if (lengthStr != null && !lengthStr.trim().isEmpty() &&
-                        widthStr != null && !widthStr.trim().isEmpty() &&
-                        heightStr != null && !heightStr.trim().isEmpty() &&
-                        weightStr != null && !weightStr.trim().isEmpty() &&
-                        type != null) {
-
-                    try {
-                        double length = Double.parseDouble(lengthStr);
-                        double width = Double.parseDouble(widthStr);
-                        double height = Double.parseDouble(heightStr);
-                        double weight = Double.parseDouble(weightStr);
-
-//                        ParcelRepository parcelRepo = new ParcelRepository();
-                        Parcel newParcel = new Parcel(length, width, height, weight, type);
-                        parcelRepo.addItem(newParcel);
-
-                        calculateTotalPages();
-                        updatePagination();
-                        loadCurrentPageData();
-
-                        System.out.println("New parcel added: L=" + length + ", W=" + width + ", H=" + height + ", Weight=" + weight + ", Type=" + type);
-                    } catch (NumberFormatException e) {
-                        // Show error dialog for invalid number format
-                        Alert alert = new Alert(Alert.AlertType.ERROR);
-                        alert.setTitle("Invalid Input");
-                        alert.setHeaderText("Please enter valid numbers for dimensions and weight");
-                        alert.showAndWait();
-                    } catch (Exception e) {
-                        showError("Add Parcel Exception", "Something wrong happens when adding the parcel");
-                    }
-                } else {
-                    // Show error dialog for empty fields
-                    Alert alert = new Alert(Alert.AlertType.WARNING);
-                    alert.setTitle("Incomplete Information");
-                    alert.setHeaderText("Please fill in all fields");
-                    alert.showAndWait();
-                }
-                loadData();
+            // Validate required fields
+            if (length == null || length.trim().isEmpty()) {
+                isValid = false;
             }
+            if (width == null || width.trim().isEmpty()) {
+                isValid = false;
+            }
+            if (height == null || height.trim().isEmpty()) {
+                isValid = false;
+            }
+            if (weight == null || weight.trim().isEmpty()) {
+                isValid = false;
+            }
+            if (type == null) {
+                isValid = false;
+            }
+
+            // Validate numeric fields if they're not empty
+            if (isValid) {
+                try {
+                    if (!length.trim().isEmpty()) Double.parseDouble(length);
+                    if (!width.trim().isEmpty()) Double.parseDouble(width);
+                    if (!height.trim().isEmpty()) Double.parseDouble(height);
+                    if (!weight.trim().isEmpty()) Double.parseDouble(weight);
+                } catch (NumberFormatException e) {
+                    isValid = false;
+                    isValidNumber = false;
+                }
+            }
+
+            // Show/hide invalid number error
+            if (!isValidNumber && !errorLabelInvalidNumber.isVisible()) {
+                errorLabelInvalidNumber.setVisible(true);
+                errorLabelInvalidNumber.setManaged(true);
+                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelInvalidNumber);
+                fade.setFromValue(0.0);
+                fade.setToValue(1.0);
+                fade.play();
+            } else if (isValidNumber && errorLabelInvalidNumber.isVisible()) {
+                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelInvalidNumber);
+                fade.setFromValue(1.0);
+                fade.setToValue(0.0);
+                fade.setOnFinished(e -> {
+                    errorLabelInvalidNumber.setVisible(false);
+                    errorLabelInvalidNumber.setManaged(false);
+                });
+                fade.play();
+            }
+
+            // Enable/disable save button based on validation
+            saveButton.setDisable(!isValid);
+
+            // Change button appearance when disabled
+            if (!isValid) {
+                saveButton.setStyle(
+                        "-fx-background-color: #CCCCCC;" +
+                                "-fx-text-fill: #666666;" +
+                                "-fx-font-weight: bold;" +
+                                "-fx-font-size: 14px;" +
+                                "-fx-background-radius: 8px;" +
+                                "-fx-pref-width: 100px;" +
+                                "-fx-pref-height: 40px;" +
+                                "-fx-cursor: default;"
+                );
+            } else {
+                saveButton.setStyle(
+                        "-fx-background-color: #4CAF50;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-font-weight: bold;" +
+                                "-fx-font-size: 14px;" +
+                                "-fx-background-radius: 8px;" +
+                                "-fx-pref-width: 100px;" +
+                                "-fx-pref-height: 40px;" +
+                                "-fx-cursor: hand;"
+                );
+            }
+        };
+
+        // Live validation with fade animations for length field
+        lengthField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.trim().isEmpty()) {
+                if (!errorLabelLength.isVisible()) {
+                    errorLabelLength.setText("Length is required.");
+                    errorLabelLength.setVisible(true);
+                    errorLabelLength.setManaged(true);
+
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelLength);
+                    fade.setFromValue(0.0);
+                    fade.setToValue(1.0);
+                    fade.play();
+                }
+            } else {
+                if (errorLabelLength.isVisible()) {
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelLength);
+                    fade.setFromValue(1.0);
+                    fade.setToValue(0.0);
+                    fade.setOnFinished(e -> {
+                        errorLabelLength.setVisible(false);
+                        errorLabelLength.setManaged(false);
+                    });
+                    fade.play();
+                }
+            }
+            validateForm.run();
         });
+
+        // Live validation for width field
+        widthField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.trim().isEmpty()) {
+                if (!errorLabelWidth.isVisible()) {
+                    errorLabelWidth.setText("Width is required.");
+                    errorLabelWidth.setVisible(true);
+                    errorLabelWidth.setManaged(true);
+
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelWidth);
+                    fade.setFromValue(0.0);
+                    fade.setToValue(1.0);
+                    fade.play();
+                }
+            } else {
+                if (errorLabelWidth.isVisible()) {
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelWidth);
+                    fade.setFromValue(1.0);
+                    fade.setToValue(0.0);
+                    fade.setOnFinished(e -> {
+                        errorLabelWidth.setVisible(false);
+                        errorLabelWidth.setManaged(false);
+                    });
+                    fade.play();
+                }
+            }
+            validateForm.run();
+        });
+
+        // Live validation for height field
+        heightField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.trim().isEmpty()) {
+                if (!errorLabelHeight.isVisible()) {
+                    errorLabelHeight.setText("Height is required.");
+                    errorLabelHeight.setVisible(true);
+                    errorLabelHeight.setManaged(true);
+
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelHeight);
+                    fade.setFromValue(0.0);
+                    fade.setToValue(1.0);
+                    fade.play();
+                }
+            } else {
+                if (errorLabelHeight.isVisible()) {
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelHeight);
+                    fade.setFromValue(1.0);
+                    fade.setToValue(0.0);
+                    fade.setOnFinished(e -> {
+                        errorLabelHeight.setVisible(false);
+                        errorLabelHeight.setManaged(false);
+                    });
+                    fade.play();
+                }
+            }
+            validateForm.run();
+        });
+
+        // Live validation for weight field
+        weightField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.trim().isEmpty()) {
+                if (!errorLabelWeight.isVisible()) {
+                    errorLabelWeight.setText("Weight is required.");
+                    errorLabelWeight.setVisible(true);
+                    errorLabelWeight.setManaged(true);
+
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelWeight);
+                    fade.setFromValue(0.0);
+                    fade.setToValue(1.0);
+                    fade.play();
+                }
+            } else {
+                if (errorLabelWeight.isVisible()) {
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelWeight);
+                    fade.setFromValue(1.0);
+                    fade.setToValue(0.0);
+                    fade.setOnFinished(e -> {
+                        errorLabelWeight.setVisible(false);
+                        errorLabelWeight.setManaged(false);
+                    });
+                    fade.play();
+                }
+            }
+            validateForm.run();
+        });
+
+        // Add listener for type combobox
+        typeComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null && errorLabelType.isVisible()) {
+                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelType);
+                fade.setFromValue(1.0);
+                fade.setToValue(0.0);
+                fade.setOnFinished(e -> {
+                    errorLabelType.setVisible(false);
+                    errorLabelType.setManaged(false);
+                });
+                fade.play();
+            }
+            validateForm.run();
+        });
+
+        // Initial validation
+        validateForm.run();
+
+        saveButton.setOnAction(event -> {
+            System.out.println("Save clicked - Starting parcel creation process");
+
+            // Hide general error if visible
+            if (errorLabelGeneral.isVisible()) {
+                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelGeneral);
+                fade.setFromValue(1.0);
+                fade.setToValue(0.0);
+                fade.setOnFinished(e -> {
+                    errorLabelGeneral.setVisible(false);
+                    errorLabelGeneral.setManaged(false);
+                });
+                fade.play();
+            }
+
+            String lengthStr = lengthField.getText();
+            String widthStr = widthField.getText();
+            String heightStr = heightField.getText();
+            String weightStr = weightField.getText();
+            String type = typeComboBox.getValue();
+
+            // Double-check validation (this should always pass since button is disabled when invalid)
+            if (lengthStr != null && !lengthStr.trim().isEmpty() &&
+                    widthStr != null && !widthStr.trim().isEmpty() &&
+                    heightStr != null && !heightStr.trim().isEmpty() &&
+                    weightStr != null && !weightStr.trim().isEmpty() &&
+                    type != null) {
+
+                try {
+                    double length = Double.parseDouble(lengthStr);
+                    double width = Double.parseDouble(widthStr);
+                    double height = Double.parseDouble(heightStr);
+                    double weight = Double.parseDouble(weightStr);
+
+                    System.out.println("Creating parcel with:");
+                    System.out.println("- Length: " + length);
+                    System.out.println("- Width: " + width);
+                    System.out.println("- Height: " + height);
+                    System.out.println("- Weight: " + weight);
+                    System.out.println("- Type: " + type);
+
+                    // Create new parcel
+                    Parcel newParcel = new Parcel(length, width, height, weight, type);
+                    parcelRepo.addItem(newParcel);
+                    System.out.println("Parcel saved successfully with ID: " + newParcel.getID());
+
+                    // Update pagination and reload data
+                    calculateTotalPages();
+                    updatePagination();
+                    loadData();
+
+                    // Close dialog
+                    dialog.close();
+
+                } catch (NumberFormatException e) {
+                    System.err.println("NumberFormatException during parcel creation: " + e.getMessage());
+                    // This should not happen due to live validation, but just in case
+                    if (!errorLabelInvalidNumber.isVisible()) {
+                        errorLabelInvalidNumber.setVisible(true);
+                        errorLabelInvalidNumber.setManaged(true);
+                        FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelInvalidNumber);
+                        fade.setFromValue(0.0);
+                        fade.setToValue(1.0);
+                        fade.play();
+                    }
+                } catch (Exception e) {
+                    System.err.println("Exception during parcel creation: " + e.getMessage());
+                    e.printStackTrace();
+
+                    // Show general error instead of alert
+                    if (!errorLabelGeneral.isVisible()) {
+                        errorLabelGeneral.setVisible(true);
+                        errorLabelGeneral.setManaged(true);
+                        FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelGeneral);
+                        fade.setFromValue(0.0);
+                        fade.setToValue(1.0);
+                        fade.play();
+                    }
+                }
+
+            } else {
+                // Show error labels for invalid fields (this should rarely happen since button is disabled)
+                if (lengthStr == null || lengthStr.trim().isEmpty()) {
+                    if (!errorLabelLength.isVisible()) {
+                        errorLabelLength.setText("Length is required.");
+                        errorLabelLength.setVisible(true);
+                        errorLabelLength.setManaged(true);
+
+                        FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelLength);
+                        fade.setFromValue(0.0);
+                        fade.setToValue(1.0);
+                        fade.play();
+                    }
+                }
+
+                if (widthStr == null || widthStr.trim().isEmpty()) {
+                    if (!errorLabelWidth.isVisible()) {
+                        errorLabelWidth.setText("Width is required.");
+                        errorLabelWidth.setVisible(true);
+                        errorLabelWidth.setManaged(true);
+
+                        FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelWidth);
+                        fade.setFromValue(0.0);
+                        fade.setToValue(1.0);
+                        fade.play();
+                    }
+                }
+
+                if (heightStr == null || heightStr.trim().isEmpty()) {
+                    if (!errorLabelHeight.isVisible()) {
+                        errorLabelHeight.setText("Height is required.");
+                        errorLabelHeight.setVisible(true);
+                        errorLabelHeight.setManaged(true);
+
+                        FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelHeight);
+                        fade.setFromValue(0.0);
+                        fade.setToValue(1.0);
+                        fade.play();
+                    }
+                }
+
+                if (weightStr == null || weightStr.trim().isEmpty()) {
+                    if (!errorLabelWeight.isVisible()) {
+                        errorLabelWeight.setText("Weight is required.");
+                        errorLabelWeight.setVisible(true);
+                        errorLabelWeight.setManaged(true);
+
+                        FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelWeight);
+                        fade.setFromValue(0.0);
+                        fade.setToValue(1.0);
+                        fade.play();
+                    }
+                }
+
+                if (type == null) {
+                    if (!errorLabelType.isVisible()) {
+                        errorLabelType.setText("Please select a type.");
+                        errorLabelType.setVisible(true);
+                        errorLabelType.setManaged(true);
+
+                        FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelType);
+                        fade.setFromValue(0.0);
+                        fade.setToValue(1.0);
+                        fade.play();
+                    }
+                }
+            }
+            event.consume();
+        });
+        dialog.setOnCloseRequest(e -> dialog.close());
+        dialog.showAndWait();
     }
 
     private void showEditParcelDialog(Parcel existingParcel) {
@@ -626,106 +941,107 @@ public class ParcelController implements Initializable {
         );
 
         // Create form fields with proper styling and pre-filled values
+        String fieldStyle = "-fx-background-color: white;" +
+                "-fx-background-radius: 8px;" +
+                "-fx-padding: 12px;" +
+                "-fx-font-size: 14px;" +
+                "-fx-border-color: transparent;" +
+                "-fx-pref-height: 45px;";
+
         TextField lengthField = new TextField();
         lengthField.setText(String.valueOf(existingParcel.getDimension().get("length")));
         lengthField.setPromptText("Length");
-        lengthField.setStyle(
-                "-fx-background-color: white;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-padding: 12px;" +
-                        "-fx-font-size: 14px;" +
-                        "-fx-border-color: transparent;" +
-                        "-fx-pref-height: 45px;"
-        );
+        lengthField.setStyle(fieldStyle);
 
         TextField widthField = new TextField();
         widthField.setText(String.valueOf(existingParcel.getDimension().get("width")));
         widthField.setPromptText("Width");
-        widthField.setStyle(
-                "-fx-background-color: white;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-padding: 12px;" +
-                        "-fx-font-size: 14px;" +
-                        "-fx-border-color: transparent;" +
-                        "-fx-pref-height: 45px;"
-        );
+        widthField.setStyle(fieldStyle);
 
         TextField heightField = new TextField();
         heightField.setText(String.valueOf(existingParcel.getDimension().get("height")));
         heightField.setPromptText("Height");
-        heightField.setStyle(
-                "-fx-background-color: white;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-padding: 12px;" +
-                        "-fx-font-size: 14px;" +
-                        "-fx-border-color: transparent;" +
-                        "-fx-pref-height: 45px;"
-        );
+        heightField.setStyle(fieldStyle);
 
         TextField weightField = new TextField();
         weightField.setText(String.valueOf(existingParcel.getWeight()));
         weightField.setPromptText("Weight");
-        weightField.setStyle(
-                "-fx-background-color: white;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-padding: 12px;" +
-                        "-fx-font-size: 14px;" +
-                        "-fx-border-color: transparent;" +
-                        "-fx-pref-height: 45px;"
-        );
+        weightField.setStyle(fieldStyle);
 
         ComboBox<String> typeComboBox = new ComboBox<>();
         typeComboBox.getItems().addAll("electronics", "fashion", "books", "food", "document", "medicine", "other");
         typeComboBox.setValue(existingParcel.getType()); // Set current value
         typeComboBox.setPromptText("Type");
-        typeComboBox.setStyle(
-                "-fx-background-color: white;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-padding: 12px;" +
-                        "-fx-font-size: 14px;" +
-                        "-fx-border-color: transparent;" +
-                        "-fx-pref-height: 45px;"
-        );
+        typeComboBox.setStyle(fieldStyle);
 
         // Create labels with proper styling
         Label dimensionLabel = new Label("Dimension (cm)");
-        dimensionLabel.setStyle(
-                "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-text-fill: #333333;" +
-                        "-fx-padding: 0 0 8px 0;"
-        );
-
         Label weightLabel = new Label("Weight (g)");
-        weightLabel.setStyle(
-                "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-text-fill: #333333;" +
-                        "-fx-padding: 15px 0 8px 0;"
-        );
-
         Label typeLabel = new Label("Type");
-        typeLabel.setStyle(
-                "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-text-fill: #333333;" +
-                        "-fx-padding: 15px 0 8px 0;"
+
+        String labelStyle = "-fx-font-size: 16px;" +
+                "-fx-font-weight: bold;" +
+                "-fx-text-fill: #333333;" +
+                "-fx-padding: 15px 0 8px 0;";
+
+        dimensionLabel.setStyle(labelStyle);
+        weightLabel.setStyle(labelStyle);
+        typeLabel.setStyle(labelStyle);
+
+        // Error Labels - initially hidden and not managed
+        Label errorLabelLength = new Label("Length is required.");
+        errorLabelLength.setStyle(
+                "-fx-text-fill: #E74C3C;" +
+                        "-fx-font-size: 12px;" +
+                        "-fx-padding: 0 0 15px 0;"
         );
+        errorLabelLength.setVisible(false);
+        errorLabelLength.setManaged(false);
+
+        Label errorLabelWidth = new Label("Width is required.");
+        errorLabelWidth.setStyle("-fx-text-fill: #E74C3C; -fx-font-size: 12px;");
+        errorLabelWidth.setVisible(false);
+        errorLabelWidth.setManaged(false);
+
+        Label errorLabelHeight = new Label("Height is required.");
+        errorLabelHeight.setStyle("-fx-text-fill: #E74C3C; -fx-font-size: 12px;");
+        errorLabelHeight.setVisible(false);
+        errorLabelHeight.setManaged(false);
+
+        Label errorLabelWeight = new Label("Weight is required.");
+        errorLabelWeight.setStyle("-fx-text-fill: #E74C3C; -fx-font-size: 12px;");
+        errorLabelWeight.setVisible(false);
+        errorLabelWeight.setManaged(false);
+
+        Label errorLabelType = new Label("Please select a type.");
+        errorLabelType.setStyle("-fx-text-fill: #E74C3C; -fx-font-size: 12px;");
+        errorLabelType.setVisible(false);
+        errorLabelType.setManaged(false);
+
+        Label errorLabelInvalidNumber = new Label("Please enter valid numbers.");
+        errorLabelInvalidNumber.setStyle("-fx-text-fill: #E74C3C; -fx-font-size: 12px; -fx-padding: 10px 0 0 0;");
+        errorLabelInvalidNumber.setVisible(false);
+        errorLabelInvalidNumber.setManaged(false);
 
         // Create form layout
-        VBox formLayout = new VBox();
-        formLayout.setSpacing(8);
+        VBox formLayout = new VBox(8);
+        formLayout.setPadding(new Insets(20));
         formLayout.getChildren().addAll(
                 dimensionLabel,
                 lengthField,
+                errorLabelLength,
                 widthField,
+                errorLabelWidth,
                 heightField,
+                errorLabelHeight,
                 weightLabel,
                 weightField,
+                errorLabelWeight,
                 typeLabel,
-                typeComboBox
+                typeComboBox,
+                errorLabelType,
+                errorLabelInvalidNumber
         );
-        formLayout.setPadding(new Insets(20, 20, 60, 20)); // Extra bottom padding for buttons
 
         dialog.getDialogPane().setContent(formLayout);
 
@@ -733,9 +1049,8 @@ public class ParcelController implements Initializable {
         ButtonType saveButtonType = new ButtonType("SAVE", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelButtonType = new ButtonType("CANCEL", ButtonBar.ButtonData.CANCEL_CLOSE);
 
-        dialog.getDialogPane().getButtonTypes().addAll(saveButtonType, cancelButtonType);
+        dialog.getDialogPane().getButtonTypes().addAll(cancelButtonType, saveButtonType);
 
-        // Style the buttons
         Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
         saveButton.setStyle(
                 "-fx-background-color: #4CAF50;" +
@@ -760,25 +1075,234 @@ public class ParcelController implements Initializable {
                         "-fx-cursor: hand;"
         );
 
-        // Position buttons at the bottom
-        HBox buttonBox = new HBox(20);
-        buttonBox.setAlignment(Pos.CENTER);
-        buttonBox.getChildren().addAll(saveButton, cancelButton);
-        buttonBox.setPadding(new Insets(20, 0, 0, 0));
+        // Method to validate form and update save button state
+        Runnable validateForm = () -> {
+            String length = lengthField.getText();
+            String width = widthField.getText();
+            String height = heightField.getText();
+            String weight = weightField.getText();
+            String type = typeComboBox.getValue();
 
-        // Add close button (X) functionality
+            boolean isValid = true;
+            boolean isValidNumber = true;
+
+            // Validate required fields
+            if (length == null || length.trim().isEmpty()) {
+                isValid = false;
+            }
+            if (width == null || width.trim().isEmpty()) {
+                isValid = false;
+            }
+            if (height == null || height.trim().isEmpty()) {
+                isValid = false;
+            }
+            if (weight == null || weight.trim().isEmpty()) {
+                isValid = false;
+            }
+            if (type == null) {
+                isValid = false;
+            }
+
+            // Validate numeric fields if they're not empty
+            if (isValid) {
+                try {
+                    if (!length.trim().isEmpty()) Double.parseDouble(length);
+                    if (!width.trim().isEmpty()) Double.parseDouble(width);
+                    if (!height.trim().isEmpty()) Double.parseDouble(height);
+                    if (!weight.trim().isEmpty()) Double.parseDouble(weight);
+                } catch (NumberFormatException e) {
+                    isValid = false;
+                    isValidNumber = false;
+                }
+            }
+
+            // Show/hide invalid number error
+            if (!isValidNumber && !errorLabelInvalidNumber.isVisible()) {
+                errorLabelInvalidNumber.setVisible(true);
+                errorLabelInvalidNumber.setManaged(true);
+                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelInvalidNumber);
+                fade.setFromValue(0.0);
+                fade.setToValue(1.0);
+                fade.play();
+            } else if (isValidNumber && errorLabelInvalidNumber.isVisible()) {
+                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelInvalidNumber);
+                fade.setFromValue(1.0);
+                fade.setToValue(0.0);
+                fade.setOnFinished(e -> {
+                    errorLabelInvalidNumber.setVisible(false);
+                    errorLabelInvalidNumber.setManaged(false);
+                });
+                fade.play();
+            }
+
+            // Enable/disable save button based on validation
+            saveButton.setDisable(!isValid);
+
+            // Change button appearance when disabled
+            if (!isValid) {
+                saveButton.setStyle(
+                        "-fx-background-color: #CCCCCC;" +
+                                "-fx-text-fill: #666666;" +
+                                "-fx-font-weight: bold;" +
+                                "-fx-font-size: 14px;" +
+                                "-fx-background-radius: 8px;" +
+                                "-fx-pref-width: 100px;" +
+                                "-fx-pref-height: 40px;" +
+                                "-fx-cursor: default;"
+                );
+            } else {
+                saveButton.setStyle(
+                        "-fx-background-color: #4CAF50;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-font-weight: bold;" +
+                                "-fx-font-size: 14px;" +
+                                "-fx-background-radius: 8px;" +
+                                "-fx-pref-width: 100px;" +
+                                "-fx-pref-height: 40px;" +
+                                "-fx-cursor: hand;"
+                );
+            }
+        };
+
+        // Live validation with fade animations for length field
+        lengthField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.trim().isEmpty()) {
+                if (!errorLabelLength.isVisible()) {
+                    errorLabelLength.setText("Length is required.");
+                    errorLabelLength.setVisible(true);
+                    errorLabelLength.setManaged(true);
+
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelLength);
+                    fade.setFromValue(0.0);
+                    fade.setToValue(1.0);
+                    fade.play();
+                }
+            } else {
+                if (errorLabelLength.isVisible()) {
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelLength);
+                    fade.setFromValue(1.0);
+                    fade.setToValue(0.0);
+                    fade.setOnFinished(e -> {
+                        errorLabelLength.setVisible(false);
+                        errorLabelLength.setManaged(false);
+                    });
+                    fade.play();
+                }
+            }
+            validateForm.run();
+        });
+
+        // Live validation for width field
+        widthField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.trim().isEmpty()) {
+                if (!errorLabelWidth.isVisible()) {
+                    errorLabelWidth.setText("Width is required.");
+                    errorLabelWidth.setVisible(true);
+                    errorLabelWidth.setManaged(true);
+
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelWidth);
+                    fade.setFromValue(0.0);
+                    fade.setToValue(1.0);
+                    fade.play();
+                }
+            } else {
+                if (errorLabelWidth.isVisible()) {
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelWidth);
+                    fade.setFromValue(1.0);
+                    fade.setToValue(0.0);
+                    fade.setOnFinished(e -> {
+                        errorLabelWidth.setVisible(false);
+                        errorLabelWidth.setManaged(false);
+                    });
+                    fade.play();
+                }
+            }
+            validateForm.run();
+        });
+
+        // Live validation for height field
+        heightField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.trim().isEmpty()) {
+                if (!errorLabelHeight.isVisible()) {
+                    errorLabelHeight.setText("Height is required.");
+                    errorLabelHeight.setVisible(true);
+                    errorLabelHeight.setManaged(true);
+
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelHeight);
+                    fade.setFromValue(0.0);
+                    fade.setToValue(1.0);
+                    fade.play();
+                }
+            } else {
+                if (errorLabelHeight.isVisible()) {
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelHeight);
+                    fade.setFromValue(1.0);
+                    fade.setToValue(0.0);
+                    fade.setOnFinished(e -> {
+                        errorLabelHeight.setVisible(false);
+                        errorLabelHeight.setManaged(false);
+                    });
+                    fade.play();
+                }
+            }
+            validateForm.run();
+        });
+
+        // Live validation for weight field
+        weightField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.trim().isEmpty()) {
+                if (!errorLabelWeight.isVisible()) {
+                    errorLabelWeight.setText("Weight is required.");
+                    errorLabelWeight.setVisible(true);
+                    errorLabelWeight.setManaged(true);
+
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelWeight);
+                    fade.setFromValue(0.0);
+                    fade.setToValue(1.0);
+                    fade.play();
+                }
+            } else {
+                if (errorLabelWeight.isVisible()) {
+                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelWeight);
+                    fade.setFromValue(1.0);
+                    fade.setToValue(0.0);
+                    fade.setOnFinished(e -> {
+                        errorLabelWeight.setVisible(false);
+                        errorLabelWeight.setManaged(false);
+                    });
+                    fade.play();
+                }
+            }
+            validateForm.run();
+        });
+
+        // Add listener for type combobox
+        typeComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null && errorLabelType.isVisible()) {
+                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelType);
+                fade.setFromValue(1.0);
+                fade.setToValue(0.0);
+                fade.setOnFinished(e -> {
+                    errorLabelType.setVisible(false);
+                    errorLabelType.setManaged(false);
+                });
+                fade.play();
+            }
+            validateForm.run();
+        });
+
+        validateForm.run();
         dialog.setOnCloseRequest(e -> dialog.close());
 
         dialog.showAndWait().ifPresent(response -> {
             if (response == saveButtonType) {
-//                ParcelRepository parcelRepo = new ParcelRepository();
-
                 String lengthStr = lengthField.getText();
                 String widthStr = widthField.getText();
                 String heightStr = heightField.getText();
                 String weightStr = weightField.getText();
                 String type = typeComboBox.getValue();
 
+                // Double-check validation (this should always pass since button is disabled when invalid)
                 if (lengthStr != null && !lengthStr.trim().isEmpty() &&
                         widthStr != null && !widthStr.trim().isEmpty() &&
                         heightStr != null && !heightStr.trim().isEmpty() &&
@@ -803,26 +1327,17 @@ public class ParcelController implements Initializable {
                         // Refresh the UI
                         calculateTotalPages();
                         updatePagination();
-                        loadCurrentPageData();
+                        loadData();
 
                         System.out.println("Parcel updated: ID=" + existingParcel.getID() +
                                 ", L=" + length + ", W=" + width + ", H=" + height +
                                 ", Weight=" + weight + ", Type=" + type);
-                    } catch (NumberFormatException e) {
-                        // Show error dialog for invalid number format
-                        Alert alert = new Alert(Alert.AlertType.ERROR);
-                        alert.setTitle("Invalid Input");
-                        alert.setHeaderText("Please enter valid numbers for dimensions and weight");
-                        alert.showAndWait();
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
+
+                    } catch (NumberFormatException | IOException e) {
+                        // This should not happen since validation prevents invalid numbers
+                        System.err.println("Unexpected error during parcel update: " + e.getMessage());
+                        e.printStackTrace();
                     }
-                } else {
-                    // Show error dialog for empty fields
-                    Alert alert = new Alert(Alert.AlertType.WARNING);
-                    alert.setTitle("Incomplete Information");
-                    alert.setHeaderText("Please fill in all fields");
-                    alert.showAndWait();
                 }
             }
         });
