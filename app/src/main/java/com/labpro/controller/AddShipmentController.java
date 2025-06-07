@@ -641,6 +641,8 @@ public class AddShipmentController implements Initializable {
                 newShipment.setParcels(parcelIds);
                 newShipment.setUpdateDate();
 
+                System.out.println("Current Status: " + newShipment.getCurrStatus().getString());
+
                 // Save shipment to repository
                 shipmentRepo.addItem(newShipment);
                 System.out.println("Shipment saved successfully with ID: " + newShipment.getID());

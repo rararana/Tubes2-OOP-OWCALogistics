@@ -3,7 +3,6 @@ package com.labpro.plugin;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.io.File;
-import java.io.InputStream;
 import java.lang.reflect.Modifier;
 import java.net.URL;
 import java.net.URLClassLoader;
@@ -12,8 +11,8 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
 public class PluginLoader {
-    static List<String> pluginPaths = new ArrayList<>();
-    static Map<String, List<Plugin>> mapper = new HashMap<>();
+    private static List<String> pluginPaths = new ArrayList<>();
+    private static Map<String, List<Plugin>> mapper = new HashMap<>();
 
     public PluginLoader() {}
 

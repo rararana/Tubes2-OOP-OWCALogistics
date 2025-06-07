@@ -14,6 +14,7 @@ import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -32,7 +33,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Paint;
 import javafx.scene.shape.Circle;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -42,8 +46,10 @@ import java.net.URL;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 public class OverviewController implements Initializable {
 
@@ -246,7 +252,34 @@ public class OverviewController implements Initializable {
 
     private void loadRecentShipments() {
         try{
-            recentShipments = shipmentRepo.findAll();
+            System.out.println("DEBUG: Load Recent Shipment it's here!");
+            recentShipments = FXCollections.observableArrayList(shipmentRepo.findAll().stream()
+                    .sorted(Comparator.comparing(Shipment::getCreateDate).reversed())
+                    .limit(7)
+                    .collect(Collectors.toList()));
+            recentShipmentList.getChildren().clear();
+            for (Shipment shipment : recentShipments) {
+                VBox shipmentBox = new VBox(3);
+                shipmentBox.setStyle("-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 12;");
+
+                Label receiptLabel = new Label("#" + shipment.getReceiptNumber());
+                receiptLabel.setTextFill(Paint.valueOf("#333333"));
+                receiptLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
+
+                Label destinationLabel = new Label(shipment.getDestination());
+                destinationLabel.setTextFill(Paint.valueOf("#666666"));
+                destinationLabel.setFont(Font.font("System", 10));
+
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMM yyyy");
+                String formattedDate = shipment.getCreateDate().format(formatter);
+                Label createdDateLabel = new Label("created at: " + formattedDate);
+                createdDateLabel.setTextFill(Paint.valueOf("#666666"));
+                createdDateLabel.setFont(Font.font("System", 10));
+
+                shipmentBox.getChildren().addAll(receiptLabel, destinationLabel, createdDateLabel);
+                recentShipmentList.getChildren().add(shipmentBox);
+            }
+            System.out.println("DEBUG: Load Recent Shipment it's done!");
         } catch (IOException exception) {
             System.out.println(exception.getMessage());
         }

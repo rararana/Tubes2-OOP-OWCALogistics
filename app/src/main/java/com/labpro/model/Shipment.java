@@ -1,13 +1,7 @@
 package com.labpro.model;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
-import java.util.Queue;
+import java.util.*;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
@@ -73,6 +67,7 @@ public class Shipment implements Identifiable<Integer> {
 
     // constructor for system (new shipment)
     public Shipment(String destination, String senderName, String senderTelp, String receiverName, String receiverTelp) {
+        System.out.println("Create New Shipment");
         this.destination = destination;
         this.senderName = senderName;
         this.senderTelp = senderTelp;
@@ -84,7 +79,6 @@ public class Shipment implements Identifiable<Integer> {
         this.parcels = new ArrayList<>();
         remainingStatus = new LinkedList<>(Arrays.asList(Status.values())); // copy enums of currStatus ke remaining currStatus
         updateCurrStatus(); // otomatis add log waiting confirm
-        // idc default is null
     }
 
     public void setID(Integer newID) { this.id = newID; }
@@ -114,10 +108,15 @@ public class Shipment implements Identifiable<Integer> {
     public void setCurrStatus(Status newStatus) { this.currStatus = newStatus; }
     // set currStatus gabisa rewind/balik -- masi ditanya di QnA apkh mode kurir ja atau admin jga
     public void updateCurrStatus() {
-        while (!remainingStatus.isEmpty() && remainingStatus.peek() != this.currStatus){
+        while (!remainingStatus.isEmpty()) {
+            Status top = remainingStatus.peek();
+            if (currStatus == null) break; // first occurence
+            if (Objects.equals(top, this.currStatus)) {
+                break;
+            }
             remainingStatus.poll();
         }
-        remainingStatus.poll();
+        currStatus = remainingStatus.poll();
         logs.put(this.currStatus, LocalDateTime.now());
         setUpdateDate();
     }

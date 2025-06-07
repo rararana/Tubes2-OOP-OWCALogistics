@@ -2,6 +2,8 @@ package com.labpro.controller;
 
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -23,6 +25,7 @@ import com.labpro.service.ShipmentManager;
 
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -293,6 +296,21 @@ public class ShipmentController implements Initializable {
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
         createdAtColumn.setCellValueFactory(new PropertyValueFactory<>("createDate"));
         updatedAtColumn.setCellValueFactory(new PropertyValueFactory<>("updateDate"));
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm");
+
+        createdAtColumn.setCellValueFactory(cellData -> {
+            LocalDateTime createDate = cellData.getValue().getCreateDate();
+            String formatted = (createDate != null) ? formatter.format(createDate) : "";
+            return new ReadOnlyStringWrapper(formatted);
+        });
+
+        updatedAtColumn.setCellValueFactory(cellData -> {
+            LocalDateTime updateDate = cellData.getValue().getUpdateDate();
+            String formatted = (updateDate != null) ? formatter.format(updateDate) : "";
+            return new ReadOnlyStringWrapper(formatted);
+        });
+
 
         actionsColumn.setCellFactory(param -> new TableCell<Shipment, Void>() {
             private final Button viewBtn = new Button("👁");
