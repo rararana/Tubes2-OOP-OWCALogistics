@@ -34,7 +34,7 @@ public class Tester extends Application {
         PluginLoader.loadPluginsFromJar("target/courier-app-1.0-SNAPSHOT.jar");
         File jarFile = new File("target/courier-app-1.0-SNAPSHOT.jar");
         System.out.println("Loading from JAR: " + jarFile.getAbsolutePath());
-        List<Plugin> plugins = PluginLoader.getPlugins();
+        List<Plugin> plugins = PluginLoader.getAllPlugins();
         for (Plugin p : plugins) {
             System.out.println("Loaded plugin: " + p.getName());
             root.getChildren().add(p.getWidget()); // add to UI

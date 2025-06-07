@@ -12,8 +12,8 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
 public class PluginLoader {
-    static List<Plugin> plugins = new ArrayList<>();
     static List<String> pluginPaths = new ArrayList<>();
+    static Map<String, List<Plugin>> mapper = new HashMap<>();
 
     public PluginLoader() {}
 
@@ -27,10 +27,23 @@ public class PluginLoader {
             loadPluginsFromJar(path);
         }
     }
+
     @JsonIgnore
     public static List<String> getPluginPaths() { return pluginPaths; }
     @JsonIgnore
-    public static List<Plugin> getPlugins() { return plugins; }
+    public static List<Plugin> getAllPlugins() {
+        List<Plugin> plugins = new ArrayList<>();
+        for (List<Plugin> value : mapper.values()) {
+            plugins.addAll(value);
+        }
+        return plugins;
+    }
+    public static void removePlugin(String removePath) {
+        if (removePath == null)  throw new RuntimeException(); // nanti disesuaikan
+        pluginPaths.remove(removePath);
+        mapper.remove(removePath);
+        System.out.println("DEBUG: successfully removed " + removePath);
+    }
 
     public static void loadNewPlugin(String jarPath) {
         pluginPaths.add(jarPath);
@@ -48,7 +61,7 @@ public class PluginLoader {
                 Enumeration<JarEntry> entries = jarFile.entries();
 
                 System.out.println("DEBUGG2");
-
+                List<Plugin> pluginLists = new ArrayList<>();
                 while (entries.hasMoreElements()) {
                     JarEntry entry = entries.nextElement();
                     String name = entry.getName();
@@ -61,7 +74,7 @@ public class PluginLoader {
 
                             if (Plugin.class.isAssignableFrom(cls) && !cls.isInterface() && !Modifier.isAbstract(cls.getModifiers())) {
                                 Plugin plugin = (Plugin) cls.getDeclaredConstructor().newInstance();
-                                plugins.add(plugin);
+                                pluginLists.add(plugin);
                             }
                             System.out.println("LOAD " + name + " BERHASIL");
                         } catch (Throwable e) {
@@ -70,6 +83,7 @@ public class PluginLoader {
                         }
                     }
                 }
+                mapper.put(jarPath, pluginLists);
             }
 
         } catch (Exception e) {

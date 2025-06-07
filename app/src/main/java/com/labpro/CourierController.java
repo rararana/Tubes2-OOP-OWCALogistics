@@ -124,7 +124,7 @@ public class CourierController implements Initializable {
     }
     private void loadPluginWidget() {
         System.out.println("DEBUG MASUK LOAD PLUGIN WIDGET KURIR");
-        for (Plugin plugin : PluginLoader.getPlugins()) {
+        for (Plugin plugin : PluginLoader.getAllPlugins()) {
             if (plugin instanceof ReportCourierPlugin) {
                 Node widget = plugin.getWidget();
                 ReportCourierPlugin courierPlugin = (ReportCourierPlugin) plugin;

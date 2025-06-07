@@ -48,6 +48,7 @@ import javafx.util.Duration;
     @FXML private Button loadPluginBtn;
     @FXML private Button removePluginBtn;
     @FXML private Button saveBtn;
+    @FXML private ComboBox<String> activePluginComboBox;
 
     // Menu Items
     @FXML private HBox overviewMenuItem;
@@ -57,13 +58,15 @@ import javafx.util.Duration;
     @FXML private HBox settingsMenuItem;
     @FXML private HBox logoutMenuItem;
 
+    private String selectedPlugin = null;
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // Initialize file format options
         initializeFileFormats();
-
         // Setup hover effects for menu items
         setupMenuHoverEffects();
+        handleActivePluginDropDown();
     }
 
     private void initializeFileFormats() {
@@ -71,6 +74,14 @@ import javafx.util.Duration;
                 "JSON (.json)",
                 "XML (.xml)"
         );
+    }
+
+    private void handleActivePluginDropDown() {
+        activePluginComboBox.getItems().removeAll();
+        activePluginComboBox.getItems().addAll(PluginLoader.getPluginPaths());
+        activePluginComboBox.setOnAction(e -> {
+            selectedPlugin = activePluginComboBox.getValue();
+        });
     }
 
     private void setupMenuHoverEffects() {
@@ -134,17 +145,37 @@ import javafx.util.Duration;
         File selectedFile = fileChooser.showOpenDialog(stage);
 
         if (selectedFile != null) {
-            // Load active plugins to PluginLoader static atribut: List<Plugin> plugins
             PluginLoader.loadNewPlugin(selectedFile.getAbsolutePath());
             showSuccessAlert("Plugin Loaded", "Plugin '" + selectedFile.getName() + " at " + selectedFile.getAbsolutePath() + " has been loaded successfully.");
         }
+        handleActivePluginDropDown();
     }
 
     @FXML
     private void handleRemovePlugin() {
-        // Here you would implement plugin removal logic
-        // For now, just show a confirmation dialog
-        showInfoAlert("Remove Plugin", "Plugin removal functionality will be implemented here.");
+        if (selectedPlugin != null) {
+            System.out.println("Delete plugin: " + selectedPlugin);
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Remove Plugin");
+            alert.setHeaderText("Remove Plugin Confirmation");
+            alert.setContentText("Are you sure you want to remove plugin " + selectedPlugin + "?");
+
+            alert.showAndWait().ifPresent(response -> {
+                if (response == ButtonType.OK) {
+//                ParcelRepository parcelRepo = new ParcelRepository();
+                    try {
+                        PluginLoader.removePlugin(selectedPlugin);
+                    } catch (RuntimeException e) {
+                        showError("Delete Shipment Exception", "Error deleting shipment");
+                    }
+
+                    System.out.println("Plugin removed: " + selectedPlugin);
+                }
+            });
+            selectedPlugin = null;
+
+        }
+
     }
 
     @FXML

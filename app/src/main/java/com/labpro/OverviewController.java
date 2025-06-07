@@ -141,7 +141,7 @@ public class OverviewController implements Initializable {
     private void loadPluginWidget() {
         System.out.println("DEBUG MASUK LOAD PLUGIN WIDGET");
         pluginWidgets.clear();
-        for (Plugin plugin : PluginLoader.getPlugins()) {
+        for (Plugin plugin : PluginLoader.getAllPlugins()) {
             if (plugin instanceof ShipmentStatusAnalyticsPlugin ||
                     plugin instanceof ShipmentTypeAnalyticsPlugin ||
                     plugin instanceof ParcelStatusAnalyticsPlugin ||
