@@ -1,6 +1,7 @@
 package com.labpro;
 
 import com.labpro.enums.ParcelStatus;
+import com.labpro.enums.Status;
 import com.labpro.model.*;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
@@ -67,6 +68,7 @@ public class EditShipmentController implements Initializable {
     @FXML private TextField recipientNameField;
     @FXML private TextField recipientContactField;
     @FXML private ComboBox<String> typeComboBox;
+    @FXML private ComboBox<String> statusComboBox;
 
     // International Shipment Fields
     @FXML private VBox customsInfoSection;
@@ -124,12 +126,10 @@ public class EditShipmentController implements Initializable {
         initializeErrorLabels();
         setupTable();
         setupTypeComboBox();
+        setupStatusComboBox();
         setupFormFields();
         setupMenuHoverEffects();
         setupTextField();
-//        currentShipment = editedShipment;
-//        System.out.println(editedShipment.getID());
-        //setEditedShipment();
 
         Platform.runLater(() -> {
             loadData();
@@ -194,9 +194,9 @@ public class EditShipmentController implements Initializable {
         });
 
         senderContactField.textProperty().addListener((obs, oldVal, newVal) -> {
-            if (!newVal.trim().matches("\\d+")) {
+            if (!newVal.trim().matches("\\d*")) { // Allow empty or digits only
                 showError("Sender contact must contain only digits (0-9)", "Sender Contact");
-            } else if (newVal.trim().length() < 10 || newVal.trim().length() > 15) {
+            } else if (!newVal.trim().isEmpty() && (newVal.trim().length() < 10 || newVal.trim().length() > 15)) {
                 showError("Sender contact must be 10-15 digits long", "Sender Contact");
             } else {
                 hideError("Sender Contact");
@@ -212,9 +212,9 @@ public class EditShipmentController implements Initializable {
         });
 
         recipientContactField.textProperty().addListener((obs, oldVal, newVal) -> {
-            if (!newVal.trim().matches("\\d+")) {
+            if (!newVal.trim().matches("\\d*")) { // Allow empty or digits only
                 showError("Recipient contact must contain only digits (0-9)", "Recipient Contact");
-            } else if (newVal.trim().length() < 10 || newVal.trim().length() > 15) {
+            } else if (!newVal.trim().isEmpty() && (newVal.trim().length() < 10 || newVal.trim().length() > 15)) {
                 showError("Recipient contact must be 10-15 digits long", "Recipient Contact");
             } else {
                 hideError("Recipient Contact");
@@ -241,7 +241,7 @@ public class EditShipmentController implements Initializable {
         }
 
         if (errorLabel != null && errorLabel.isVisible()) {
-            final Label finalErrorLabel = errorLabel; // Make it effectively final
+            final Label finalErrorLabel = errorLabel;
             FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabel);
             fade.setFromValue(1.0);
             fade.setToValue(0.0);
@@ -303,7 +303,7 @@ public class EditShipmentController implements Initializable {
     }
 
     private void setupFormFields() {
-        // Update save button text
+        // Update save button text to match FXML
         saveBtn.setText("Update");
     }
 
@@ -323,6 +323,11 @@ public class EditShipmentController implements Initializable {
             recipientNameField.setText(currentShipment.getReceiverName() != null ? currentShipment.getReceiverName() : "");
             recipientContactField.setText(currentShipment.getReceiverTelp() != null ? currentShipment.getReceiverTelp() : "");
 
+            // Set current status in the dropdown - convert to string
+            if (currentShipment.getCurrStatus() != null) {
+                statusComboBox.setValue(currentShipment.getCurrStatus().getString());
+            }
+
             // Set shipment type and handle customs info
             if (currentShipment instanceof InternationalShipment) {
                 typeComboBox.setValue("international");
@@ -339,6 +344,14 @@ public class EditShipmentController implements Initializable {
             } else if (currentShipment instanceof DomesticShipment) {
                 typeComboBox.setValue("domestic");
                 typeComboBox.setDisable(true);
+            }
+
+            // Store original parcel IDs
+            originalParcelIds.clear();
+            selectedParcelIds.clear();
+            if (currentShipment.getParcels() != null) {
+                originalParcelIds.addAll(currentShipment.getParcels());
+                selectedParcelIds.addAll(currentShipment.getParcels());
             }
 
             // Refresh table to update checkbox selection
@@ -364,6 +377,21 @@ public class EditShipmentController implements Initializable {
                 customsInfoSection.setManaged(false);
             }
         });
+    }
+
+    private void setupStatusComboBox() {
+        // Clear existing items
+        statusComboBox.getItems().clear();
+
+        // Add status strings to match FXML structure
+        statusComboBox.getItems().addAll(
+                "Waiting for Confirmation",
+                "Processed",
+                "Waiting for Courier",
+                "Sent",
+                "Arrived at Destination",
+                "Failed"
+        );
     }
 
     private void setupTable() {
@@ -397,8 +425,8 @@ public class EditShipmentController implements Initializable {
         selectColumn.setEditable(true);
         selectColumn.setSortable(false);
 
-        // Setup other columns
-        parcelIdColumn.setCellValueFactory(new PropertyValueFactory<>("iD"));
+        // Setup other columns to match FXML column names
+        parcelIdColumn.setCellValueFactory(new PropertyValueFactory<>("iD")); // Note: matches your getter method
         dimensionColumn.setCellValueFactory(cellData -> {
             Map<String, Double> dim = cellData.getValue().getDimension();
             if (dim != null) {
@@ -585,13 +613,16 @@ public class EditShipmentController implements Initializable {
         String recipientName = recipientNameField.getText();
         String recipientContact = recipientContactField.getText();
         String type = typeComboBox.getValue();
+        String status = statusComboBox.getValue(); // Changed to String
 
         if (destination == null || destination.trim().isEmpty() ||
                 senderName == null || senderName.trim().isEmpty() ||
                 senderContact == null || senderContact.trim().isEmpty() ||
                 recipientName == null || recipientName.trim().isEmpty() ||
                 recipientContact == null || recipientContact.trim().isEmpty() ||
-                type == null || type.trim().isEmpty() || hasVisibleErrors()) {
+                type == null || type.trim().isEmpty() ||
+                status == null || status.trim().isEmpty() ||
+                hasVisibleErrors()) {
 
             showValidationAlert();
             return false;
@@ -643,12 +674,17 @@ public class EditShipmentController implements Initializable {
         String recipientName = recipientNameField.getText();
         String recipientContact = recipientContactField.getText();
         String type = typeComboBox.getValue();
+        String statusString = statusComboBox.getValue();
+
+        // Convert string status back to Status enum
+        Status status = Status.fromString(statusString);
 
         currentShipment.setDestination(destination);
         currentShipment.setSenderName(senderName);
         currentShipment.setSenderTelp(senderContact);
         currentShipment.setReceiverName(recipientName);
         currentShipment.setReceiverTelp(recipientContact);
+        currentShipment.setCurrStatus(status);
 
         // Handle customs info for international shipments
         if ("international".equals(type) && currentShipment instanceof InternationalShipment) {
@@ -671,6 +707,7 @@ public class EditShipmentController implements Initializable {
         successAlert.setContentText("Shipment ID: " + currentShipment.getID() +
                 "\nDestination: " + currentShipment.getDestination() +
                 "\nType: " + typeComboBox.getValue() +
+                "\nStatus: " + statusComboBox.getValue() +
                 "\nParcels included: " + selectedParcelIds.size());
         successAlert.showAndWait();
     }
@@ -691,6 +728,9 @@ public class EditShipmentController implements Initializable {
         }
         if (typeComboBox.getValue() == null || typeComboBox.getValue().trim().isEmpty()) {
             missingFields.append("- Type\n");
+        }
+        if (statusComboBox.getValue() == null) { // Added status validation
+            missingFields.append("- Status\n");
         }
         if (senderNameField.getText() == null || senderNameField.getText().trim().isEmpty()) {
             missingFields.append("- Sender Name\n");

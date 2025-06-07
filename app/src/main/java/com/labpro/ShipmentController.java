@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import com.labpro.enums.ParcelStatus;
 import com.labpro.enums.Status;
 import com.labpro.model.Parcel;
 import com.labpro.model.SearchCriteria;
@@ -14,6 +15,7 @@ import com.labpro.plugin.Plugin;
 import com.labpro.plugin.PluginLoader;
 import com.labpro.plugin.ReportCourierPlugin;
 import com.labpro.plugin.ReportShipmentPlugin;
+import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
@@ -98,6 +100,7 @@ public class ShipmentController implements Initializable {
     private List<Shipment> allShipments;
     private List<Shipment> filteredShipments;
     private ShipmentRepository shipmentRepo;
+    private ParcelRepository parcelRepo;
     private ShipmentManager shipmentManager;
 
     // Search and filter state
@@ -108,6 +111,7 @@ public class ShipmentController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
+        parcelRepo = RepositoryManager.getInstance().getParcelRepository();
         shipmentManager = new ShipmentManager();
 
         setupTable();
@@ -598,6 +602,11 @@ public class ShipmentController implements Initializable {
             if (response == ButtonType.OK) {
 //                ParcelRepository parcelRepo = new ParcelRepository();
                 try {
+                    List<Integer> parcelList = shipment.getParcels();
+                    for (Integer parcelId: parcelList) {
+                        Parcel currParcel = parcelRepo.findByID(parcelId);
+                        currParcel.setStatus(ParcelStatus.Unregistered);
+                    }
                     shipmentRepo.delete(shipment.getID());
                 } catch (IOException e) {
                     showError("Delete Shipment Exception", "Error deleting shipment");

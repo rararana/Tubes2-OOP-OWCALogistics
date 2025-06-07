@@ -10,6 +10,8 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 
 <BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.DashboardController">
     <left>
@@ -39,8 +41,12 @@
                         <!-- Dashboard Menu Item (Active) -->
                         <HBox fx:id="dashboardMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleDashboardClick" spacing="15.0" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 8; -fx-padding: 12 15;">
                             <children>
-                                <Region style="-fx-background-color: white; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
-                                <Label text="Dashboard" textFill="WHITE">
+                                <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../icon/OverviewIcon.png" />
+                                    </image>
+                                </ImageView>
+                                <Label text="Dashboard" textFill="#A8B3FF">
                                     <font>
                                         <Font size="14.0" />
                                     </font>
@@ -51,8 +57,12 @@
                         <!-- Profile Menu Item -->
                         <HBox fx:id="profileMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleProfileClick" spacing="15.0" style="-fx-padding: 12 15;">
                             <children>
-                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
-                                <Label text="Profile" textFill="#A8B3FF">
+                                <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../icon/ProfileIcon.png" />
+                                    </image>
+                                </ImageView>
+                                <Label text="Profile" textFill="WHITE">
                                     <font>
                                         <Font size="14.0" />
                                     </font>
@@ -70,7 +80,11 @@
                     <children>
                         <HBox fx:id="logoutMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleLogoutClick" spacing="15.0" style="-fx-padding: 12 15;">
                             <children>
-                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../icon/LogoutIcon.png" />
+                                    </image>
+                                </ImageView>
                                 <Label text="Logout" textFill="#A8B3FF">
                                     <font>
                                         <Font size="14.0" />
