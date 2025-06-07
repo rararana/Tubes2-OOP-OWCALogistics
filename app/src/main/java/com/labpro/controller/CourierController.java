@@ -1,4 +1,4 @@
-package com.labpro;
+package com.labpro.controller;
 
 // import com.labpro.base.Identifiable;
 import java.io.File;
@@ -11,6 +11,9 @@ import java.util.ResourceBundle;
 
 import com.labpro.enums.Gender;
 import com.labpro.model.Courier;
+import com.labpro.plugin.Plugin;
+import com.labpro.plugin.PluginLoader;
+import com.labpro.plugin.ReportCourierPlugin;
 import com.labpro.repository.CourierRepository;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
@@ -27,6 +30,7 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -71,14 +75,16 @@ public class CourierController implements Initializable {
     @FXML
     private HBox logoutMenuItem;
 
-    // @FXML
-    // private Button avatarBtn;
-    // @FXML
-    // private Button addBtn;
+    @FXML
+    private Button avatarBtn;
+    @FXML
+    private Button addBtn;
     @FXML
     private Button prevBtn;
     @FXML
     private Button nextBtn;
+    @FXML
+    private HBox menuCourier;
 
     @FXML
     private TableView<Courier> courierTable;
@@ -114,6 +120,23 @@ public class CourierController implements Initializable {
         updatePagination();
         loadCurrentPageData();
         setupMenuHoverEffects();
+        loadPluginWidget();
+    }
+    private void loadPluginWidget() {
+        System.out.println("DEBUG MASUK LOAD PLUGIN WIDGET KURIR");
+        for (Plugin plugin : PluginLoader.getAllPlugins()) {
+            if (plugin instanceof ReportCourierPlugin) {
+                Node widget = plugin.getWidget();
+                ReportCourierPlugin courierPlugin = (ReportCourierPlugin) plugin;
+                System.out.println("DEBUG OKEIN");
+                // Replace placeholder label with the plugin's widget
+                menuCourier.getChildren().add(widget);
+                courierPlugin.setDataSupplier(() -> {
+                    return allCouriers;
+                });
+                return;
+            }
+        }
     }
 
     private void setupMenuHoverEffects() {

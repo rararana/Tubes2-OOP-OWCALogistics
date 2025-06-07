@@ -1,6 +1,5 @@
-package com.labpro;
+package com.labpro.controller;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 

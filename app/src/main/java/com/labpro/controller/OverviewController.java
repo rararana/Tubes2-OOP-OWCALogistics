@@ -1,31 +1,35 @@
-package com.labpro;
+package com.labpro.controller;
 
 import com.labpro.model.Courier;
 import com.labpro.model.Parcel;
 import com.labpro.model.Shipment;
+import com.labpro.plugin.*;
 import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
-import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
 import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
 import javafx.stage.Screen;
@@ -37,9 +41,16 @@ import java.net.URL;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class OverviewController implements Initializable {
+
+    @FXML
+    private HBox statisticsBox;
+
+    @FXML
+    private Label placeholderLabel;
 
     @FXML
     private Label totalShipmentLabel;
@@ -97,32 +108,86 @@ public class OverviewController implements Initializable {
     private int totalParcels;
     private Timeline clockTimeline;
 
-    ShipmentRepository shipmentRepo;
-    CourierRepository courierRepo;
-    ParcelRepository parcelRepo;
-
     // Sample data for recent shipments
     private ObservableList<Shipment> recentShipments;
+    private List<Node> pluginWidgets = new ArrayList<>();
+    private int currentPluginIndex = 0;
+
+    private final Button nextButton = new Button("Next");
+    private final Button prevButton = new Button("Previous");
+    private final HBox pluginDisplayBox = new HBox(10); // 10px spacing
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
-        courierRepo = RepositoryManager.getInstance().getCourierRepository();
-        parcelRepo = RepositoryManager.getInstance().getParcelRepository();
         initializeData();
-
-        // Set up real-time clock
         setupClock();
-
-        // Load recent shipments
         loadRecentShipments();
-
-        // Set up menu hover effects
         setupMenuHoverEffects();
+        loadPluginWidget();
+        setupNavigationButtons();
+        showCurrentPlugin();
+    }
+
+    private void setupNavigationButtons() {
+        pluginDisplayBox.setAlignment(Pos.CENTER);
+        pluginDisplayBox.getChildren().addAll(prevButton, new Pane(), nextButton);
+        HBox.setHgrow(pluginDisplayBox.getChildren().get(1), Priority.ALWAYS); // Expand center
+
+        prevButton.setOnAction(e -> showPreviousPlugin());
+        nextButton.setOnAction(e -> showNextPlugin());
+    }
+
+    private void loadPluginWidget() {
+        System.out.println("DEBUG MASUK LOAD PLUGIN WIDGET");
+        pluginWidgets.clear();
+        for (Plugin plugin : PluginLoader.getAllPlugins()) {
+            if (plugin instanceof ShipmentStatusAnalyticsPlugin ||
+                    plugin instanceof ShipmentTypeAnalyticsPlugin ||
+                    plugin instanceof ParcelStatusAnalyticsPlugin ||
+                    plugin instanceof ParcelTypeAnalyticsPlugin) {
+                Node widget = plugin.getWidget();
+                pluginWidgets.add(widget);
+            }
+        }
+
+        // No AnalyticPlugin found, show the label
+        if (!statisticsBox.getChildren().contains(placeholderLabel)) {
+            statisticsBox.getChildren().clear();
+            statisticsBox.getChildren().add(placeholderLabel);
+        }
+    }
+
+    private void showCurrentPlugin() {
+        statisticsBox.getChildren().clear();
+
+        if (!pluginWidgets.isEmpty()) {
+            Node chartWidget = pluginWidgets.get(currentPluginIndex);
+
+            // Replace center of pluginDisplayBox
+            pluginDisplayBox.getChildren().set(1, chartWidget);
+            HBox.setHgrow(chartWidget, Priority.ALWAYS);
+
+            statisticsBox.getChildren().add(pluginDisplayBox);
+        } else {
+            statisticsBox.getChildren().add(placeholderLabel);
+        }
+    }
+
+    private void showNextPlugin() {
+        if (pluginWidgets.isEmpty()) return;
+        currentPluginIndex = (currentPluginIndex + 1) % pluginWidgets.size();
+        showCurrentPlugin();
+    }
+
+    private void showPreviousPlugin() {
+        if (pluginWidgets.isEmpty()) return;
+        currentPluginIndex = (currentPluginIndex - 1 + pluginWidgets.size()) % pluginWidgets.size();
+        showCurrentPlugin();
     }
 
     private int getTotalShipments(){
         try{
+            ShipmentRepository shipmentRepo = new ShipmentRepository();
             ObservableList<com.labpro.model.Shipment> repoShipments = shipmentRepo.findAll();
             return repoShipments.size();
         } catch (IOException exception){
@@ -134,6 +199,7 @@ public class OverviewController implements Initializable {
 
     private int getTotalCouriers(){
         try{
+            CourierRepository courierRepo = new CourierRepository();
             ObservableList<Courier> repoCouriers = courierRepo.findAll();
             return repoCouriers.size();
         } catch (IOException exception){
@@ -145,6 +211,7 @@ public class OverviewController implements Initializable {
 
     private int getTotalParcels(){
         try{
+            ParcelRepository parcelRepo = new ParcelRepository();
             ObservableList<Parcel> repoParcels = parcelRepo.findAll();
             return repoParcels.size();
         } catch (IOException exception){

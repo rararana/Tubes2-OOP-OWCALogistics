@@ -2,20 +2,33 @@ package com.labpro.service;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
+import com.labpro.enums.ParcelStatus;
 import com.labpro.model.Courier;
+import com.labpro.model.Parcel;
+import com.labpro.model.Shipment;
 import com.labpro.repository.CourierRepository;
+import com.labpro.repository.ParcelRepository;
+import com.labpro.repository.ShipmentRepository;
 
 public class CourierManager {
     private final CourierRepository courierRepo;
+    private final ParcelRepository parcelRepo;
+    private final ShipmentRepository shipmentRepo;
 
     public CourierManager() {
         this.courierRepo = RepositoryManager.getInstance().getCourierRepository();
+        this.parcelRepo = RepositoryManager.getInstance().getParcelRepository();
+        this.shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
     }
 
     public CourierManager(CourierRepository courierRepository) {
         this.courierRepo = courierRepository;
+        this.parcelRepo = RepositoryManager.getInstance().getParcelRepository();
+        this.shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
     }
 
     public boolean createCourier(Courier courier) throws IOException {
@@ -84,35 +97,56 @@ public class CourierManager {
         try {
             Courier courier = courierRepo.findByID(id);
             if (courier != null) {
-                System.out.println("DEBUG: Found courier, current deleted status: " + courier.getDeleted());
                 courier.setDeleted(true);
-                System.out.println("DEBUG: Set deleted to true, new status: " + courier.getDeleted());
 
                 try {
                     courierRepo.update(courier);
-                    System.out.println("DEBUG: Successfully updated courier via update() method");
+                    updateParcelsForDeletedCourier(id);
                     return true;
                 } catch (Exception updateException) {
-                    System.out.println("DEBUG: update() failed, trying manual update: " + updateException.getMessage());
-                    // Fallback to manual update
                     List<Courier> all = courierRepo.findAll();
                     for (int i = 0; i < all.size(); i++) {
                         if (all.get(i).getID() == id) {
                             all.get(i).setDeleted(true);
                             courierRepo.saveAll(all);
-                            System.out.println("DEBUG: Manual update successful");
+                            
+                            updateParcelsForDeletedCourier(id);
+                            
                             return true;
                         }
                     }
                 }
             } else {
-                System.out.println("DEBUG: Courier with ID " + id + " not found");
             }
         } catch (Exception e) {
-            System.out.println("DEBUG: Exception in softDeleteCourier: " + e.getMessage());
             e.printStackTrace();
         }
+
         return false;
+    }
+
+    private void updateParcelsForDeletedCourier(int courierId) throws IOException {
+        List<Parcel> allParcels = parcelRepo.findAll();
+        List<Shipment> allShipments = shipmentRepo.findAll();
+
+        for (Shipment s : allShipments) {
+            if (s.getIdc() == courierId) {
+                if (s.getCurrStatus() != null && !"Arrived".equals(s.getCurrStatus().getString())) {
+                    List<Integer> parcelIDsInShipment = s.getParcels();
+                    for (Integer parcelId : parcelIDsInShipment) {
+                        Optional<Parcel> foundParcel = allParcels.stream()
+                                .filter(p -> Objects.equals(p.getID(), parcelId))
+                                .findFirst();
+
+                        if (foundParcel.isPresent()) {
+                            Parcel parcel = foundParcel.get();
+                            parcel.setStatus(ParcelStatus.Unregistered);
+                        }
+                    }
+                }
+            }
+        }
+        parcelRepo.saveAll(allParcels);
     }
 
     private boolean isValidCourier(Courier courier) {

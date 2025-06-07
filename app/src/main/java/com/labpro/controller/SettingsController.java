@@ -1,10 +1,10 @@
- package com.labpro;
+package com.labpro.controller;
 
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-
+import com.labpro.plugin.PluginLoader;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
@@ -31,7 +31,7 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class SettingsController implements Initializable {
+ public class SettingsController implements Initializable {
 
     // FXML Components
     @FXML private ScrollPane mainScrollPane;
@@ -48,6 +48,7 @@ public class SettingsController implements Initializable {
     @FXML private Button loadPluginBtn;
     @FXML private Button removePluginBtn;
     @FXML private Button saveBtn;
+    @FXML private ComboBox<String> activePluginComboBox;
 
     // Menu Items
     @FXML private HBox overviewMenuItem;
@@ -57,13 +58,15 @@ public class SettingsController implements Initializable {
     @FXML private HBox settingsMenuItem;
     @FXML private HBox logoutMenuItem;
 
+    private String selectedPlugin = null;
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // Initialize file format options
         initializeFileFormats();
-
         // Setup hover effects for menu items
         setupMenuHoverEffects();
+        handleActivePluginDropDown();
     }
 
     private void initializeFileFormats() {
@@ -71,6 +74,14 @@ public class SettingsController implements Initializable {
                 "JSON (.json)",
                 "XML (.xml)"
         );
+    }
+
+    private void handleActivePluginDropDown() {
+        activePluginComboBox.getItems().removeAll();
+        activePluginComboBox.getItems().addAll(PluginLoader.getPluginPaths());
+        activePluginComboBox.setOnAction(e -> {
+            selectedPlugin = activePluginComboBox.getValue();
+        });
     }
 
     private void setupMenuHoverEffects() {
@@ -134,16 +145,37 @@ public class SettingsController implements Initializable {
         File selectedFile = fileChooser.showOpenDialog(stage);
 
         if (selectedFile != null) {
-            // Here you would implement the actual plugin loading logic
-            showSuccessAlert("Plugin Loaded", "Plugin '" + selectedFile.getName() + "' has been loaded successfully.");
+            PluginLoader.loadNewPlugin(selectedFile.getAbsolutePath());
+            showSuccessAlert("Plugin Loaded", "Plugin '" + selectedFile.getName() + " at " + selectedFile.getAbsolutePath() + " has been loaded successfully.");
         }
+        handleActivePluginDropDown();
     }
 
     @FXML
     private void handleRemovePlugin() {
-        // Here you would implement plugin removal logic
-        // For now, just show a confirmation dialog
-        showInfoAlert("Remove Plugin", "Plugin removal functionality will be implemented here.");
+        if (selectedPlugin != null) {
+            System.out.println("Delete plugin: " + selectedPlugin);
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Remove Plugin");
+            alert.setHeaderText("Remove Plugin Confirmation");
+            alert.setContentText("Are you sure you want to remove plugin " + selectedPlugin + "?");
+
+            alert.showAndWait().ifPresent(response -> {
+                if (response == ButtonType.OK) {
+//                ParcelRepository parcelRepo = new ParcelRepository();
+                    try {
+                        PluginLoader.removePlugin(selectedPlugin);
+                    } catch (RuntimeException e) {
+                        showError("Delete Shipment Exception", "Error deleting shipment");
+                    }
+
+                    System.out.println("Plugin removed: " + selectedPlugin);
+                }
+            });
+            selectedPlugin = null;
+
+        }
+
     }
 
     @FXML
@@ -246,22 +278,6 @@ public class SettingsController implements Initializable {
 
     private void showSuccessAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
-
-    private void showInfoAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
-
-    private void showConfirmationAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);

@@ -1,7 +1,5 @@
 package com.labpro.model;
 
-import com.labpro.base.Identifiable;
-import com.labpro.enums.Status;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -11,15 +9,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.labpro.base.Identifiable;
 import com.labpro.enums.Status;
+import com.labpro.util.CombinedMapDeserializer;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
         include = JsonTypeInfo.As.PROPERTY,
-        property = "type"  // this field in JSON determines the subtype
+        property = "type",// this field in JSON determines the subtype
+        visible = true
 )
 @JsonSubTypes({
         @JsonSubTypes.Type(value = DomesticShipment.class, name = "domestic"),
@@ -30,17 +34,40 @@ public class Shipment implements Identifiable<Integer> {
     protected Integer id;
     protected String destination;
     protected String receiptNumber;
+
+    @JacksonXmlProperty(isAttribute = true)
     protected Status currStatus;
+
+    @JacksonXmlElementWrapper(localName="remainingStatus")
+    @JacksonXmlProperty(localName="remainingStatus")
     protected Queue<Status> remainingStatus; // remaining currStatus (queue)
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @JacksonXmlProperty(localName = "createDate")
     protected LocalDateTime createDate;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @JacksonXmlProperty(localName = "updateDate")
     protected LocalDateTime updateDate;
+
     protected String senderName;
     protected String senderTelp;
     protected String receiverName;
     protected String receiverTelp;
     protected int idc;
+
+    @JacksonXmlElementWrapper(localName="logs")
+    @JacksonXmlProperty(localName="status")
+    @JsonDeserialize(using = CombinedMapDeserializer.class)
     protected Map<Status, LocalDateTime> logs;
+
+    @JacksonXmlElementWrapper(localName="parcels")
+    @JacksonXmlProperty(localName="parcel")
     protected List<Integer> parcels;
+    
+
+    @JacksonXmlProperty(isAttribute = true, localName = "type")
+    protected String type;
 
     public Shipment(){}
 
@@ -148,6 +175,10 @@ public class Shipment implements Identifiable<Integer> {
 
     public void setParcels(List<Integer> parcels){ this.parcels = parcels; }
 
+    public String getType() { return type; }
+
+    public void setType(String type) { this.type = type; }
+
     public void setIdc(int newIdc) { this.idc = newIdc; } // buat load data dari database
     public int getIdc() { return this.idc; }
     public void updateIDCourier(int idCourier) {
@@ -167,3 +198,4 @@ public class Shipment implements Identifiable<Integer> {
         return id + ", " + receiptNumber + " sent by " + senderName + " " + senderTelp + " to " + receiverName + " " + receiverTelp + " - " + currStatus.toString() + " created at " + createDate.toString() + " updated at " + updateDate.toString();
     }
 }
+

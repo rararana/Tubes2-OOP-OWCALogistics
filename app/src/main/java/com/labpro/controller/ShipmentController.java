@@ -1,4 +1,4 @@
-package com.labpro;
+package com.labpro.controller;
 
 import java.io.IOException;
 import java.net.URL;
@@ -6,10 +6,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import com.labpro.enums.ParcelStatus;
 import com.labpro.enums.Status;
 import com.labpro.model.Parcel;
 import com.labpro.model.SearchCriteria;
 import com.labpro.model.Shipment;
+import com.labpro.plugin.Plugin;
+import com.labpro.plugin.PluginLoader;
+import com.labpro.plugin.ReportShipmentPlugin;
+import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
@@ -51,6 +56,7 @@ public class ShipmentController implements Initializable {
 
     // Header elements
     @FXML private Button avatarBtn;
+    @FXML private HBox menuShipment;
 
     // Menu Items
     @FXML private HBox overviewMenuItem;
@@ -93,6 +99,7 @@ public class ShipmentController implements Initializable {
     private List<Shipment> allShipments;
     private List<Shipment> filteredShipments;
     private ShipmentRepository shipmentRepo;
+    private ParcelRepository parcelRepo;
     private ShipmentManager shipmentManager;
 
     // Search and filter state
@@ -103,6 +110,7 @@ public class ShipmentController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
+        parcelRepo = RepositoryManager.getInstance().getParcelRepository();
         shipmentManager = new ShipmentManager();
 
         setupTable();
@@ -112,6 +120,25 @@ public class ShipmentController implements Initializable {
         setupTableRowClickHandler();
         setupSearchFunctionality();
         setupStatusComboBox();
+        loadPluginWidget();
+    }
+
+    private void loadPluginWidget() {
+        System.out.println("DEBUG MASUK LOAD PLUGIN WIDGET SHIPMENT");
+        for (Plugin plugin : PluginLoader.getAllPlugins()) {
+            if (plugin instanceof ReportShipmentPlugin) {
+                System.out.println("ADA PLUGIN SHIPMENT");
+                Node widget = plugin.getWidget();
+                ReportShipmentPlugin shipmentPlugin = (ReportShipmentPlugin) plugin;
+
+                // Replace placeholder label with the plugin's widget
+                menuShipment.getChildren().add(widget);
+                shipmentPlugin.setDataSupplier(() -> {
+                    return (filteredShipments != null) ? filteredShipments : allShipments;
+                });
+                return;
+            }
+        }
     }
 
     // Setup status combo box with all available statuses
@@ -574,6 +601,11 @@ public class ShipmentController implements Initializable {
             if (response == ButtonType.OK) {
 //                ParcelRepository parcelRepo = new ParcelRepository();
                 try {
+                    List<Integer> parcelList = shipment.getParcels();
+                    for (Integer parcelId: parcelList) {
+                        Parcel currParcel = parcelRepo.findByID(parcelId);
+                        currParcel.setStatus(ParcelStatus.Unregistered);
+                    }
                     shipmentRepo.delete(shipment.getID());
                 } catch (IOException e) {
                     showError("Delete Shipment Exception", "Error deleting shipment");

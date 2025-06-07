@@ -5,7 +5,7 @@
   "currStatus" : "Proceed",
   "remainingStatus" : [ "WaitingCourier", "Sent", "Arrived", "Failed" ],
   "createDate" : [ 2025, 5, 1, 8, 0 ],
-  "updateDate" : [ 2025, 5, 2, 9, 0 ],
+  "updateDate" : [ 2025, 6, 7, 16, 13, 57, 12186783 ],
   "senderName" : "Alice Kinari",
   "senderTelp" : "081234567890",
   "receiverName" : "Bob Puwandi",
@@ -37,11 +37,11 @@
     "Sent" : [ 2025, 5, 1, 12, 0 ]
   },
   "parcels" : [ 3 ],
+  "type" : "international",
   "customsInfo" : {
     "taxCode" : "3421",
     "documentPath" : "document/intship1.pdf"
-  },
-  "type" : "international"
+  }
 }, {
   "id" : 3,
   "destination" : "Bandung",
@@ -83,11 +83,11 @@
     "WaitingCourier" : [ 2025, 5, 12, 10, 0 ]
   },
   "parcels" : [ 9, 10, 11, 12, 13, 14 ],
+  "type" : "international",
   "customsInfo" : {
     "taxCode" : "1234",
     "documentPath" : "document/intship2.pdf"
-  },
-  "type" : "international"
+  }
 }, {
   "id" : 5,
   "destination" : "Yogyakarta",
@@ -145,11 +145,11 @@
     "WaitingConfirm" : [ 2025, 5, 10, 10, 0 ]
   },
   "parcels" : [ 21 ],
+  "type" : "international",
   "customsInfo" : {
     "taxCode" : "0978",
     "documentPath" : "document/intship3.jpg"
-  },
-  "type" : "international"
+  }
 }, {
   "id" : 8,
   "destination" : "Semarang",
@@ -188,11 +188,11 @@
     "Sent" : [ 2025, 4, 22, 15, 0 ]
   },
   "parcels" : [ 23, 24 ],
+  "type" : "international",
   "customsInfo" : {
     "taxCode" : "3344",
     "documentPath" : "document/intship4.jpg"
-  },
-  "type" : "international"
+  }
 }, {
   "id" : 10,
   "destination" : "Denpasar",
@@ -333,5 +333,4 @@
   },
   "parcels" : [ 41 ],
   "type" : "domestic"
-}
-]
+} ]

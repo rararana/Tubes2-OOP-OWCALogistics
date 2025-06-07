@@ -1,4 +1,4 @@
-package com.labpro;
+package com.labpro.controller;
 
 import java.io.File;
 import java.io.IOException;

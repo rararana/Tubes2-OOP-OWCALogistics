@@ -1,17 +1,22 @@
 package com.labpro.model;
 
+import java.time.LocalDate;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.labpro.base.Identifiable;
 import com.labpro.enums.Gender;
-
-import java.time.LocalDate;
 
 public class Courier implements Identifiable<Integer> {
     private Integer id;
     private String courierName;
     private Gender gender;
     private String photo;
-    private LocalDate birthDate; // Format: yyyy-MM-dd
     private boolean deleted = false; // for soft delete
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    @JacksonXmlProperty(localName = "birthDate")
+    private LocalDate birthDate; // Format: yyyy-MM-dd
 
     public Courier() {}
 

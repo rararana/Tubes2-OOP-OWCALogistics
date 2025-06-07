@@ -9,9 +9,7 @@ import com.labpro.enums.Status;
 import com.labpro.model.Parcel;
 import com.labpro.model.Shipment;
 import com.labpro.model.User;
-import com.labpro.repository.CourierRepository;
 import com.labpro.service.ParcelManager;
-import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
 import com.labpro.service.ShipmentManager;
 
@@ -19,10 +17,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class CourierDashboard implements Dashboard{
-    private final CourierRepository courierRepo = RepositoryManager.getInstance().getCourierRepository();
     private final ParcelManager parcelMgr = new ParcelManager();
     private final ShipmentManager shipmentMgr = new ShipmentManager();
-    private final int couriersPerPage = 8;
     private int courierId;
 
     public CourierDashboard(int cid){
