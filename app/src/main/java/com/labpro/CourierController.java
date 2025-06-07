@@ -75,10 +75,10 @@ public class CourierController implements Initializable {
     @FXML
     private HBox logoutMenuItem;
 
-    // @FXML
-    // private Button avatarBtn;
-    // @FXML
-    // private Button addBtn;
+    @FXML
+    private Button avatarBtn;
+    @FXML
+    private Button addBtn;
     @FXML
     private Button prevBtn;
     @FXML

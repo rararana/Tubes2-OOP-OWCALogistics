@@ -15,6 +15,8 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 
 <BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.EditShipmentController">
     <left>
@@ -44,7 +46,11 @@
                         <!-- Overview Menu Item -->
                         <HBox fx:id="overviewMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleOverviewClick" spacing="15.0" style="-fx-padding: 12 15;">
                             <children>
-                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../icon/OverviewIcon.png" />
+                                    </image>
+                                </ImageView>
                                 <Label text="Overview" textFill="#A8B3FF">
                                     <font>
                                         <Font size="14.0" />
@@ -54,10 +60,14 @@
                         </HBox>
 
                         <!-- Shipment Menu Item -->
-                        <HBox fx:id="shipmentMenuItem" alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 8; -fx-padding: 12 15;">
+                        <HBox fx:id="shipmentMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleShipmentClick" spacing="15.0" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 8; -fx-padding: 12 15;">
                             <children>
-                                <Region style="-fx-background-color: white; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
-                                <Label text="Shipment" textFill="WHITE">
+                                <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../icon/ShipmentIcon.png" />
+                                    </image>
+                                </ImageView>
+                                <Label text="Shipment" textFill="#A8B3FF">
                                     <font>
                                         <Font size="14.0" />
                                     </font>
@@ -68,7 +78,11 @@
                         <!-- Courier Menu Item -->
                         <HBox fx:id="courierMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleCourierClick" spacing="15.0" style="-fx-padding: 12 15;">
                             <children>
-                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../icon/CourierIcon.png" />
+                                    </image>
+                                </ImageView>
                                 <Label text="Courier" textFill="#A8B3FF">
                                     <font>
                                         <Font size="14.0" />
@@ -80,7 +94,11 @@
                         <!-- Parcel Menu Item -->
                         <HBox fx:id="parcelMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleParcelClick" spacing="15.0" style="-fx-padding: 12 15;">
                             <children>
-                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../icon/ParcelIcon.png" />
+                                    </image>
+                                </ImageView>
                                 <Label text="Parcel" textFill="#A8B3FF">
                                     <font>
                                         <Font size="14.0" />
@@ -103,7 +121,11 @@
                         <!-- Settings Menu Item -->
                         <HBox fx:id="settingsMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleSettingsClick" spacing="15.0" style="-fx-padding: 12 15;">
                             <children>
-                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../icon/SettingsIcon.png" />
+                                    </image>
+                                </ImageView>
                                 <Label text="Settings" textFill="#A8B3FF">
                                     <font>
                                         <Font size="14.0" />
@@ -122,7 +144,11 @@
                     <children>
                         <HBox fx:id="logoutMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleLogoutClick" spacing="15.0" style="-fx-padding: 12 15;">
                             <children>
-                                <Region style="-fx-background-color: #A8B3FF; -fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 2;" />
+                                <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../icon/LogoutIcon.png" />
+                                    </image>
+                                </ImageView>
                                 <Label text="Logout" textFill="#A8B3FF">
                                     <font>
                                         <Font size="14.0" />
