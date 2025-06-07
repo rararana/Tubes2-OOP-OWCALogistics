@@ -1,4 +1,3 @@
-// File: src/test/java/com/labpro/service/ShipmentManagerTest.java
 package com.labpro.service;
 
 import com.labpro.model.*;
@@ -200,6 +199,7 @@ public class ShipmentManagerTest {
         assertEquals("John", results.get(0).getSenderName());
     }
 
+    @Test
     void testSearchShipmentsByDestination() throws IOException {
         DomesticShipment shipment1 = new DomesticShipment("Jakarta", "Sender1", "081111111111", "Receiver1", "082222222222");
         DomesticShipment shipment2 = new DomesticShipment("Bandung", "Sender2", "083333333333", "Receiver2", "084444444444");
@@ -230,7 +230,7 @@ public class ShipmentManagerTest {
     @Test
     void testUpdateNonExistentShipment() throws IOException {
         DomesticShipment shipment = new DomesticShipment("Test", "Sender", "081111111111", "Receiver", "082222222222");
-        shipment.setID(999); // Non-existent ID
+        shipment.setID(999); // non-existent id
 
         boolean result = shipmentManager.updateShipment(shipment);
 

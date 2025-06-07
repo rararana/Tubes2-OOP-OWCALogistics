@@ -123,16 +123,20 @@ public class ShipmentManager {
             System.out.println("Error retrieving shipments: " + e.getMessage());
         }
     }
-
     public boolean updateShipment(Shipment shipment) {
         if (shipment == null) return false;
 
         try {
-            // Fix: Use proper update method first
+            // Check if shipment exists before attempting update
+            Shipment existing = repository.findByID(shipment.getID());
+            if (existing == null) return false;
+
+            // Proceed with update
             repository.update(shipment);
             return true;
+
         } catch (Exception e) {
-            // Fallback to manual update
+            // Fallback manual update
             try {
                 List<Shipment> all = repository.findAll();
                 for (int i = 0; i < all.size(); i++) {

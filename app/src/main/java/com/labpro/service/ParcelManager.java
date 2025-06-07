@@ -84,8 +84,7 @@ public class ParcelManager {
     public boolean deleteParcel(Integer id) {
         if (id == null) return false;
         try {
-            parcelRepo.delete(id);
-            return true;
+            return parcelRepo.delete(id);
         } catch (IOException e) {
             return false;
         }

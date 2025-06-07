@@ -39,38 +39,31 @@ public class ParcelManagerTest {
         Path shipmentJsonPath = dataDir.resolve("shipment.json");
         Path courierJsonPath = dataDir.resolve("courier.json");
 
-        // Initialize with empty JSON arrays
         Files.write(parcelJsonPath, "[]".getBytes());
         Files.write(shipmentJsonPath, "[]".getBytes());
         Files.write(courierJsonPath, "[]".getBytes());
 
-        // Create repositories directly with the exact file paths
         parcelRepository = new ParcelRepository(parcelJsonPath.toString());
         shipmentRepository = new ShipmentRepository(shipmentJsonPath.toString());
 
-        // Create managers with the specific repositories
         parcelManager = new ParcelManager(parcelRepository, shipmentRepository);
         shipmentManager = new ShipmentManager(shipmentRepository);
 
-        // Clear any existing data to ensure clean state
         clearAllData();
     }
 
     private void clearAllData() {
         try {
-            // Clear parcels
             List<Parcel> parcels = parcelManager.getAllParcels();
             for (Parcel p : new ArrayList<>(parcels)) {
                 parcelManager.deleteParcel(p.getID());
             }
 
-            // Clear shipments
             List<Shipment> shipments = shipmentManager.getAllShipments();
             for (Shipment s : new ArrayList<>(shipments)) {
                 shipmentManager.removeShipmentByID(s.getID());
             }
         } catch (Exception e) {
-            // Ignore cleanup errors
         }
     }
 
