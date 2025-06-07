@@ -6,8 +6,8 @@
     "height" : 69.04
   },
   "weight" : 364.11,
-  "status" : "Registered",
-  "type" : "fashion"
+  "type" : "fashion",
+  "status" : "Unregistered"
 }, {
   "id" : 2,
   "dimension" : {
@@ -16,8 +16,8 @@
     "height" : 62.51
   },
   "weight" : 722.7,
-  "status" : "Registered",
-  "type" : "books"
+  "type" : "books",
+  "status" : "Unregistered"
 }, {
   "id" : 3,
   "dimension" : {
@@ -26,8 +26,8 @@
     "height" : 22.17
   },
   "weight" : 221.02,
-  "status" : "Registered",
-  "type" : "document"
+  "type" : "document",
+  "status" : "Unregistered"
 }, {
   "id" : 4,
   "dimension" : {
@@ -36,8 +36,8 @@
     "height" : 54.31
   },
   "weight" : 513.48,
-  "status" : "Registered",
-  "type" : "fashion"
+  "type" : "fashion",
+  "status" : "Registered"
 }, {
   "id" : 5,
   "dimension" : {
@@ -46,8 +46,8 @@
     "height" : 85.59
   },
   "weight" : 140.59,
-  "status" : "Registered",
-  "type" : "food"
+  "type" : "food",
+  "status" : "Registered"
 }, {
   "id" : 6,
   "dimension" : {
@@ -56,8 +56,8 @@
     "height" : 80.22
   },
   "weight" : 517.26,
-  "status" : "Registered",
-  "type" : "fashion"
+  "type" : "fashion",
+  "status" : "Registered"
 }, {
   "id" : 7,
   "dimension" : {
@@ -66,8 +66,8 @@
     "height" : 87.03
   },
   "weight" : 262.87,
-  "status" : "Registered",
-  "type" : "document"
+  "type" : "document",
+  "status" : "Registered"
 }, {
   "id" : 8,
   "dimension" : {
@@ -76,8 +76,8 @@
     "height" : 99.84
   },
   "weight" : 214.66,
-  "status" : "Registered",
-  "type" : "fashion"
+  "type" : "fashion",
+  "status" : "Registered"
 }, {
   "id" : 9,
   "dimension" : {
@@ -86,8 +86,8 @@
     "height" : 69.87
   },
   "weight" : 490.1,
-  "status" : "Registered",
-  "type" : "document"
+  "type" : "document",
+  "status" : "Registered"
 }, {
   "id" : 10,
   "dimension" : {
@@ -96,8 +96,8 @@
     "height" : 79.79
   },
   "weight" : 49.67,
-  "status" : "Registered",
-  "type" : "medicine"
+  "type" : "medicine",
+  "status" : "Registered"
 }, {
   "id" : 11,
   "dimension" : {
@@ -106,8 +106,8 @@
     "height" : 75.2
   },
   "weight" : 531.42,
-  "status" : "Registered",
-  "type" : "medicine"
+  "type" : "medicine",
+  "status" : "Registered"
 }, {
   "id" : 12,
   "dimension" : {
@@ -116,8 +116,8 @@
     "height" : 94.48
   },
   "weight" : 687.04,
-  "status" : "Registered",
-  "type" : "medicine"
+  "type" : "medicine",
+  "status" : "Registered"
 }, {
   "id" : 13,
   "dimension" : {
@@ -126,8 +126,8 @@
     "height" : 20.81
   },
   "weight" : 66.75,
-  "status" : "Registered",
-  "type" : "books"
+  "type" : "books",
+  "status" : "Registered"
 }, {
   "id" : 14,
   "dimension" : {
@@ -136,8 +136,8 @@
     "height" : 83.77
   },
   "weight" : 783.53,
-  "status" : "Registered",
-  "type" : "fashion"
+  "type" : "fashion",
+  "status" : "Registered"
 }, {
   "id" : 15,
   "dimension" : {
@@ -146,8 +146,8 @@
     "height" : 75.23
   },
   "weight" : 327.57,
-  "status" : "Registered",
-  "type" : "other"
+  "type" : "other",
+  "status" : "Registered"
 }, {
   "id" : 16,
   "dimension" : {
@@ -156,8 +156,8 @@
     "height" : 24.82
   },
   "weight" : 225.38,
-  "status" : "Registered",
-  "type" : "food"
+  "type" : "food",
+  "status" : "Registered"
 }, {
   "id" : 17,
   "dimension" : {
@@ -166,8 +166,8 @@
     "height" : 56.86
   },
   "weight" : 728.19,
-  "status" : "Registered",
-  "type" : "document"
+  "type" : "document",
+  "status" : "Registered"
 }, {
   "id" : 18,
   "dimension" : {
@@ -176,8 +176,8 @@
     "height" : 85.13
   },
   "weight" : 202.1,
-  "status" : "Registered",
-  "type" : "electronic"
+  "type" : "electronic",
+  "status" : "Unregistered"
 }, {
   "id" : 19,
   "dimension" : {
@@ -186,8 +186,8 @@
     "height" : 21.75
   },
   "weight" : 210.94,
-  "status" : "Registered",
-  "type" : "medicine"
+  "type" : "medicine",
+  "status" : "Unregistered"
 }, {
   "id" : 20,
   "dimension" : {
@@ -196,8 +196,8 @@
     "height" : 47.96
   },
   "weight" : 358.72,
-  "status" : "Registered",
-  "type" : "other"
+  "type" : "other",
+  "status" : "Unregistered"
 }, {
   "id" : 21,
   "dimension" : {
@@ -206,8 +206,8 @@
     "height" : 29.24
   },
   "weight" : 460.2,
-  "status" : "Registered",
-  "type" : "food"
+  "type" : "food",
+  "status" : "Unregistered"
 }, {
   "id" : 22,
   "dimension" : {
@@ -216,8 +216,8 @@
     "height" : 37.89
   },
   "weight" : 496.89,
-  "status" : "Registered",
-  "type" : "medicine"
+  "type" : "medicine",
+  "status" : "Registered"
 }, {
   "id" : 23,
   "dimension" : {
@@ -226,8 +226,8 @@
     "height" : 92.67
   },
   "weight" : 669.32,
-  "status" : "Registered",
-  "type" : "other"
+  "type" : "other",
+  "status" : "Registered"
 }, {
   "id" : 24,
   "dimension" : {
@@ -236,8 +236,8 @@
     "height" : 46.53
   },
   "weight" : 627.2,
-  "status" : "Registered",
-  "type" : "food"
+  "type" : "food",
+  "status" : "Registered"
 }, {
   "id" : 25,
   "dimension" : {
@@ -246,8 +246,8 @@
     "height" : 45.75
   },
   "weight" : 583.23,
-  "status" : "Registered",
-  "type" : "medicine"
+  "type" : "medicine",
+  "status" : "Registered"
 }, {
   "id" : 26,
   "dimension" : {
@@ -256,8 +256,8 @@
     "height" : 10.64
   },
   "weight" : 351.54,
-  "status" : "Registered",
-  "type" : "food"
+  "type" : "food",
+  "status" : "Registered"
 }, {
   "id" : 27,
   "dimension" : {
@@ -266,8 +266,8 @@
     "height" : 15.79
   },
   "weight" : 761.11,
-  "status" : "Registered",
-  "type" : "other"
+  "type" : "other",
+  "status" : "Registered"
 }, {
   "id" : 28,
   "dimension" : {
@@ -276,8 +276,8 @@
     "height" : 22.93
   },
   "weight" : 283.86,
-  "status" : "Registered",
-  "type" : "fashion"
+  "type" : "fashion",
+  "status" : "Registered"
 }, {
   "id" : 29,
   "dimension" : {
@@ -286,8 +286,8 @@
     "height" : 29.01
   },
   "weight" : 238.88,
-  "status" : "Registered",
-  "type" : "books"
+  "type" : "books",
+  "status" : "Registered"
 }, {
   "id" : 30,
   "dimension" : {
@@ -296,8 +296,8 @@
     "height" : 39.56
   },
   "weight" : 219.42,
-  "status" : "Registered",
-  "type" : "document"
+  "type" : "document",
+  "status" : "Registered"
 }, {
   "id" : 31,
   "dimension" : {
@@ -306,8 +306,8 @@
     "height" : 86.95
   },
   "weight" : 369.47,
-  "status" : "Registered",
-  "type" : "electronic"
+  "type" : "electronic",
+  "status" : "Registered"
 }, {
   "id" : 32,
   "dimension" : {
@@ -316,8 +316,8 @@
     "height" : 18.57
   },
   "weight" : 91.68,
-  "status" : "Registered",
-  "type" : "fashion"
+  "type" : "fashion",
+  "status" : "Registered"
 }, {
   "id" : 33,
   "dimension" : {
@@ -326,8 +326,8 @@
     "height" : 75.11
   },
   "weight" : 36.71,
-  "status" : "Registered",
-  "type" : "document"
+  "type" : "document",
+  "status" : "Registered"
 }, {
   "id" : 34,
   "dimension" : {
@@ -336,8 +336,8 @@
     "height" : 27.82
   },
   "weight" : 954.75,
-  "status" : "Registered",
-  "type" : "electronic"
+  "type" : "electronic",
+  "status" : "Registered"
 }, {
   "id" : 35,
   "dimension" : {
@@ -346,8 +346,8 @@
     "height" : 62.96
   },
   "weight" : 968.03,
-  "status" : "Registered",
-  "type" : "medicine"
+  "type" : "medicine",
+  "status" : "Registered"
 }, {
   "id" : 36,
   "dimension" : {
@@ -356,8 +356,8 @@
     "height" : 45.82
   },
   "weight" : 7.74,
-  "status" : "Registered",
-  "type" : "medicine"
+  "type" : "medicine",
+  "status" : "Registered"
 }, {
   "id" : 37,
   "dimension" : {
@@ -366,8 +366,8 @@
     "height" : 90.9
   },
   "weight" : 148.89,
-  "status" : "Registered",
-  "type" : "fashion"
+  "type" : "fashion",
+  "status" : "Registered"
 }, {
   "id" : 38,
   "dimension" : {
@@ -376,8 +376,8 @@
     "height" : 77.18
   },
   "weight" : 302.24,
-  "status" : "Registered",
-  "type" : "medicine"
+  "type" : "medicine",
+  "status" : "Registered"
 }, {
   "id" : 39,
   "dimension" : {
@@ -386,8 +386,8 @@
     "height" : 33.41
   },
   "weight" : 411.22,
-  "status" : "Registered",
-  "type" : "food"
+  "type" : "food",
+  "status" : "Registered"
 }, {
   "id" : 40,
   "dimension" : {
@@ -396,8 +396,8 @@
     "height" : 59.14
   },
   "weight" : 563.34,
-  "status" : "Registered",
-  "type" : "books"
+  "type" : "books",
+  "status" : "Registered"
 }, {
   "id" : 41,
   "dimension" : {
@@ -406,8 +406,8 @@
     "height" : 77.25
   },
   "weight" : 212.67,
-  "status" : "Registered",
-  "type" : "electronic"
+  "type" : "electronic",
+  "status" : "Unregistered"
 }, {
   "id" : 42,
   "dimension" : {
@@ -416,8 +416,8 @@
     "height" : 40.12
   },
   "weight" : 678.45,
-  "status" : "Unregistered",
-  "type" : "fashion"
+  "type" : "fashion",
+  "status" : "Unregistered"
 }, {
   "id" : 43,
   "dimension" : {
@@ -426,8 +426,8 @@
     "height" : 69.42
   },
   "weight" : 245.8,
-  "status" : "Unregistered",
-  "type" : "medicine"
+  "type" : "medicine",
+  "status" : "Unregistered"
 }, {
   "id" : 44,
   "dimension" : {
@@ -436,8 +436,8 @@
     "height" : 51.67
   },
   "weight" : 329.15,
-  "status" : "Unregistered",
-  "type" : "document"
+  "type" : "document",
+  "status" : "Unregistered"
 }, {
   "id" : 45,
   "dimension" : {
@@ -446,8 +446,8 @@
     "height" : 28.19
   },
   "weight" : 398.9,
-  "status" : "Unregistered",
-  "type" : "other"
+  "type" : "other",
+  "status" : "Unregistered"
 }, {
   "id" : 46,
   "dimension" : {
@@ -456,8 +456,8 @@
     "height" : 10.0
   },
   "weight" : 1500.0,
-  "status" : "Unregistered",
-  "type" : "Documents"
+  "type" : "Documents",
+  "status" : "Unregistered"
 }, {
   "id" : 47,
   "dimension" : {
@@ -466,6 +466,6 @@
     "height" : 10.0
   },
   "weight" : 1500.0,
-  "status" : "Unregistered",
-  "type" : "Documents"
+  "type" : "Documents",
+  "status" : "Unregistered"
 } ]

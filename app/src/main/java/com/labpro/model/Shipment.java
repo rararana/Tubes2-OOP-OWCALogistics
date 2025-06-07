@@ -72,19 +72,17 @@ public class Shipment implements Identifiable<Integer> {
     public Shipment(){}
 
     // constructor for system (new shipment)
-    public Shipment(String destination, String senderName, String senderTelp, String receiverName, String receiverTelp) {
+    protected Shipment(String destination, String senderName, String senderTelp, String receiverName, String receiverTelp) {
         this.destination = destination;
         this.senderName = senderName;
         this.senderTelp = senderTelp;
         this.receiverName = receiverName;
         this.receiverTelp = receiverTelp;
-        this.createDate = LocalDateTime.now(); // create date adalah waktu sekarang
-        this.updateDate = this.createDate; // update date = create date
+        this.createDate = LocalDateTime.now();
+        this.updateDate = LocalDateTime.now();
         this.logs = new HashMap<>();
         this.parcels = new ArrayList<>();
-        remainingStatus = new LinkedList<>(Arrays.asList(Status.values())); // copy enums of currStatus ke remaining currStatus
-        updateCurrStatus(); // otomatis add log waiting confirm
-        // idc default is null
+        // idc default is null??
     }
 
     public void setID(Integer newID) { this.id = newID; }
@@ -180,7 +178,24 @@ public class Shipment implements Identifiable<Integer> {
         setUpdateDate();
     }
 
-    public Map<Status, LocalDateTime> getLogs() { return this.logs; }
+    public Map<Status, LocalDateTime> getLogs() {
+        if (logs == null) {
+            logs = new HashMap<>();
+        }
+        logs.entrySet().removeIf(entry -> entry.getKey() == null || entry.getValue() == null);
+        return logs;
+    }
+
+    public void setLogs(Map<Status, LocalDateTime> logs) {
+        if (logs == null) {
+            this.logs = new HashMap<>();
+        } else {
+            this.logs = new HashMap<>();
+            logs.entrySet().stream()
+                    .filter(entry -> entry.getKey() != null && entry.getValue() != null)
+                    .forEach(entry -> this.logs.put(entry.getKey(), entry.getValue()));
+        }
+    }
 
     public void setUpdateDate() { this.updateDate = LocalDateTime.now(); }
 
