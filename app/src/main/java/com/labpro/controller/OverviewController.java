@@ -1,15 +1,31 @@
 package com.labpro.controller;
 
+import java.io.IOException;
+import java.net.URL;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.ResourceBundle;
+import java.util.stream.Collectors;
+
 import com.labpro.model.Courier;
 import com.labpro.model.Parcel;
 import com.labpro.model.Shipment;
-import com.labpro.plugin.*;
+import com.labpro.plugin.ParcelStatusAnalyticsPlugin;
+import com.labpro.plugin.ParcelTypeAnalyticsPlugin;
+import com.labpro.plugin.Plugin;
+import com.labpro.plugin.PluginLoader;
+import com.labpro.plugin.ShipmentStatusAnalyticsPlugin;
+import com.labpro.plugin.ShipmentTypeAnalyticsPlugin;
 import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
+
 import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
@@ -40,16 +56,6 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-
-import java.io.IOException;
-import java.net.URL;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.ResourceBundle;
-import java.util.stream.Collectors;
 
 public class OverviewController implements Initializable {
 
@@ -108,7 +114,7 @@ public class OverviewController implements Initializable {
     @FXML
     private HBox logoutMenuItem;
 
-    private Authentication auth = new Authentication();
+    private final Authentication auth = new Authentication();
     // Data properties
     private int totalShipments;
     private int totalCouriers;

@@ -47,6 +47,8 @@ import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
@@ -313,13 +315,51 @@ public class ShipmentController implements Initializable {
 
 
         actionsColumn.setCellFactory(param -> new TableCell<Shipment, Void>() {
-            private final Button viewBtn = new Button("👁");
-            private final Button editBtn = new Button("✏️");
-            private final Button deleteBtn = new Button("🗑");
+            private final Button viewBtn = new Button();
+            private final Button editBtn = new Button();
+            private final Button deleteBtn = new Button();
             private final HBox buttons = new HBox(5, viewBtn, editBtn, deleteBtn);
 
             {
                 buttons.setAlignment(Pos.CENTER);
+                try {
+                    Image viewIcon = new Image(getClass().getResourceAsStream("/icon/EyeIcon.png"));
+                    ImageView viewIconView = new ImageView(viewIcon);
+                    viewIconView.setFitWidth(20);
+                    viewIconView.setFitHeight(20);
+                    viewIconView.setPreserveRatio(true);
+                    viewBtn.setGraphic(viewIconView);
+                } catch (Exception e) {
+                    System.err.println("Error loading EyeIcon.png: " + e.getMessage());
+                    viewBtn.setText("👁");
+                }
+
+                // Untuk Edit Button
+                try {
+                    Image editIcon = new Image(getClass().getResourceAsStream("/icon/EditIcon.png"));
+                    ImageView editIconView = new ImageView(editIcon);
+                    editIconView.setFitWidth(20);
+                    editIconView.setFitHeight(20);
+                    editIconView.setPreserveRatio(true);
+                    editBtn.setGraphic(editIconView);
+                } catch (Exception e) {
+                    System.err.println("Error loading EditIcon.png: " + e.getMessage());
+                    editBtn.setText("✏️");
+                }
+
+                // Untuk Delete Button
+                try {
+                    Image deleteIcon = new Image(getClass().getResourceAsStream("/icon/DeleteIcon.png"));
+                    ImageView deleteIconView = new ImageView(deleteIcon);
+                    deleteIconView.setFitWidth(20);
+                    deleteIconView.setFitHeight(20);
+                    deleteIconView.setPreserveRatio(true);
+                    deleteBtn.setGraphic(deleteIconView);
+                } catch (Exception e) {
+                    System.err.println("Error loading DeleteIcon.png: " + e.getMessage());
+                    deleteBtn.setText("🗑"); // Fallback
+                }
+
                 viewBtn.setStyle("-fx-background-color: transparent; -fx-border-color: #ddd; -fx-border-radius: 4; -fx-min-width: 30; -fx-min-height: 25;");
                 editBtn.setStyle("-fx-background-color: transparent; -fx-border-color: #ddd; -fx-border-radius: 4; -fx-min-width: 30; -fx-min-height: 25;");
                 deleteBtn.setStyle("-fx-background-color: transparent; -fx-border-color: #ddd; -fx-border-radius: 4; -fx-min-width: 30; -fx-min-height: 25;");

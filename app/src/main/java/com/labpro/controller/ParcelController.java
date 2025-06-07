@@ -1,11 +1,18 @@
 package com.labpro.controller;
 
+import java.io.IOException;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.ResourceBundle;
+
 import com.labpro.enums.ParcelStatus;
 import com.labpro.model.Parcel;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.service.Authentication;
-import com.labpro.service.SessionManager;
 import com.labpro.service.RepositoryManager;
+import com.labpro.service.SessionManager;
 
 import javafx.animation.FadeTransition;
 import javafx.beans.property.SimpleStringProperty;
@@ -19,8 +26,21 @@ import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -28,13 +48,6 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 import javafx.util.Duration;
-
-import java.io.IOException;
-import java.net.URL;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.ResourceBundle;
 
 public class ParcelController implements Initializable {
 
@@ -162,15 +175,34 @@ public class ParcelController implements Initializable {
 
                     {
                         // Setup Edit button
-                        editBtn.setText("✏");
-                        editBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: #666; -fx-font-size: 16;");
+                        try {
+                            Image editIcon = new Image(getClass().getResourceAsStream("/icon/EditIcon.png"));
+                            ImageView editIconView = new ImageView(editIcon);
+                            editIconView.setFitWidth(20);
+                            editIconView.setFitHeight(20);
+                            editIconView.setPreserveRatio(true);
+                            editBtn.setGraphic(editIconView);
+                        } catch (Exception e) {
+                            System.err.println("Error loading EditIcon.png: " + e.getMessage());
+                            editBtn.setText("Edit");
+                        }                        editBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: #666; -fx-font-size: 16;");
                         editBtn.setOnAction(event -> {
                             Parcel parcel = getTableView().getItems().get(getIndex());
                             handleEditParcel(parcel);
                         });
 
                         // Setup Delete button
-                        deleteBtn.setText("🗑");
+                        try {
+                            Image deleteIcon = new Image(getClass().getResourceAsStream("/icon/DeleteIcon.png"));
+                            ImageView deleteIconView = new ImageView(deleteIcon);
+                            deleteIconView.setFitWidth(20);
+                            deleteIconView.setFitHeight(20);
+                            deleteIconView.setPreserveRatio(true);
+                            deleteBtn.setGraphic(deleteIconView); 
+                        } catch (Exception e) {
+                            System.err.println("Error loading DeleteIcon.png: " + e.getMessage());
+                            deleteBtn.setText("Delete"); 
+                        }                         
                         deleteBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: #666; -fx-font-size: 16;");
                         deleteBtn.setOnAction(event -> {
                             Parcel parcel = getTableView().getItems().get(getIndex());

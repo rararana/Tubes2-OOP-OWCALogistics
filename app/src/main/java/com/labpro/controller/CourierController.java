@@ -16,9 +16,9 @@ import com.labpro.plugin.PluginLoader;
 import com.labpro.plugin.ReportCourierPlugin;
 import com.labpro.repository.CourierRepository;
 import com.labpro.service.Authentication;
+import com.labpro.service.CourierManager;
 import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
-import com.labpro.service.CourierManager;
 
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
@@ -273,7 +273,17 @@ public class CourierController implements Initializable {
 
                     {
                         // Setup Edit button
-                        editBtn.setText("✏");
+                        try {
+                            Image editIcon = new Image(getClass().getResourceAsStream("/icon/EditIcon.png"));
+                            ImageView editIconView = new ImageView(editIcon);
+                            editIconView.setFitWidth(20);
+                            editIconView.setFitHeight(20);
+                            editIconView.setPreserveRatio(true);
+                            editBtn.setGraphic(editIconView);
+                        } catch (Exception e) {
+                            System.err.println("Error loading EditIcon.png: " + e.getMessage());
+                            editBtn.setText("Edit");
+                        }
                         editBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: #666; -fx-font-size: 16;");
                         editBtn.setOnAction(event -> {
                             Courier courier = getTableView().getItems().get(getIndex());
@@ -281,7 +291,17 @@ public class CourierController implements Initializable {
                         });
 
                         // Setup Delete button
-                        deleteBtn.setText("🗑");
+                        try {
+                            Image deleteIcon = new Image(getClass().getResourceAsStream("/icon/DeleteIcon.png"));
+                            ImageView deleteIconView = new ImageView(deleteIcon);
+                            deleteIconView.setFitWidth(20);
+                            deleteIconView.setFitHeight(20);
+                            deleteIconView.setPreserveRatio(true);
+                            deleteBtn.setGraphic(deleteIconView); 
+                        } catch (Exception e) {
+                            System.err.println("Error loading DeleteIcon.png: " + e.getMessage());
+                            deleteBtn.setText("Delete"); 
+                        }                        
                         deleteBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: #666; -fx-font-size: 16;");
                         deleteBtn.setOnAction(event -> {
                             Courier courier = getTableView().getItems().get(getIndex());

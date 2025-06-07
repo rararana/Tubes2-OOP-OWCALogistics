@@ -59,14 +59,14 @@ public class DashboardController implements Initializable {
     @FXML private HBox profileMenuItem;
     @FXML private HBox logoutMenuItem;
 
-    private Authentication auth = new Authentication();
+    private final Authentication auth = new Authentication();
     private ShipmentManager shipmentMgr = new ShipmentManager();
     private ObservableList<ShipmentSummary> ShipmentList;
-    private CourierDashboard dashboard = new CourierDashboard(SessionManager.getInstance().getCurrentUser().getCourier().getID());
+    private final CourierDashboard dashboard = new CourierDashboard(SessionManager.getInstance().getCurrentUser().getCourier().getID());
     private int currentPage = 1;
     private int totalPages = 2;
     private int itemsPerPage = 8;
-    private Courier currentCourier = SessionManager.getInstance().getCurrentUser().getCourier();
+    private final Courier currentCourier = SessionManager.getInstance().getCurrentUser().getCourier();
 
 
     @Override

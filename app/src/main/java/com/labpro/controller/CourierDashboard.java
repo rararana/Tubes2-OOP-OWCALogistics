@@ -19,7 +19,7 @@ import javafx.collections.ObservableList;
 public class CourierDashboard implements Dashboard{
     private final ParcelManager parcelMgr = new ParcelManager();
     private final ShipmentManager shipmentMgr = new ShipmentManager();
-    private int courierId;
+    private final int courierId;
 
     public CourierDashboard(int cid){
         this.courierId = cid;
