@@ -2,16 +2,27 @@ package com.labpro.service;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
+import com.labpro.enums.ParcelStatus;
 import com.labpro.model.Courier;
+import com.labpro.model.Parcel;
+import com.labpro.model.Shipment;
 import com.labpro.repository.CourierRepository;
+import com.labpro.repository.ParcelRepository;
+import com.labpro.repository.ShipmentRepository;
 
 public class CourierManager {
     private final CourierRepository courierRepo;
+    private final ParcelRepository parcelRepo;
+    private final ShipmentRepository shipmentRepo;
 
     public CourierManager() {
         this.courierRepo = RepositoryManager.getInstance().getCourierRepository();
+        this.parcelRepo = RepositoryManager.getInstance().getParcelRepository();
+        this.shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
     }
 
     public boolean createCourier(Courier courier) throws IOException {
@@ -21,7 +32,6 @@ public class CourierManager {
         return true;
     }
 
-    // get all couriers (bisa include deleted or not)
     public List<Courier> getAllCouriers(boolean includeDeleted) throws IOException {
         List<Courier> all = courierRepo.findAll();
         return includeDeleted ? all : all.stream()
@@ -33,7 +43,7 @@ public class CourierManager {
         Courier c = new Courier();
         try {
             c = courierRepo.findByID(id);
-        } catch (Exception e) {
+        } catch (IOException e) {
             System.err.println(e.getMessage());
         }
         return c;
@@ -53,21 +63,49 @@ public class CourierManager {
     }
 
     public boolean softDeleteCourier(int id) throws IOException {
-        List<Courier> all = courierRepo.findAll();
-        for (Courier c : all) {
+        List<Courier> allCouriers = courierRepo.findAll();
+        Courier courierToDelete = null;
+
+        for (Courier c : allCouriers) {
             if (c.getID() == id) {
-                c.setDeleted(true);
-                courierRepo.saveAll(all);
-                return true;
+                courierToDelete = c;
+                break;
             }
+        }
+
+        if (courierToDelete != null) {
+            courierToDelete.setDeleted(true);
+            courierRepo.saveAll(allCouriers);
+
+            List<Parcel> allParcels = parcelRepo.findAll();
+            List<Shipment> allShipments = shipmentRepo.findAll();
+
+            for (Shipment s : allShipments) {
+                if (s.getIdc() == id) {
+                    if (s.getCurrStatus() != null && !"Arrived".equals(s.getCurrStatus().getString())) {
+                        List<Integer> parcelIDsInShipment = s.getParcels();
+                        for (Integer parcelId : parcelIDsInShipment) {
+                            Optional<Parcel> foundParcel = allParcels.stream()
+                                    .filter(p -> Objects.equals(p.getID(), parcelId))
+                                    .findFirst();
+
+                            if (foundParcel.isPresent()) {
+                                Parcel parcel = foundParcel.get();
+                                parcel.setStatus(ParcelStatus.Unregistered);
+                            }
+                        }
+                    }
+                }
+            }
+            parcelRepo.saveAll(allParcels);
+            return true;
         }
         return false;
     }
 
     private boolean isValidCourier(Courier courier) {
         if (courier.getCourierName() == null || courier.getCourierName().length() < 3) return false;
-        if (courier.getGender() == null) return false;
-        return true;
+        return courier.getGender() != null;
     }
 
     public void printAllCouriers(boolean includeDeleted) throws IOException {
