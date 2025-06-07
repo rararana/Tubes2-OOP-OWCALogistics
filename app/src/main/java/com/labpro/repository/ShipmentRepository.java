@@ -22,6 +22,5 @@ public class ShipmentRepository extends Repository<Shipment, Integer> {
         item.setReceiptNumber(newReceiptNumber);
         item.setID(newID);
         super.addItem(item);
-        super.addItem(item);
     }
 }

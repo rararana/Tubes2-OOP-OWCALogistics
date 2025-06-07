@@ -25,12 +25,15 @@ public class CourierManager {
         return true;
     }
 
-    // get all couriers (bisa include deleted or not)
     public List<Courier> getAllCouriers(boolean includeDeleted) throws IOException {
         List<Courier> all = courierRepo.findAll();
-        return includeDeleted ? all : all.stream()
-                .filter(c -> !c.getDeleted())
-                .collect(Collectors.toList());
+        if (includeDeleted) {
+            return all;
+        } else {
+            return all.stream()
+                    .filter(c -> !c.getDeleted())
+                    .collect(Collectors.toList());
+        }
     }
 
     public Courier getCourierByID(int id) {
@@ -45,42 +48,69 @@ public class CourierManager {
     public boolean updateCourier(Courier courier) throws IOException {
         if (!isValidCourier(courier)) return false;
 
-        // Fix: Use proper update method instead of manual list manipulation
         try {
+            Courier existingCourier = courierRepo.findByID(courier.getID());
+            if (existingCourier == null) {
+                return false;
+            }
+
             courierRepo.update(courier);
             return true;
         } catch (Exception e) {
-            // Fallback to manual update if update method doesn't exist
+            // Fallback to manual update
             List<Courier> all = courierRepo.findAll();
+            boolean found = false;
+
             for (int i = 0; i < all.size(); i++) {
                 if (all.get(i).getID().equals(courier.getID())) {
                     all.set(i, courier);
-                    courierRepo.saveAll(all);
-                    return true;
+                    found = true;
+                    break;
                 }
             }
-            return false;
+
+            if (found) {
+                courierRepo.saveAll(all);
+                return true;
+            } else {
+                return false;
+            }
         }
     }
 
     public boolean softDeleteCourier(int id) throws IOException {
+        System.out.println("DEBUG: Attempting to soft delete courier ID: " + id);
+
         try {
             Courier courier = courierRepo.findByID(id);
             if (courier != null) {
+                System.out.println("DEBUG: Found courier, current deleted status: " + courier.getDeleted());
                 courier.setDeleted(true);
-                courierRepo.update(courier);
-                return true;
+                System.out.println("DEBUG: Set deleted to true, new status: " + courier.getDeleted());
+
+                try {
+                    courierRepo.update(courier);
+                    System.out.println("DEBUG: Successfully updated courier via update() method");
+                    return true;
+                } catch (Exception updateException) {
+                    System.out.println("DEBUG: update() failed, trying manual update: " + updateException.getMessage());
+                    // Fallback to manual update
+                    List<Courier> all = courierRepo.findAll();
+                    for (int i = 0; i < all.size(); i++) {
+                        if (all.get(i).getID() == id) {
+                            all.get(i).setDeleted(true);
+                            courierRepo.saveAll(all);
+                            System.out.println("DEBUG: Manual update successful");
+                            return true;
+                        }
+                    }
+                }
+            } else {
+                System.out.println("DEBUG: Courier with ID " + id + " not found");
             }
         } catch (Exception e) {
-            // Fallback to manual update
-            List<Courier> all = courierRepo.findAll();
-            for (Courier c : all) {
-                if (c.getID() == id) {
-                    c.setDeleted(true);
-                    courierRepo.saveAll(all);
-                    return true;
-                }
-            }
+            System.out.println("DEBUG: Exception in softDeleteCourier: " + e.getMessage());
+            e.printStackTrace();
         }
         return false;
     }
