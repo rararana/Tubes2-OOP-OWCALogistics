@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.labpro.base.UpdateParcelException;
-import com.labpro.enums.ParcelStatus;
 import com.labpro.model.Parcel;
 import com.labpro.model.Shipment;
 import com.labpro.repository.ParcelRepository;
@@ -16,11 +15,10 @@ public class ParcelManager {
     private final ShipmentRepository shipmentRepo;
 
     public ParcelManager() {
-        this.parcelRepo = RepositoryManager.getInstance().getParcelRepository();
-        this.shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
+        this(RepositoryManager.getInstance().getParcelRepository(),
+                RepositoryManager.getInstance().getShipmentRepository());
     }
 
-    // Add constructor for testing
     public ParcelManager(ParcelRepository parcelRepository, ShipmentRepository shipmentRepository) {
         this.parcelRepo = parcelRepository;
         this.shipmentRepo = shipmentRepository;
@@ -44,20 +42,8 @@ public class ParcelManager {
         }
     }
 
-    // Fix: Return String instead of boolean to match test expectations
     public boolean addParcel(Parcel parcel) {
         if (parcel == null) return false;
-
-        try {
-            parcelRepo.addItem(parcel);
-            return true;
-        } catch (IOException e) {
-            return false;
-        }
-    }
-
-    // Keep boolean version for backward compatibility
-    public boolean addParcelBoolean(Parcel parcel) {
         try {
             parcelRepo.addItem(parcel);
             return true;
@@ -69,21 +55,18 @@ public class ParcelManager {
     public boolean updateParcel(Parcel parcel) throws UpdateParcelException {
         if (parcel == null) return false;
 
-        try {
-            if (isParcelRegisteredToShipment(parcel.getID())) {
-                throw new UpdateParcelException();
-            }
+        if (isParcelRegisteredToShipment(parcel.getID())) {
+            throw new UpdateParcelException();
+        }
 
+        try {
             parcelRepo.update(parcel);
             return true;
-        } catch (UpdateParcelException e) {
-            throw e;
         } catch (IOException e) {
             return false;
         }
     }
 
-    // Helper method to check if parcel is registered to any shipment
     private boolean isParcelRegisteredToShipment(Integer parcelId) {
         try {
             List<Shipment> shipments = shipmentRepo.findAll();
@@ -100,7 +83,6 @@ public class ParcelManager {
 
     public boolean deleteParcel(Integer id) {
         if (id == null) return false;
-
         try {
             parcelRepo.delete(id);
             return true;
@@ -111,17 +93,21 @@ public class ParcelManager {
 
     public String getParcelStatus(Parcel parcel) {
         if (parcel == null) return "Unregistered";
+
         try {
             List<Shipment> shipments = shipmentRepo.findAll();
             for (Shipment shipment : shipments) {
                 if (shipment.getParcels() != null && shipment.getParcels().contains(parcel.getID())) {
-                    return shipment.getCurrStatus() != null ? shipment.getCurrStatus().toString() : "Unknown";
+                    return shipment.getCurrStatus() != null
+                            ? shipment.getCurrStatus().toString()
+                            : "Unknown";
                 }
             }
         } catch (IOException e) {
             return "Unregistered";
         }
-        return "Registered";
+
+        return "Unregistered";
     }
 
     public void printParcel(Parcel p) {
@@ -130,21 +116,19 @@ public class ParcelManager {
             return;
         }
 
-        String dimInfo = "";
-        if (p.getDimension() != null && !p.getDimension().isEmpty()) {
-            dimInfo = p.getDimension().entrySet().stream()
-                    .map(entry -> entry.getKey() + "=" + entry.getValue())
-                    .reduce((a, b) -> a + ", " + b)
-                    .orElse("No dimensions");
-        } else {
-            dimInfo = "No dimensions";
-        }
+        String dimInfo = (p.getDimension() != null && !p.getDimension().isEmpty())
+                ? p.getDimension().entrySet().stream()
+                .map(entry -> entry.getKey() + "=" + entry.getValue())
+                .reduce((a, b) -> a + ", " + b)
+                .orElse("No dimensions")
+                : "No dimensions";
 
         String status = getParcelStatus(p);
 
-        System.out.println(String.format(
-                "Parcel ID: %d, Type: %s, Dimensions: {%s}, Weight: %.2f g, Status: %s",
-                p.getID(), p.getType(), dimInfo, p.getWeight(), status));
+        System.out.printf(
+                "Parcel ID: %d, Type: %s, Dimensions: {%s}, Weight: %.2f g, Status: %s%n",
+                p.getID(), p.getType(), dimInfo, p.getWeight(), status
+        );
     }
 
     public void printAllParcels() {
@@ -153,6 +137,7 @@ public class ParcelManager {
             System.out.println("No parcels found.");
             return;
         }
+
         for (Parcel p : parcels) {
             printParcel(p);
         }
@@ -176,16 +161,13 @@ public class ParcelManager {
 
     public List<Parcel> getParcelsbyIdList(List<Integer> idList) {
         List<Parcel> parcels = new ArrayList<>();
-        if (idList == null || idList.isEmpty()) {
-            return parcels;
+        if (idList == null || idList.isEmpty()) return parcels;
+
+        for (Integer id : idList) {
+            Parcel p = getParcelById(id);
+            if (p != null) parcels.add(p);
         }
 
-        List<Parcel> allParcels = getAllParcels();
-        for (Parcel parcel : allParcels) {
-            if (parcel != null && idList.contains(parcel.getID())) {
-                parcels.add(parcel);
-            }
-        }
         return parcels;
     }
 }

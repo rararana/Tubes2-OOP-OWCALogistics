@@ -236,88 +236,31 @@ public class ParcelManagerTest {
     }
 
     @Test
-    void testGetParcelStatusAfterShipmentStatusUpdateDebug() throws IOException {
-        System.out.println("=== DEBUG: Starting parcel status test ===");
+    void testGetParcelStatusAfterShipmentStatusUpdate() throws IOException {
+        System.out.println("=== DEBUG: Starting parcel registration status test ===");
 
+        // 1. Buat parcel
         Parcel parcel = new Parcel(10.0, 5.0, 3.0, 500.0, "Document");
         parcelManager.addParcel(parcel);
         System.out.println("Created parcel with ID: " + parcel.getID());
 
-        DomesticShipment shipment = new DomesticShipment("Surabaya", "Sender", "081111111111", "Receiver", "082222222222");
+        // 2. Cek status parcel sebelum shipment (harusnya "Unregistered")
+        String statusBeforeRegistration = parcelManager.getParcelStatus(parcel);
+        System.out.println("Parcel status BEFORE shipment registration: " + statusBeforeRegistration);
+        assertEquals("Unregistered", statusBeforeRegistration, "Parcel should initially be unregistered");
+
+        // 3. Buat shipment dan assign parcel
+        DomesticShipment shipment = new DomesticShipment(
+                "Surabaya", "Sender", "081111111111", "Receiver", "082222222222"
+        );
         shipmentManager.addShipment(shipment);
-        System.out.println("Created shipment with ID: " + shipment.getID());
-        System.out.println("Initial shipment status: " + shipment.getCurrStatus());
+        shipmentManager.addParcelToShipment(shipment.getID(), parcel.getID());
 
-        // Add parcel to shipment
-        boolean addedToShipment = shipmentManager.addParcelToShipment(shipment.getID(), parcel.getID());
-        System.out.println("Added parcel to shipment: " + addedToShipment);
-
-        // Check status before update
-        String statusBefore = parcelManager.getParcelStatus(parcel);
-        System.out.println("Parcel status before shipment update: " + statusBefore);
-
-        // Check what shipments exist before update
-        List<Shipment> shipmentsBefore = shipmentManager.getAllShipments();
-        System.out.println("Shipments before update: " + shipmentsBefore.size());
-        for (Shipment s : shipmentsBefore) {
-            System.out.println("  - Shipment ID: " + s.getID() + ", Status: " + s.getCurrStatus() + ", Parcels: " + s.getParcels());
-        }
-
-        // Update shipment status
-        System.out.println("Updating shipment status...");
-        shipment.updateCurrStatus(); // Should move to next status
-        System.out.println("New shipment status after updateCurrStatus(): " + shipment.getCurrStatus());
-
-        boolean updateResult = shipmentManager.updateShipment(shipment);
-        System.out.println("Shipment update result: " + updateResult);
-
-        // Check what shipments exist after update
-        List<Shipment> shipmentsAfter = shipmentManager.getAllShipments();
-        System.out.println("Shipments after update: " + shipmentsAfter.size());
-        for (Shipment s : shipmentsAfter) {
-            System.out.println("  - Shipment ID: " + s.getID() + ", Status: " + s.getCurrStatus() + ", Parcels: " + s.getParcels());
-        }
-
-        // Get parcel status after update
-        String statusAfter = parcelManager.getParcelStatus(parcel);
-        System.out.println("Parcel status after shipment update: " + statusAfter);
-
-        // Detailed debugging of getParcelStatus method
-        System.out.println("=== Debugging getParcelStatus method ===");
-
-        // Add multiple parcels
-        Parcel parcel1 = new Parcel(10.0, 5.0, 3.0, 500.0, "Document");
-        Parcel parcel2 = new Parcel(20.0, 15.0, 10.0, 1500.0, "Package");
-        Parcel parcel3 = new Parcel(30.0, 25.0, 20.0, 3000.0, "Large Package");
-
-        parcelManager.addParcel(parcel1);
-        parcelManager.addParcel(parcel2);
-        parcelManager.addParcel(parcel3);
-
-        // Verify all added
-        assertEquals(3, parcelManager.getAllParcels().size(), "Should have 3 parcels after adding");
-
-        // Update one (ensure it's not registered to a shipment)
-        try {
-            parcel2.setWeight(1800.0);
-            parcel2.setType("Updated Package");
-            assertTrue(parcelManager.updateParcel(parcel2), "Update should succeed for unregistered parcel");
-        } catch (UpdateParcelException e) {
-            fail("Update should not throw exception for unregistered parcel");
-        }
-
-        // Delete one
-        assertTrue(parcelManager.deleteParcel(parcel3.getID()), "Delete should succeed");
-
-        // Verify final state
-        assertEquals(2, parcelManager.getAllParcels().size(), "Should have 2 parcels after deletion");
-
-        Parcel updated = parcelManager.getParcelById(parcel2.getID());
-        assertNotNull(updated, "Updated parcel should still exist");
-        assertEquals(1800.0, updated.getWeight());
-        assertEquals("Updated Package", updated.getType());
-
-        assertNull(parcelManager.getParcelById(parcel3.getID()), "Deleted parcel should not exist");
+        // 4. Cek status parcel setelah dimasukkan ke shipment
+        String statusAfterRegistration = parcelManager.getParcelStatus(parcel);
+        System.out.println("Parcel status AFTER shipment registration: " + statusAfterRegistration);
+        assertEquals(shipment.getCurrStatus().toString(), statusAfterRegistration,
+                "Parcel status should match shipment status after registration");
     }
 
     @Test

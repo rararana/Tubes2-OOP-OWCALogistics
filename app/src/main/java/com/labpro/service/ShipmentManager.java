@@ -31,8 +31,7 @@ public class ShipmentManager {
     public boolean removeShipmentByID(int id) throws IOException {
         Shipment shipment = repository.findByID(id);
         if (shipment != null) {
-            repository.delete(id);
-            return true;
+            return repository.delete(id);
         }
         return false;
     }
