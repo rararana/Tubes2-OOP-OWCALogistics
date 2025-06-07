@@ -114,9 +114,20 @@ public class Shipment implements Identifiable<Integer> {
     public void setCurrStatus(Status newStatus) { this.currStatus = newStatus; }
     // set currStatus gabisa rewind/balik -- masi ditanya di QnA apkh mode kurir ja atau admin jga
     public void updateCurrStatus() {
-        this.currStatus = remainingStatus.poll();
-        logs.put(currStatus, LocalDateTime.now());
+        while (!remainingStatus.isEmpty() && remainingStatus.peek() != this.currStatus){
+            remainingStatus.poll();
+        }
+        remainingStatus.poll();
+        logs.put(this.currStatus, LocalDateTime.now());
         setUpdateDate();
+    }
+
+    public boolean canUpdateStatus (Status newStatus){
+        if (remainingStatus.contains(newStatus)){
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public Queue<Status> getRemainingStatus() { return this.remainingStatus; }

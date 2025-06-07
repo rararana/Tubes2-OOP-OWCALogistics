@@ -156,9 +156,14 @@ public class DashboardController implements Initializable {
                     ShipmentSummary data = getTableView().getItems().get(getIndex());
                     data.setEditing(false);
                     Shipment editedShipment = shipmentMgr.getShipmentByID(data.getId());
-                    editedShipment.setCurrStatus(data.getStatus());
-                    editedShipment.setUpdateDate(); 
-                    shipmentMgr.updateShipment(editedShipment);
+                    if (editedShipment.canUpdateStatus(data.getStatus())){
+                        editedShipment.setCurrStatus(data.getStatus());
+                        editedShipment.updateCurrStatus();
+                        editedShipment.setUpdateDate(); 
+                        shipmentMgr.updateShipment(editedShipment);
+                    } else{
+                        showError("Update shipment failed", "Cannot revert to a previous status.");
+                    }
 
                     updateActionButtons();
                     getTableView().refresh();
