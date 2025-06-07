@@ -28,7 +28,8 @@ public class CourierRepositoryTest {
         Path jsonFile = dataDir.resolve("courier.json");
         Files.write(jsonFile, "[]".getBytes());
 
-        repository = new CourierRepository(jsonFile.toString());
+        // Updated constructor - (filepath, isJson)
+        repository = new CourierRepository(jsonFile.toString(), true);
     }
 
     @Test
@@ -131,5 +132,26 @@ public class CourierRepositoryTest {
 
         List<Courier> all = repository.findAll();
         assertEquals(5, all.size());
+    }
+
+    // Test XML format as well
+    @Test
+    void testXMLFormat() throws IOException {
+        Path dataDir = tempDir.resolve("data_xml");
+        Files.createDirectories(dataDir);
+
+        Path xmlFile = dataDir.resolve("courier.xml");
+        Files.write(xmlFile, "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ArrayList/>".getBytes());
+
+        CourierRepository xmlRepository = new CourierRepository(xmlFile.toString(), false);
+
+        Courier courier = new Courier("XML Test", Gender.Man, "xml.jpg", LocalDate.of(1990, 1, 1));
+        xmlRepository.addItem(courier);
+
+        assertNotNull(courier.getID());
+        
+        Courier found = xmlRepository.findByID(courier.getID());
+        assertNotNull(found);
+        assertEquals("XML Test", found.getCourierName());
     }
 }

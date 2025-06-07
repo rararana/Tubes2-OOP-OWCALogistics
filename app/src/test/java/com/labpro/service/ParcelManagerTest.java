@@ -30,11 +30,9 @@ public class ParcelManagerTest {
 
     @BeforeEach
     void setUp() throws IOException {
-        // Create the data directory structure
         Path dataDir = tempDir.resolve("data");
         Files.createDirectories(dataDir);
 
-        // Create the JSON files with full paths
         Path parcelJsonPath = dataDir.resolve("parcel.json");
         Path shipmentJsonPath = dataDir.resolve("shipment.json");
         Path courierJsonPath = dataDir.resolve("courier.json");
@@ -43,14 +41,15 @@ public class ParcelManagerTest {
         Files.write(shipmentJsonPath, "[]".getBytes());
         Files.write(courierJsonPath, "[]".getBytes());
 
-        parcelRepository = new ParcelRepository(parcelJsonPath.toString());
-        shipmentRepository = new ShipmentRepository(shipmentJsonPath.toString());
+        parcelRepository = new ParcelRepository(parcelJsonPath.toString(), true);
+        shipmentRepository = new ShipmentRepository(shipmentJsonPath.toString(), true);
 
         parcelManager = new ParcelManager(parcelRepository, shipmentRepository);
         shipmentManager = new ShipmentManager(shipmentRepository);
 
         clearAllData();
     }
+
 
     private void clearAllData() {
         try {

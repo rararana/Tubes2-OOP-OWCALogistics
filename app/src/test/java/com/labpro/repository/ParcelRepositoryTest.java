@@ -27,7 +27,8 @@ public class ParcelRepositoryTest {
         Path jsonFile = dataDir.resolve("parcel.json");
         Files.write(jsonFile, "[]".getBytes());
 
-        repository = new ParcelRepository(jsonFile.toString());
+        // Updated constructor - (filepath, isJson)
+        repository = new ParcelRepository(jsonFile.toString(), true);
     }
 
     @Test
@@ -166,5 +167,26 @@ public class ParcelRepositoryTest {
 
         assertEquals(10, repository.getLastID().intValue());
         assertEquals(10, repository.findAll().size());
+    }
+
+    // Test XML format as well
+    @Test
+    void testXMLFormat() throws IOException {
+        Path dataDir = tempDir.resolve("data_xml");
+        Files.createDirectories(dataDir);
+
+        Path xmlFile = dataDir.resolve("parcel.xml");
+        Files.write(xmlFile, "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ArrayList/>".getBytes());
+
+        ParcelRepository xmlRepository = new ParcelRepository(xmlFile.toString(), false);
+
+        Parcel parcel = new Parcel(10.0, 5.0, 3.0, 500.0, "XML Test");
+        xmlRepository.addItem(parcel);
+
+        assertNotNull(parcel.getID());
+        
+        Parcel found = xmlRepository.findByID(parcel.getID());
+        assertNotNull(found);
+        assertEquals("XML Test", found.getType());
     }
 }

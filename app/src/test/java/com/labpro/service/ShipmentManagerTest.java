@@ -29,7 +29,7 @@ public class ShipmentManagerTest {
         Path jsonFile = dataDir.resolve("shipment.json");
         Files.write(jsonFile, "[]".getBytes());
 
-        repository = new ShipmentRepository(jsonFile.toString());
+        repository = new ShipmentRepository(jsonFile.toString(), true);
         shipmentManager = new ShipmentManager(repository);
     }
 

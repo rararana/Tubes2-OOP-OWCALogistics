@@ -1,18 +1,22 @@
 package com.labpro.repository;
 
-import com.labpro.model.DomesticShipment;
-import com.labpro.model.InternationalShipment;
-import com.labpro.model.CustomsInfo;
-import com.labpro.model.Shipment;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import com.labpro.model.CustomsInfo;
+import com.labpro.model.DomesticShipment;
+import com.labpro.model.InternationalShipment;
+import com.labpro.model.Shipment;
 
 public class ShipmentRepositoryTest {
 
@@ -29,7 +33,8 @@ public class ShipmentRepositoryTest {
         Path jsonFile = dataDir.resolve("shipment.json");
         Files.write(jsonFile, "[]".getBytes());
 
-        repository = new ShipmentRepository(jsonFile.toString());
+        // Updated constructor - (filepath, isJson)
+        repository = new ShipmentRepository(jsonFile.toString(), true);
     }
 
     @Test
@@ -150,5 +155,27 @@ public class ShipmentRepositoryTest {
     void testFindByIDNotFound() throws IOException {
         Shipment found = repository.findByID(999);
         assertNull(found);
+    }
+
+    // Test XML format as well
+    @Test
+    void testXMLFormat() throws IOException {
+        Path dataDir = tempDir.resolve("data_xml");
+        Files.createDirectories(dataDir);
+
+        Path xmlFile = dataDir.resolve("shipment.xml");
+        Files.write(xmlFile, "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ArrayList/>".getBytes());
+
+        ShipmentRepository xmlRepository = new ShipmentRepository(xmlFile.toString(), false);
+
+        DomesticShipment shipment = new DomesticShipment("XML Test", "Sender", "081111111111", "Receiver", "082222222222");
+        xmlRepository.addItem(shipment);
+
+        assertNotNull(shipment.getID());
+        assertTrue(shipment.getReceiptNumber().startsWith("LM"));
+        
+        Shipment found = xmlRepository.findByID(shipment.getID());
+        assertNotNull(found);
+        assertEquals("XML Test", found.getDestination());
     }
 }

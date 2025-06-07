@@ -23,21 +23,14 @@ class CourierManagerTest {
         tempFile = Files.createTempFile("courier", ".json");
         Files.write(tempFile, "[]".getBytes());
 
-        // Create repository with temp file
-        courierRepository = new CourierRepository(tempFile.toString());
+        // Updated constructor - (filepath, isJson)
+        courierRepository = new CourierRepository(tempFile.toString(), true);
         courierManager = new CourierManager(courierRepository);
 
         // Ensure clean state
         List<Courier> all = courierRepository.findAll();
         for (Courier c : all) {
             courierRepository.delete(c.getID());
-        }
-    }
-
-    @AfterEach
-    void tearDown() throws IOException {
-        if (tempFile != null && Files.exists(tempFile)) {
-            Files.delete(tempFile);
         }
     }
 
