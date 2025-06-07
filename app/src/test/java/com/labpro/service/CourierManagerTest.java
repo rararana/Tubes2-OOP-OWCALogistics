@@ -19,15 +19,12 @@ class CourierManagerTest {
 
     @BeforeEach
     void setUp() throws IOException {
-        // Create temporary file for each test
         tempFile = Files.createTempFile("courier", ".json");
         Files.write(tempFile, "[]".getBytes());
 
-        // Updated constructor - (filepath, isJson)
         courierRepository = new CourierRepository(tempFile.toString(), true);
         courierManager = new CourierManager(courierRepository);
 
-        // Ensure clean state
         List<Courier> all = courierRepository.findAll();
         for (Courier c : all) {
             courierRepository.delete(c.getID());
@@ -45,7 +42,6 @@ class CourierManagerTest {
 
         assertTrue(result, "Creating valid courier should return true");
 
-        // Verify it was actually saved
         Courier saved = courierManager.getCourierByID(1);
         assertNotNull(saved);
         assertEquals("John Doe", saved.getCourierName());

@@ -92,8 +92,6 @@ public class CourierManager {
     }
 
     public boolean softDeleteCourier(int id) throws IOException {
-        System.out.println("DEBUG: Attempting to soft delete courier ID: " + id);
-
         try {
             Courier courier = courierRepo.findByID(id);
             if (courier != null) {
