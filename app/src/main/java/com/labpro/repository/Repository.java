@@ -26,10 +26,16 @@ public class Repository<T extends Identifiable<ID>, ID> {
     }
 
     public void addItem(T item) throws IOException {
-        assert item != null : "File path must not be null";
-        ObservableList<T> data = dataStore.readListXml(type);
-        data.add(item);
-        dataStore.writeListXml(data);
+        assert item != null : "Item must not be null";
+        if (isJson) {
+            ObservableList<T> data = dataStore.readList(type);
+            data.add(item);
+            dataStore.writeList(data);
+        } else {
+            ObservableList<T> data = dataStore.readListXml(type);
+            data.add(item);
+            dataStore.writeListXml(data);
+        }
     }
 
     public void update(T item) throws IOException {
@@ -83,13 +89,13 @@ public class Repository<T extends Identifiable<ID>, ID> {
     public boolean delete(ID id) throws IOException {
         assert id != null : "Id must not be null";
         if (isJson){
-            List<T> data = dataStore.readListXml(type);
+            List<T> data = dataStore.readList(type);  // Fixed: use readList for JSON
             List<T> updated = data.stream()
                     .filter(item -> !item.getID().equals(id))
                     .collect(Collectors.toList());
             boolean deleted = updated.size() != data.size();
             if (deleted) {
-                dataStore.writeListXml(updated);
+                dataStore.writeList(updated);  // Fixed: use writeList for JSON
             }
             return deleted;
         } else {
