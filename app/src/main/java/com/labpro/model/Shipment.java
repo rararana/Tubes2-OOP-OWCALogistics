@@ -64,6 +64,7 @@ public class Shipment implements Identifiable<Integer> {
     @JacksonXmlElementWrapper(localName="parcels")
     @JacksonXmlProperty(localName="parcel")
     protected List<Integer> parcels;
+    protected String type;
 
     @JacksonXmlProperty(isAttribute = true, localName = "type")
     protected String type;
@@ -192,6 +193,8 @@ public class Shipment implements Identifiable<Integer> {
         logs.put(currStatus, LocalDateTime.now());
         setUpdateDate();
     }
+
+    public String getType(){ return this.type; }
 
     public String toString() {
         return id + ", " + receiptNumber + " sent by " + senderName + " " + senderTelp + " to " + receiverName + " " + receiverTelp + " - " + currStatus.toString() + " created at " + createDate.toString() + " updated at " + updateDate.toString();

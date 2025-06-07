@@ -4,12 +4,11 @@ import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.ResourceBundle;
+import java.util.*;
 
 import com.labpro.enums.Status;
+import com.labpro.model.CustomsInfo;
+import com.labpro.model.InternationalShipment;
 import com.labpro.model.Parcel;
 import com.labpro.model.Shipment;
 import com.labpro.repository.ParcelRepository;
@@ -56,6 +55,9 @@ public class TrackingController implements Initializable {
     @FXML private Label senderContactLabel;
     @FXML private Label recipientNameLabel;
     @FXML private Label recipientContactLabel;
+    @FXML private VBox customsInfoSection;
+    @FXML private Label taxCodeLabel;
+    @FXML private Label documentPathLabel;
 
     // Parcel Table
     @FXML private TableView<Parcel> parcelTable;
@@ -122,7 +124,7 @@ public class TrackingController implements Initializable {
         loadRelatedData();
         updatePagination();
         System.out.println("=== SET SHIPMENT DATA CALLED ===");
-        System.out.println("Shipment ID: " + shipment.getID());
+        System.out.println("Shipment Receipt Number: " + shipment.getID());
         System.out.println("Logs: " + shipment.getLogs());
         
     }
@@ -132,7 +134,7 @@ public class TrackingController implements Initializable {
 
         // Update shipment details in the UI
         if (shipmentIdLabel != null) {
-            shipmentIdLabel.setText(String.valueOf(currentShipment.getID()));
+            shipmentIdLabel.setText(String.valueOf(currentShipment.getReceiptNumber()));
         }
 
        if (statusLabel != null) {
@@ -163,61 +165,95 @@ public class TrackingController implements Initializable {
            recipientContactLabel.setText(currentShipment.getReceiverTelp());
        }
 
+       loadCustomsInfo();
+
         System.out.println("Loaded shipment details for: " + currentShipment.getID());
     }
 
-   private void loadRelatedData() {
-       if (currentShipment == null) return;
+    private void loadCustomsInfo() {
+        if (currentShipment == null || customsInfoSection == null) return;
 
-       try {
-           // Load parcels related to this shipment
-           
-           List<Integer> shipmentParcelsId = currentShipment.getParcels();
-           List<Parcel> shipmentParcels = parcelMgr.getParcelsbyIdList(shipmentParcelsId);
+        if (currentShipment instanceof InternationalShipment) {
+            InternationalShipment intlShipment = (InternationalShipment) currentShipment;
 
-           allParcels.clear();
-           allParcels.addAll(shipmentParcels);
+            // Show customs info section
+            customsInfoSection.setVisible(true);
+            customsInfoSection.setManaged(true);
 
-           System.out.println("Loaded " + allParcels.size() + " parcels for shipment: " + currentShipment.getID());
+            CustomsInfo customsInfo = intlShipment.getCustomsInfo();
 
-           // Load logs from shipment's log map
-           allLogs.clear();
-           Map<Status, LocalDateTime> shipmentLogs = currentShipment.getLogs();
+            if (taxCodeLabel != null) {
+                String taxCode = customsInfo.getTaxCode();
+                taxCodeLabel.setText(taxCode != null ? taxCode : "Not specified");
+            }
 
-           DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            if (documentPathLabel != null) {
+                String docPath = customsInfo.getDocumentPath();
+                documentPathLabel.setText(docPath != null ? docPath : "No document");
+            }
 
-           for (Map.Entry<Status, LocalDateTime> logEntry : shipmentLogs.entrySet()) {
-               Status status = logEntry.getKey();
-               LocalDateTime dateTime = logEntry.getValue();
+            System.out.println("Loaded customs info for international shipment: " + currentShipment.getID());
+        } else {
+            // Hide customs info section for domestic shipments
+            customsInfoSection.setVisible(false);
+            customsInfoSection.setManaged(false);
+            System.out.println("Hiding customs info for domestic shipment: " + currentShipment.getID());
+        }
+    }
 
-               String statusMessage = getStatusMessage(status);
+    // Rest of your existing methods remain the same...
+    private void loadRelatedData() {
+        if (currentShipment == null) return;
 
-               allLogs.add(new LogEntry(
-                       dateTime.format(formatter),
-                       status.toString(),
-                       statusMessage
-               ));
-           }
+        try {
+            // Load parcels related to this shipment
 
-           // Sort logs by datetime (most recent first)
-           allLogs.sort((log1, log2) -> log2.getDatetime().compareTo(log1.getDatetime()));
+            List<Integer> shipmentParcelsId = currentShipment.getParcels();
+            List<Parcel> shipmentParcels = parcelMgr.getParcelsbyIdList(shipmentParcelsId);
 
-           System.out.println("Loaded " + allLogs.size() + " logs for shipment: " + currentShipment.getID());
+            allParcels.clear();
+            allParcels.addAll(shipmentParcels);
 
-           updateTableData();
-           populateTimeline();
+            System.out.println("Loaded " + allParcels.size() + " parcels for shipment: " + currentShipment.getID());
 
-       } catch (Exception e) {
-           System.err.println("Error loading related data: " + e.getMessage());
-           e.printStackTrace();
-           showError("Data Loading Error", "Failed to load parcel data: " + e.getMessage());
+            // Load logs from shipment's log map
+            allLogs.clear();
+            Map<Status, LocalDateTime> shipmentLogs = currentShipment.getLogs();
 
-           // Initialize empty data in case of error
-           allParcels = new ArrayList<>();
-           allLogs = new ArrayList<>();
-           updateTableData();
-       }
-   }
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+            for (Map.Entry<Status, LocalDateTime> logEntry : shipmentLogs.entrySet()) {
+                Status status = logEntry.getKey();
+                LocalDateTime dateTime = logEntry.getValue();
+
+                String statusMessage = getStatusMessage(status);
+
+                allLogs.add(new LogEntry(
+                        dateTime.format(formatter),
+                        status.toString(),
+                        statusMessage
+                ));
+            }
+
+            // Sort logs by datetime (most recent first)
+            allLogs.sort((log1, log2) -> log2.getDatetime().compareTo(log1.getDatetime()));
+
+            System.out.println("Loaded " + allLogs.size() + " logs for shipment: " + currentShipment.getID());
+
+            updateTableData();
+            populateTimeline();
+
+        } catch (Exception e) {
+            System.err.println("Error loading related data: " + e.getMessage());
+            e.printStackTrace();
+            showError("Data Loading Error", "Failed to load parcel data: " + e.getMessage());
+
+            // Initialize empty data in case of error
+            allParcels = new ArrayList<>();
+            allLogs = new ArrayList<>();
+            updateTableData();
+        }
+    }
 
    private String getStatusMessage(Status status) {
        String message = status.getMessage();
@@ -274,38 +310,6 @@ public class TrackingController implements Initializable {
         });
 
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
-
-        // Setup actions column
-        parcelActionsColumn.setCellFactory(col -> new TableCell<Parcel, String>() {
-            private final Button editBtn = new Button("✏");
-            private final Button deleteBtn = new Button("🗑");
-            private final HBox actionBox = new HBox(5, editBtn, deleteBtn);
-
-            {
-                editBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: gray; -fx-background-radius: 4; -fx-min-width: 30; -fx-min-height: 25;");
-                deleteBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: gray; -fx-background-radius: 4; -fx-min-width: 30; -fx-min-height: 25;");
-
-                editBtn.setOnAction(e -> {
-                    Parcel item = getTableView().getItems().get(getIndex());
-                    handleEditParcel(item);
-                });
-
-                deleteBtn.setOnAction(e -> {
-                    Parcel item = getTableView().getItems().get(getIndex());
-                    handleDeleteParcel(item);
-                });
-            }
-
-            @Override
-            protected void updateItem(String item, boolean empty) {
-                super.updateItem(item, empty);
-                if (empty) {
-                    setGraphic(null);
-                } else {
-                    setGraphic(actionBox);
-                }
-            }
-        });
     }
 
     private void setupLogTable() {
@@ -353,9 +357,11 @@ public class TrackingController implements Initializable {
     private void populateTimeline() {
         timelineContainer.getChildren().clear();
 
-        for (LogEntry entry : allLogs) {
+        for (int i = 0; i < allLogs.size(); i++) {
+            LogEntry entry = allLogs.get(i);
+
             HBox timelineItem = new HBox(15);
-            timelineItem.setAlignment(Pos.CENTER_LEFT);
+            timelineItem.setAlignment(Pos.CENTER_RIGHT);
 
             VBox textBox = new VBox(3);
             Label statusLabel = new Label(entry.getMessage());
@@ -368,10 +374,14 @@ public class TrackingController implements Initializable {
             Region bullet = new Region();
             bullet.setMinSize(12, 12);
             bullet.setMaxSize(12, 12);
-            bullet.setStyle("-fx-background-color: #334EAC; -fx-background-radius: 6;");
+
+            if (i == allLogs.size() - 1) {
+                bullet.setStyle("-fx-background-color: #334EAC; -fx-background-radius: 6;");
+            } else {
+                bullet.setStyle("-fx-background-color: #BAD6EB; -fx-background-radius: 6;");
+            }
 
             timelineItem.getChildren().addAll(textBox, bullet);
-
             timelineContainer.getChildren().add(timelineItem);
         }
     }
@@ -439,42 +449,6 @@ public class TrackingController implements Initializable {
             updateTableData();
             updatePagination();
         }
-    }
-
-    // Parcel action handlers
-    private void handleEditParcel(Parcel item) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Edit Parcel");
-        alert.setHeaderText("Edit Parcel: " + item.getID());
-        alert.setContentText("Edit functionality would be implemented here.");
-        alert.showAndWait();
-    }
-
-    private void handleDeleteParcel(Parcel item) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Delete Parcel");
-        alert.setHeaderText("Delete Parcel: " + item.getID());
-        alert.setContentText("Are you sure you want to delete this parcel?");
-
-        alert.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.OK) {
-                try {
-                    // Remove from repository
-                    ParcelRepository parcelRepo = new ParcelRepository();
-                    parcelRepo.delete(item.getID());
-
-                    // Remove from local data
-                    allParcels.remove(item);
-                    updateTableData();
-                    updatePagination();
-
-                    System.out.println("Deleted parcel: " + item.getID());
-                } catch (IOException e) {
-                    System.err.println("Error deleting parcel: " + e.getMessage());
-                    showError("Delete Error", "Failed to delete parcel: " + e.getMessage());
-                }
-            }
-        });
     }
 
     // Simple LogEntry class for table display

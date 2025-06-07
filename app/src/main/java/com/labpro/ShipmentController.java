@@ -7,8 +7,13 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import com.labpro.enums.Status;
+import com.labpro.model.Parcel;
 import com.labpro.model.SearchCriteria;
 import com.labpro.model.Shipment;
+import com.labpro.plugin.Plugin;
+import com.labpro.plugin.PluginLoader;
+import com.labpro.plugin.ReportCourierPlugin;
+import com.labpro.plugin.ReportShipmentPlugin;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
@@ -24,6 +29,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -39,14 +45,17 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
+import javafx.stage.Modality;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
 public class ShipmentController implements Initializable {
 
     // Header elements
     @FXML private Button avatarBtn;
+    @FXML private HBox menuShipment;
 
     // Menu Items
     @FXML private HBox overviewMenuItem;
@@ -108,6 +117,25 @@ public class ShipmentController implements Initializable {
         setupTableRowClickHandler();
         setupSearchFunctionality();
         setupStatusComboBox();
+        loadPluginWidget();
+    }
+
+    private void loadPluginWidget() {
+        System.out.println("DEBUG MASUK LOAD PLUGIN WIDGET SHIPMENT");
+        for (Plugin plugin : PluginLoader.getAllPlugins()) {
+            if (plugin instanceof ReportShipmentPlugin) {
+                System.out.println("ADA PLUGIN SHIPMENT");
+                Node widget = plugin.getWidget();
+                ReportShipmentPlugin shipmentPlugin = (ReportShipmentPlugin) plugin;
+
+                // Replace placeholder label with the plugin's widget
+                menuShipment.getChildren().add(widget);
+                shipmentPlugin.setDataSupplier(() -> {
+                    return (filteredShipments != null) ? filteredShipments : allShipments;
+                });
+                return;
+            }
+        }
     }
 
     // Setup status combo box with all available statuses
@@ -228,7 +256,6 @@ public class ShipmentController implements Initializable {
         addMenuHoverEffect(overviewMenuItem);
         addMenuHoverEffect(courierMenuItem);
         addMenuHoverEffect(parcelMenuItem);
-        addMenuHoverEffect(profileMenuItem);
         addMenuHoverEffect(settingsMenuItem);
         addMenuHoverEffect(logoutMenuItem);
     }
@@ -298,16 +325,12 @@ public class ShipmentController implements Initializable {
                     }
                 });
 
-                editBtn.setOnAction(event -> {
-                    int rowIndex = getIndex();
-                    TableView<Shipment> table = getTableView();
-
-                    if (table != null && table.getItems() != null &&
-                            rowIndex >= 0 && rowIndex < table.getItems().size()) {
-                        Shipment shipment = table.getItems().get(rowIndex);
-                        if (shipment != null) {
-                            handleEdit(shipment);
-                        }
+                editBtn.setOnMouseClicked(event -> {
+                    Shipment shipment = getTableView().getItems().get(getIndex());
+                    try {
+                        handleEdit(event, shipment);
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
                     }
                 });
 
@@ -482,38 +505,116 @@ public class ShipmentController implements Initializable {
     private void handleView(Shipment shipment) {
         if (shipment != null) {
             System.out.println("View shipment: " + shipment.getID());
-            navigateToTracking(shipment);
+            showParcelDetailPopup(shipment);
         }
     }
 
-    private void handleEdit(Shipment shipment) {
+    // Tambahkan method ini untuk menampilkan popup FXML
+    private void showParcelDetailPopup(Shipment shipment) {
+        try {
+            // Load FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/parcelpopup.fxml"));
+            Parent root = loader.load();
+
+            // Get controller and set data
+            ParcelPopupController controller = loader.getController();
+            controller.setShipmentData(shipment);
+
+            // Create new stage for popup
+            Stage dialogStage = new Stage();
+            dialogStage.setTitle("Parcel Detail - Shipment " + shipment.getID());
+            dialogStage.initModality(Modality.WINDOW_MODAL);
+            dialogStage.initOwner(shipmentTable.getScene().getWindow());
+            dialogStage.initStyle(StageStyle.DECORATED);
+
+            // Set scene
+            Scene scene = new Scene(root);
+            dialogStage.setScene(scene);
+
+            // Configure stage
+            dialogStage.setResizable(true);
+            dialogStage.setMinWidth(500);
+            dialogStage.setMinHeight(400);
+
+            // Show and wait
+            dialogStage.showAndWait();
+
+        } catch (IOException e) {
+            System.err.println("Error showing parcel detail popup: " + e.getMessage());
+            e.printStackTrace();
+            showError("Popup Error", "Failed to show parcel details: " + e.getMessage());
+        }
+    }
+
+    private void navigateToPage(MouseEvent event, Parent root) {
+        try {
+            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene shipmentScene = new Scene(root, width, height);
+            currentStage.setScene(shipmentScene);
+            currentStage.setTitle("Delivora");
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+            System.out.println("Successfully navigated to page");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
+        }
+    }
+
+
+
+    private void handleEdit(MouseEvent event, Shipment shipment) throws IOException {
         if (shipment != null) {
             System.out.println("Edit shipment: " + shipment.getID());
-            // Add edit logic here
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/editshipment.fxml"));
+            Parent root = loader.load();
+            EditShipmentController controller = loader.getController();
+
+            controller.setEditedShipment(shipment);
+
+            navigateToPage(event, root);
         }
     }
 
-    private void handleDelete(Shipment shipment) {
-        if (shipment != null) {
-            System.out.println("Delete shipment: " + shipment.getID());
-            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-            alert.setTitle("Delete Shipment");
-            alert.setHeaderText("Are you sure you want to delete this shipment?");
-            alert.setContentText("ID: " + shipment.getID() + " - " + shipment.getDestination());
 
-            alert.showAndWait().ifPresent(response -> {
-                if (response == ButtonType.OK) {
-                    // Remove from both lists
-                    allShipments.remove(shipment);
-                    if (filteredShipments != null) {
-                        filteredShipments.remove(shipment);
-                    }
-                    calculateTotalPages();
-                    loadCurrentPageData();
-                    updatePaginationControls();
+    private void handleDelete(Shipment shipment) {
+        System.out.println("Delete parcel: " + shipment.getID());
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Delete Parcel");
+        alert.setHeaderText("Delete Parcel Confirmation");
+        alert.setContentText("Are you sure you want to delete parcel " + shipment.getID() + "?");
+
+        alert.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+//                ParcelRepository parcelRepo = new ParcelRepository();
+                try {
+                    shipmentRepo.delete(shipment.getID());
+                } catch (IOException e) {
+                    showError("Delete Shipment Exception", "Error deleting shipment");
                 }
-            });
-        }
+                calculateTotalPages();
+
+                // Adjust current page if necessary
+                if (currentPage > totalPages && totalPages > 0) {
+                    currentPage = totalPages;
+                }
+
+                updatePaginationControls();
+                //loadCurrentPageData();
+                System.out.println("Shipment deleted: " + shipment.getID());
+                loadData();
+            }
+        });
     }
 
     // Pagination handlers
@@ -649,11 +750,6 @@ public class ShipmentController implements Initializable {
     @FXML
     private void handleParcelClick(MouseEvent event) {
         navigateToPage(event, "parcel.fxml");
-    }
-
-    @FXML
-    private void handleProfileClick(MouseEvent event) {
-        navigateToPage(event, "profile.fxml");
     }
 
     @FXML
