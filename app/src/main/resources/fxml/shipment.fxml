@@ -18,7 +18,7 @@
 <BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.ShipmentController">
     <left>
         <!-- Sidebar Menu -->
-        <VBox prefWidth="250.0" spacing="0.0" style="-fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #334EAC, #5D79C0);" BorderPane.alignment="CENTER" alignment="TOP_CENTER">
+        <VBox alignment="TOP_CENTER" prefWidth="250.0" spacing="0.0" style="-fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #334EAC, #5D79C0);" BorderPane.alignment="CENTER">
             <children>
                 <!-- Logo Section -->
                 <ImageView fitHeight="120" fitWidth="120" pickOnBounds="true" preserveRatio="true">
@@ -26,7 +26,7 @@
                         <Image url="@../icon/LogoIcon.png" />
                     </image>
                     <VBox.margin>
-                        <Insets top="30.0" bottom="30.0" /> </VBox.margin>
+                        <Insets bottom="30.0" top="30.0" /> </VBox.margin>
                 </ImageView>
 
                 <!-- Management Section -->
@@ -210,7 +210,7 @@
                                     </font>
                                 </Label>
                                 <Region HBox.hgrow="ALWAYS" />
-                                <Button fx:id="addBtn" mnemonicParsing="false" onMouseClicked="#handleAdd" prefHeight="37.0" prefWidth="172.0" style="-fx-background-color: #4A5FBF; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold;" text="+ Add New Shipment">
+                                <Button fx:id="addBtn" mnemonicParsing="false" onMouseClicked="#handleAdd" prefHeight="37.0" prefWidth="207.0" style="-fx-background-color: #4A5FBF; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold;" text="+ Add New Shipment">
                                     <padding>
                                         <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
                                     </padding>

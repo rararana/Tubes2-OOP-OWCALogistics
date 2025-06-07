@@ -10,6 +10,7 @@ import java.util.ResourceBundle;
 
 import com.labpro.enums.ParcelStatus;
 import com.labpro.enums.Status;
+import com.labpro.exception.InvalidDeleteShipmentException;
 import com.labpro.model.Parcel;
 import com.labpro.model.SearchCriteria;
 import com.labpro.model.Shipment;
@@ -659,6 +660,8 @@ public class ShipmentController implements Initializable {
             if (response == ButtonType.OK) {
 //                ParcelRepository parcelRepo = new ParcelRepository();
                 try {
+                    if(shipment.getCurrStatus() == Status.Sent) throw new InvalidDeleteShipmentException();
+
                     List<Integer> parcelList = shipment.getParcels();
                     for (Integer parcelId: parcelList) {
                         Parcel currParcel = parcelRepo.findByID(parcelId);
@@ -667,6 +670,8 @@ public class ShipmentController implements Initializable {
                     shipmentRepo.delete(shipment.getID());
                 } catch (IOException e) {
                     showError("Delete Shipment Exception", "Error deleting shipment");
+                } catch (InvalidDeleteShipmentException e) {
+                    showError("Delete Shipment Failed", e.getMessage());
                 }
                 calculateTotalPages();
 
