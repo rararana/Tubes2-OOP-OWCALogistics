@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<shipments>
+  <shipment type="domestic">
+    <id>1</id>
+    <destination>Jakarta</destination>
+    <receiptNumber>LM00001</receiptNumber>
+    <currStatus>Proceed</currStatus>
+    <remainingStatus>
+      <status>WaitingCourier</status>
+      <status>Sent</status>
+      <status>Arrived</status>
+      <status>Failed</status>
+    </remainingStatus>
+    <createDate>2025-05-01T08:00:00</createDate>
+    <updateDate>2025-05-02T09:00:00</updateDate>
+    <senderName>Alice</senderName>
+    <senderTelp>081234567890</senderTelp>
+    <receiverName>Bob</receiverName>
+    <receiverTelp>082345678901</receiverTelp>
+    <idc>1</idc>
+    <logs>
+      <status name="WaitingConfirm">
+        <value>2025</value>
+        <value>5</value>
+        <value>1</value>
+        <value>8</value>
+        <value>0</value>
+      </status>
+      <status name="Proceed">
+        <value>2025</value>
+        <value>5</value>
+        <value>2</value>
+        <value>9</value>
+        <value>0</value>
+      </status>
+    </logs>
+    <parcels>
+      <parcel>1</parcel>
+      <parcel>2</parcel>
+    </parcels>
+  </shipment>
+  <shipment type="international">
+    <id>2</id>
+    <destination>Singapore</destination>
+    <receiptNumber>LM00002</receiptNumber>
+    <currStatus>Sent</currStatus>
+    <remainingStatus>
+      <status>Arrived</status>
+      <status>Failed</status>
+    </remainingStatus>
+    <createDate>2025-05-01T08:00:00</createDate>
+    <updateDate>2025-05-02T09:00:00</updateDate>
+    <senderName>Charlie</senderName>
+    <senderTelp>+6281234567890</senderTelp>
+    <receiverName>David</receiverName>
+    <receiverTelp>+6598765432</receiverTelp>
+    <idc>2</idc>
+    <logs>
+      <status name="WaitingConfirm">
+        <value>2025</value>
+        <value>4</value>
+        <value>28</value>
+        <value>10</value>
+        <value>0</value>
+      </status>
+      <status name="Proceed">
+        <value>2025</value>
+        <value>4</value>
+        <value>29</value>
+        <value>15</value>
+        <value>0</value>
+      </status>
+      <status name="WaitingCourier">
+        <value>2025</value>
+        <value>4</value>
+        <value>30</value>
+        <value>11</value>
+        <value>0</value>
+      </status>
+      <status name="Sent">
+        <value>2025</value>
+        <value>5</value>
+        <value>1</value>
+        <value>12</value>
+        <value>0</value>
+      </status>
+    </logs>
+    <parcels>
+      <parcel>3</parcel>
+    </parcels>
+    <customsInfo>
+      <taxCode>3421</taxCode>
+      <documentPath>document/intship1.pdf</documentPath>
+    </customsInfo>
+  </shipment>
+</shipments>

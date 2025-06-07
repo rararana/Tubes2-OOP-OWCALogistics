@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<couriers>
+    <courier>
+        <id>1</id>
+        <courierName>Fajar Putra</courierName>
+        <gender>Man</gender>
+        <photo>data/images/couriers/courier1.jpg</photo>
+        <birthDate>
+            <value>1989</value>
+            <value>3</value>
+            <value>12</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>2</id>
+        <courierName>Andi Nugraho</courierName>
+        <gender>Man</gender>
+        <photo>data/images/couriers/courier2.jpg</photo>
+        <birthDate>
+            <value>1974</value>
+            <value>4</value>
+            <value>6</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>3</id>
+        <courierName>Aura Saputri</courierName>
+        <gender>Woman</gender>
+        <photo>data/images/couriers/courier3.jpg</photo>
+        <birthDate>
+            <value>1971</value>
+            <value>6</value>
+            <value>1</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>4</id>
+        <courierName>Elena Putri</courierName>
+        <gender>Woman</gender>
+        <photo>data/images/couriers/courier4.jpg</photo>
+        <birthDate>
+            <value>1979</value>
+            <value>10</value>
+            <value>1</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>5</id>
+        <courierName>Ana Wijaya</courierName>
+        <gender>Woman</gender>
+        <photo>data/images/couriers/courier5.jpg</photo>
+        <birthDate>
+            <value>1993</value>
+            <value>9</value>
+            <value>8</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>6</id>
+        <courierName>Eka Rahma</courierName>
+        <gender>Man</gender>
+        <photo>data/images/couriers/courier6.jpg</photo>
+        <birthDate>
+            <value>1985</value>
+            <value>9</value>
+            <value>21</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>7</id>
+        <courierName>Wati Susanti</courierName>
+        <gender>Woman</gender>
+        <photo>data/images/couriers/courier7.jpg</photo>
+        <birthDate>
+            <value>1991</value>
+            <value>1</value>
+            <value>19</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>8</id>
+        <courierName>Gita Citata</courierName>
+        <gender>Woman</gender>
+        <photo>data/images/couriers/courier8.jpg</photo>
+        <birthDate>
+            <value>1981</value>
+            <value>6</value>
+            <value>27</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>9</id>
+        <courierName>Dewi Yuliani</courierName>
+        <gender>Woman</gender>
+        <photo>data/images/couriers/courier9.jpg</photo>
+        <birthDate>
+            <value>1999</value>
+            <value>9</value>
+            <value>29</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>10</id>
+        <courierName>Dewi Rahma</courierName>
+        <gender>Woman</gender>
+        <photo>data/images/couriers/courier10.jpg</photo>
+        <birthDate>
+            <value>1984</value>
+            <value>8</value>
+            <value>12</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>11</id>
+        <courierName>Kelompok OOPS</courierName>
+        <gender>Woman</gender>
+        <photo>data/images/couriers/courier11.jpg</photo>
+        <birthDate>
+            <value>2005</value>
+            <value>6</value>
+            <value>8</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>12</id>
+        <courierName>Kelompok OOPS</courierName>
+        <gender>Woman</gender>
+        <photo>data/images/couriers/courier11.jpg</photo>
+        <birthDate>
+            <value>2005</value>
+            <value>6</value>
+            <value>8</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>13</id>
+        <courierName>John Doe</courierName>
+        <gender>Man</gender>
+        <photo>data/images/couriers/john.jpg</photo>
+        <birthDate>
+            <value>1990</value>
+            <value>1</value>
+            <value>1</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>14</id>
+        <courierName>John Doe</courierName>
+        <gender>Man</gender>
+        <photo>data/images/couriers/john.jpg</photo>
+        <birthDate>
+            <value>1990</value>
+            <value>1</value>
+            <value>1</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>15</id>
+        <courierName>Kelompok OOPS</courierName>
+        <gender>Woman</gender>
+        <photo>data/images/couriers/courier11.jpg</photo>
+        <birthDate>
+            <value>2005</value>
+            <value>6</value>
+            <value>8</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>16</id>
+        <courierName>Kelompok OOPS</courierName>
+        <gender>Woman</gender>
+        <photo>data/images/couriers/courier11.jpg</photo>
+        <birthDate>
+            <value>2005</value>
+            <value>6</value>
+            <value>8</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>17</id>
+        <courierName>Kelompok OOPS</courierName>
+        <gender>Woman</gender>
+        <photo>data/images/couriers/courier11.jpg</photo>
+        <birthDate>
+            <value>2005</value>
+            <value>6</value>
+            <value>8</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+    <courier>
+        <id>18</id>
+        <courierName>Kelompok OOPS</courierName>
+        <gender>Woman</gender>
+        <photo>data/images/couriers/courier11.jpg</photo>
+        <birthDate>
+            <value>2005</value>
+            <value>6</value>
+            <value>8</value>
+        </birthDate>
+        <deleted>false</deleted>
+    </courier>
+</couriers>

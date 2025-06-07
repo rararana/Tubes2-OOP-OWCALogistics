@@ -1,0 +1,372 @@
+package com.labpro;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+import com.labpro.controller.CourierDashboard;
+import com.labpro.controller.ShipmentSummary;
+import com.labpro.enums.Status;
+import com.labpro.model.Courier;
+import com.labpro.model.Shipment;
+import com.labpro.service.Authentication;
+import com.labpro.service.SessionManager;
+import com.labpro.service.ShipmentManager;
+
+import javafx.animation.FadeTransition;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.shape.Circle;
+import javafx.stage.Screen;
+import javafx.stage.Stage;
+import javafx.util.Duration;
+
+public class DashboardController implements Initializable {
+
+    @FXML private TableView<ShipmentSummary> deliveryTable;
+    @FXML private TableColumn<ShipmentSummary, String> idsColumn;
+    @FXML private TableColumn<ShipmentSummary, String> receiverNameColumn;
+    @FXML private TableColumn<ShipmentSummary, String> destinationColumn;
+    @FXML private TableColumn<ShipmentSummary, String> statusColumn;
+    @FXML private TableColumn<ShipmentSummary, Void> actionsColumn;
+
+    @FXML private Label pageLabel;
+    @FXML private Button prevBtn;
+    @FXML private Button nextBtn;
+    @FXML private Button avatarBtn;
+
+    // Navigation menu items
+    @FXML private HBox dashboardMenuItem;
+    @FXML private HBox profileMenuItem;
+    @FXML private HBox logoutMenuItem;
+
+    private Authentication auth = new Authentication();
+    private ShipmentManager shipmentMgr = new ShipmentManager();
+    private ObservableList<ShipmentSummary> ShipmentList;
+    private CourierDashboard dashboard;
+    private int currentPage = 1;
+    private int totalPages = 2;
+    private int itemsPerPage = 8;
+    private Courier currentCourier;
+
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        currentCourier = SessionManager.getInstance().getCurrentUser().getCourier();
+         if (currentCourier == null || currentCourier.getID() == null) {
+            System.out.println("Courier or Courier ID is null!");
+            return; 
+        }
+        dashboard = new CourierDashboard(currentCourier.getID());
+        setupTableColumns();
+        loadShipmentSummary();
+        setupPagination();
+        updatePageLabel();
+        setupMenuHoverEffects();
+        
+
+        // Load image from relative path or resource
+        String photoPath = currentCourier.getPhoto();
+        Image image = new Image("file:" + photoPath);
+
+        // Create circular image view
+        ImageView imageView = new ImageView(image);
+        imageView.setFitWidth(40);
+        imageView.setFitHeight(40);
+        imageView.setPreserveRatio(false);
+        imageView.setSmooth(true);
+        imageView.setClip(new Circle(20, 20, 20));
+
+        // Set image on button
+        avatarBtn.setGraphic(imageView);
+        avatarBtn.setText(""); // ensure no text shows
+    }
+
+    private void setupMenuHoverEffects() {
+        addMenuHoverEffect(profileMenuItem);
+        addMenuHoverEffect(logoutMenuItem);
+    }
+
+    private void addMenuHoverEffect(HBox menuItem) {
+        if (menuItem == null) return;
+
+        menuItem.setOnMouseEntered(e -> {
+            if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
+                menuItem.setStyle(menuItem.getStyle() + "; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;");
+            }
+        });
+
+        menuItem.setOnMouseExited   (e -> {
+            if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
+                String style = menuItem.getStyle();
+                if (style.contains("; -fx-background-color: rgba(255,255,255,0.05)")) {
+                    style = style.replace("; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;", "");
+                    menuItem.setStyle(style);
+                }
+            }
+        });
+    }
+
+    private void setupTableColumns() {
+        idsColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+        receiverNameColumn.setCellValueFactory(new PropertyValueFactory<>("receiverName"));
+        destinationColumn.setCellValueFactory(new PropertyValueFactory<>("destination"));
+        statusColumn.setCellValueFactory(new PropertyValueFactory<>("statusText"));
+
+        // Setup actions column with Edit/Save/Cancel buttons
+        actionsColumn.setCellFactory(param -> new TableCell<ShipmentSummary, Void>() {
+            private final Button editBtn = new Button("EDIT");
+            private final Button saveBtn = new Button("SAVE");
+            private final Button cancelBtn = new Button("CANCEL");
+            private final HBox actionBox = new HBox(10);
+            private Status originalStatus;
+
+            {
+                // Style buttons
+                editBtn.setStyle("-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 4; -fx-font-size: 11px; -fx-padding: 5 15;");
+                saveBtn.setStyle("-fx-background-color: #5CB85C; -fx-text-fill: white; -fx-background-radius: 4; -fx-font-size: 11px; -fx-padding: 5 15;");
+                cancelBtn.setStyle("-fx-background-color: #D9534F; -fx-text-fill: white; -fx-background-radius: 4; -fx-font-size: 11px; -fx-padding: 5 15;");
+
+                actionBox.setAlignment(Pos.CENTER);
+                actionBox.setPadding(new Insets(5));
+
+                // Edit button action
+                editBtn.setOnAction(e -> {
+                    ShipmentSummary data = getTableView().getItems().get(getIndex());
+                    originalStatus = data.getStatus();
+                    data.setEditing(true);
+                    updateActionButtons();
+                    getTableView().refresh();
+                });
+
+                // Save button action
+                saveBtn.setOnAction(e -> {
+                    ShipmentSummary data = getTableView().getItems().get(getIndex());
+                    data.setEditing(false);
+                    Shipment editedShipment = shipmentMgr.getShipmentByID(data.getId());
+                    editedShipment.setCurrStatus(data.getStatus());
+                    editedShipment.setUpdateDate(); 
+                    shipmentMgr.updateShipment(editedShipment);
+
+                    updateActionButtons();
+                    getTableView().refresh();
+                });
+
+                // Cancel button action
+                cancelBtn.setOnAction(e -> {
+                    ShipmentSummary data = getTableView().getItems().get(getIndex());
+                    data.setStatus(originalStatus);
+                    data.setEditing(false);
+                    updateActionButtons();
+                    getTableView().refresh();
+                });
+
+                updateActionButtons();
+            }
+
+            private void updateActionButtons() {
+                if (getIndex() >= 0 && getIndex() < getTableView().getItems().size()) {
+                    ShipmentSummary data = getTableView().getItems().get(getIndex());
+                    actionBox.getChildren().clear();
+                    if (data.isEditing()) {
+                        actionBox.getChildren().addAll(saveBtn, cancelBtn);
+                    } else {
+                        actionBox.getChildren().add(editBtn);
+                    }
+                }
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    updateActionButtons();
+                    setGraphic(actionBox);
+                }
+            }
+        });
+
+        // Custom cell factory for status column to show ComboBox when editing
+        statusColumn.setCellFactory(param -> new TableCell<ShipmentSummary, String>() {
+            private final ComboBox<Status> statusComboBox = new ComboBox<>();
+            private final Label statusLabel = new Label();
+
+            {
+                statusComboBox.getItems().addAll(Status.WaitingConfirm, Status.Proceed, Status.WaitingCourier, Status.Sent, Status.Arrived, Status.Failed);
+                statusComboBox.setStyle("-fx-font-size: 12px;");
+                statusComboBox.setPrefWidth(150);
+
+                statusLabel.setStyle("-fx-font-size: 12px; -fx-padding: 8 12; -fx-background-color: #f0f0f0; -fx-background-radius: 15; -fx-text-fill: #666;");
+
+                // Handle combo box selection
+                statusComboBox.setOnAction(e -> {
+                    if (getTableRow() != null && getTableRow().getItem() != null) {
+                        ShipmentSummary data = getTableRow().getItem();
+                        data.setStatus(statusComboBox.getValue());
+                    }
+                });
+            }
+
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || getTableRow() == null || getTableRow().getItem() == null) {
+                    setGraphic(null);
+                } else {
+                    ShipmentSummary data = getTableRow().getItem();
+                    Status actualStatus = data.getStatus(); // HAPUS JANLUP
+                    String statusText = actualStatus.toString(); 
+
+                    if (data.isEditing()) {
+                        statusComboBox.setValue(actualStatus);
+                        setGraphic(statusComboBox);
+                    } else {
+                        statusLabel.setText(statusText);
+                        setGraphic(statusLabel);
+                    }
+                }
+            }
+        });
+    }
+
+    private void loadShipmentSummary() {
+        ShipmentList = dashboard.getSummaryByCourierId();
+        updateTableData();
+    }
+
+    private void updateTableData() {
+        int startIndex = (currentPage - 1) * itemsPerPage;
+        int endIndex = Math.min(startIndex + itemsPerPage, ShipmentList.size());
+
+        ObservableList<ShipmentSummary> pageData = FXCollections.observableArrayList();
+        for (int i = startIndex; i < endIndex; i++) {
+            pageData.add(ShipmentList.get(i));
+        }
+
+        deliveryTable.setItems(pageData);
+    }
+
+    private void setupPagination() {
+        totalPages = (int) Math.ceil((double) ShipmentList.size() / itemsPerPage);
+
+        prevBtn.setOnAction(e -> handlePrevious());
+        nextBtn.setOnAction(e -> handleNext());
+    }
+
+    private void updatePageLabel() {
+        pageLabel.setText(currentPage + " of " + totalPages);
+        prevBtn.setDisable(currentPage == 1);
+        nextBtn.setDisable(currentPage == totalPages);
+    }
+
+    @FXML
+    private void handlePrevious() {
+        if (currentPage > 1) {
+            currentPage--;
+            updateTableData();
+            updatePageLabel();
+        }
+    }
+
+    @FXML
+    private void handleNext() {
+        if (currentPage < totalPages) {
+            currentPage++;
+            updateTableData();
+            updatePageLabel();
+        }
+    }
+
+    private void showError(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    private void navigateToPage(MouseEvent event, String pageName) {
+        try {
+            FXMLLoader loader = new FXMLLoader();
+            URL fxmlLocation = getClass().getResource("/fxml/" + pageName);
+
+            loader.setLocation(fxmlLocation);
+            Parent root = loader.load();
+
+            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double width = screenBounds.getWidth() * 0.99;
+            double height = screenBounds.getHeight() * 0.96;
+
+            Scene shipmentScene = new Scene(root, width, height);
+            currentStage.setScene(shipmentScene);
+            currentStage.setTitle("Delivora");
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+
+            System.out.println("Successfully navigated to profile page");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showError("Navigation Error", "Gagal memuat halaman profile: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
+        }
+    }
+
+    // Navigation handlers
+    @FXML
+    private void handleDashboardClick(MouseEvent event) {
+        //Already in Dashboard
+    }
+
+    @FXML
+    private void handleProfileClick(MouseEvent event) {
+        navigateToPage(event, "profile.fxml");
+    }
+
+    @FXML
+    private void handleLogoutClick(MouseEvent event) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Logout");
+        alert.setHeaderText("Confirm Logout");
+        alert.setContentText("Are you sure you want to logout?");
+
+        alert.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+                auth.logout();
+                if (!SessionManager.getInstance().isLoggedIn()){
+                    navigateToPage(event, "login.fxml");
+                }
+                //System.exit(0);
+            }
+        });
+    }
+}
