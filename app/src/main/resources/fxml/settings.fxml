@@ -237,6 +237,7 @@
                                         <VBox spacing="15.0">
                                             <children>
                                                 <Label style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 18px;" text="Plugin Management" />
+                                                <ComboBox fx:id="activePluginComboBox" layoutX="50" layoutY="50" prefWidth="200"/>
                                                 <HBox alignment="CENTER" spacing="15.0">
                                                     <children>
                                                         <Button fx:id="loadPluginBtn" mnemonicParsing="false" onAction="#handleLoadPlugin" prefHeight="45.0" prefWidth="250.0" style="-fx-background-color: #334EAC; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8px;" text="Load Plugin" />

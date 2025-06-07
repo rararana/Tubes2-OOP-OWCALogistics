@@ -121,9 +121,10 @@ public class ShipmentController implements Initializable {
     }
 
     private void loadPluginWidget() {
-        System.out.println("DEBUG MASUK LOAD PLUGIN WIDGET");
-        for (Plugin plugin : PluginLoader.getPlugins()) {
+        System.out.println("DEBUG MASUK LOAD PLUGIN WIDGET SHIPMENT");
+        for (Plugin plugin : PluginLoader.getAllPlugins()) {
             if (plugin instanceof ReportShipmentPlugin) {
+                System.out.println("ADA PLUGIN SHIPMENT");
                 Node widget = plugin.getWidget();
                 ReportShipmentPlugin shipmentPlugin = (ReportShipmentPlugin) plugin;
 
