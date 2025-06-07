@@ -195,8 +195,8 @@
                         </HBox>
 
                         <!-- Search and Filter Row -->
-                        <HBox alignment="CENTER_LEFT" spacing="15.0">
-                            <children>
+                        <HBox fx:id="menuShipment" alignment="CENTER_LEFT" spacing="15.0">
+                            <children >
                                 <!-- Search Field -->
                                 <TextField fx:id="searchField" prefHeight="37.0" prefWidth="250.0" promptText="Search by ID, destination, sender, receiver, receipt..." style="-fx-background-radius: 8; -fx-border-radius: 8;">
                                     <padding>

@@ -81,7 +81,7 @@ public class AnalyticsPlugin<T, K> implements Plugin {
         PieChart pieChart = new PieChart(chartData);
         pieChart.setTitle(title);
 
-        VBox container = new VBox(10, new Text(description), pieChart);
+        VBox container = new VBox(10, pieChart);
         return container;
     }
 }

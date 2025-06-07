@@ -2,7 +2,7 @@ package com.labpro.util;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import javafx.beans.Observable;
+import com.labpro.plugin.PluginLoader;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -34,4 +34,32 @@ public class DataStore {
     public <T> void writeList(List<T> list) throws IOException {
         mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), list);
     }
+
+    public static void readPlugins() throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.registerModule(new JavaTimeModule());
+
+        PluginLoader loader = mapper.readValue(
+                new File("data/setting.json"),
+                PluginLoader.class
+        );
+
+        // Assign instance value to static field
+        PluginLoader.setPluginPaths(loader.getPluginsInstance());
+    }
+
+
+    public static void writePlugins() throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.registerModule(new JavaTimeModule());
+
+        // Manually wrap static field in a new instance
+        PluginLoader wrapper = new PluginLoader();
+        wrapper.setPluginsInstance(PluginLoader.getPluginPaths());
+        mapper.writerWithDefaultPrettyPrinter().writeValue(
+                new File("data/setting.json"),
+                wrapper
+        );
+    }
+
 }

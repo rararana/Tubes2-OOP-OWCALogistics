@@ -185,7 +185,7 @@
                 </HBox>
 
                 <!-- Title and Controls -->
-                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                <HBox fx:id="menuCourier" alignment="CENTER_LEFT" spacing="20.0">
                     <children>
                         <Label prefHeight="30.0" prefWidth="265.0" text="Courier Management" textFill="#2C3E50">
                             <font>

@@ -10,6 +10,10 @@ import com.labpro.enums.Status;
 import com.labpro.model.Parcel;
 import com.labpro.model.SearchCriteria;
 import com.labpro.model.Shipment;
+import com.labpro.plugin.Plugin;
+import com.labpro.plugin.PluginLoader;
+import com.labpro.plugin.ReportCourierPlugin;
+import com.labpro.plugin.ReportShipmentPlugin;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
@@ -51,6 +55,7 @@ public class ShipmentController implements Initializable {
 
     // Header elements
     @FXML private Button avatarBtn;
+    @FXML private HBox menuShipment;
 
     // Menu Items
     @FXML private HBox overviewMenuItem;
@@ -112,6 +117,24 @@ public class ShipmentController implements Initializable {
         setupTableRowClickHandler();
         setupSearchFunctionality();
         setupStatusComboBox();
+        loadPluginWidget();
+    }
+
+    private void loadPluginWidget() {
+        System.out.println("DEBUG MASUK LOAD PLUGIN WIDGET");
+        for (Plugin plugin : PluginLoader.getPlugins()) {
+            if (plugin instanceof ReportShipmentPlugin) {
+                Node widget = plugin.getWidget();
+                ReportShipmentPlugin shipmentPlugin = (ReportShipmentPlugin) plugin;
+
+                // Replace placeholder label with the plugin's widget
+                menuShipment.getChildren().add(widget);
+                shipmentPlugin.setDataSupplier(() -> {
+                    return (filteredShipments != null) ? filteredShipments : allShipments;
+                });
+                return;
+            }
+        }
     }
 
     // Setup status combo box with all available statuses

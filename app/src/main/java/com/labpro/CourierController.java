@@ -11,6 +11,9 @@ import java.util.ResourceBundle;
 
 import com.labpro.enums.Gender;
 import com.labpro.model.Courier;
+import com.labpro.plugin.Plugin;
+import com.labpro.plugin.PluginLoader;
+import com.labpro.plugin.ReportCourierPlugin;
 import com.labpro.repository.CourierRepository;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
@@ -27,6 +30,7 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -79,6 +83,8 @@ public class CourierController implements Initializable {
     private Button prevBtn;
     @FXML
     private Button nextBtn;
+    @FXML
+    private HBox menuCourier;
 
     @FXML
     private TableView<Courier> courierTable;
@@ -114,6 +120,23 @@ public class CourierController implements Initializable {
         updatePagination();
         loadCurrentPageData();
         setupMenuHoverEffects();
+        loadPluginWidget();
+    }
+    private void loadPluginWidget() {
+        System.out.println("DEBUG MASUK LOAD PLUGIN WIDGET KURIR");
+        for (Plugin plugin : PluginLoader.getPlugins()) {
+            if (plugin instanceof ReportCourierPlugin) {
+                Node widget = plugin.getWidget();
+                ReportCourierPlugin courierPlugin = (ReportCourierPlugin) plugin;
+                System.out.println("DEBUG OKEIN");
+                // Replace placeholder label with the plugin's widget
+                menuCourier.getChildren().add(widget);
+                courierPlugin.setDataSupplier(() -> {
+                    return allCouriers;
+                });
+                return;
+            }
+        }
     }
 
     private void setupMenuHoverEffects() {
@@ -540,18 +563,19 @@ public class CourierController implements Initializable {
 
         dialog.getDialogPane().setStyle(
                 "-fx-background-color: #B8D4F0;" +
-                        "-fx-padding: 20px;" +
-                        "-fx-font-family: 'System';"
+                "-fx-padding: 20px;" +
+                "-fx-font-family: 'System';"
         );
 
+        // --- Create form fields with proper styling ---
         TextField nameField = new TextField();
         nameField.setPromptText("Full Name");
         String fieldStyle = "-fx-background-color: white;" +
-                "-fx-background-radius: 8px;" +
-                "-fx-padding: 12px;" +
-                "-fx-font-size: 14px;" +
-                "-fx-border-color: transparent;" +
-                "-fx-pref-height: 45px;";
+                            "-fx-background-radius: 8px;" +
+                            "-fx-padding: 12px;" +
+                            "-fx-font-size: 14px;" +
+                            "-fx-border-color: transparent;" +
+                            "-fx-pref-height: 45px;";
         nameField.setStyle(fieldStyle);
 
         ComboBox<Gender> genderComboBox = new ComboBox<>();
@@ -563,6 +587,7 @@ public class CourierController implements Initializable {
         dateOfBirthPicker.setPromptText("Date of Birth");
         dateOfBirthPicker.setStyle(fieldStyle);
 
+        // --- Photo Upload Components ---
         Button selectPhotoButton = new Button("Select Photo");
         selectPhotoButton.setStyle(fieldStyle);
 
@@ -587,6 +612,7 @@ public class CourierController implements Initializable {
                     Image image = new Image(selectedFile.toURI().toString());
                     photoPreview.setImage(image);
                 } catch (Exception e) {
+                    System.err.println("Error loading image: " + e.getMessage());
                     Alert errorAlert = new Alert(Alert.AlertType.ERROR);
                     errorAlert.setTitle("Image Load Error");
                     errorAlert.setHeaderText("Failed to load selected image.");
@@ -596,60 +622,53 @@ public class CourierController implements Initializable {
             }
         });
 
+        String labelStyle = "-fx-font-size: 16px;" +
+                            "-fx-font-weight: bold;" +
+                            "-fx-text-fill: #333333;" +
+                            "-fx-padding: 0 0 8px 0;";
+
         Label nameLabel = new Label("Full Name:");
-        Label genderLabel = new Label("Gender:");
-        Label dateOfBirthLabel = new Label("Date of Birth:");
-        Label photoLabel = new Label("Photo:");
-
-        String labelStyle = "-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333333; -fx-padding: 15px 0 8px 0;";
         nameLabel.setStyle(labelStyle);
-        genderLabel.setStyle(labelStyle);
-        dateOfBirthLabel.setStyle(labelStyle);
-        photoLabel.setStyle(labelStyle);
 
-        // Error Labels - initially hidden and not managed
-        Label errorLabelName = new Label("Name must be at least 3 characters.");
-        errorLabelName.setStyle(
-                "-fx-text-fill: #E74C3C;" +
-                        "-fx-font-size: 12px;" +
-                        "-fx-padding: 0 0 15px 0;"
-        );
-        errorLabelName.setVisible(false);
-        errorLabelName.setManaged(false);
+        String subsequentLabelStyle = "-fx-font-size: 16px;" +
+                                      "-fx-font-weight: bold;" +
+                                      "-fx-text-fill: #333333;" +
+                                      "-fx-padding: 15px 0 8px 0;";
 
-        Label errorLabelGender = new Label("Please select a gender.");
-        errorLabelGender.setStyle("-fx-text-fill: red; -fx-font-size: 12px;");
-        errorLabelGender.setVisible(false);
-        errorLabelGender.setManaged(false);
+        Label genderLabel = new Label("Gender:");
+        genderLabel.setStyle(subsequentLabelStyle);
 
-        Label errorLabelDOB = new Label("Please select date of birth.");
-        errorLabelDOB.setStyle("-fx-text-fill: red; -fx-font-size: 12px;");
-        errorLabelDOB.setVisible(false);
-        errorLabelDOB.setManaged(false);
+        Label dateOfBirthLabel = new Label("Date of Birth:");
+        dateOfBirthLabel.setStyle(subsequentLabelStyle);
 
-        VBox formLayout = new VBox(8);
-        formLayout.setPadding(new Insets(20));
+        Label photoLabel = new Label("Photo:");
+        photoLabel.setStyle(subsequentLabelStyle);
+
+        // --- Create form layout ---
+        VBox formLayout = new VBox();
+        formLayout.setSpacing(8);
         formLayout.getChildren().addAll(
                 photoLabel,
                 selectPhotoButton,
                 photoPreview,
                 nameLabel,
                 nameField,
-                errorLabelName,
                 genderLabel,
                 genderComboBox,
-                errorLabelGender,
                 dateOfBirthLabel,
-                dateOfBirthPicker,
-                errorLabelDOB
+                dateOfBirthPicker
         );
+        formLayout.setPadding(new Insets(20, 20, 20, 20)); // Padding for the VBox itself
 
         dialog.getDialogPane().setContent(formLayout);
 
+        // --- Create custom buttons ---
         ButtonType saveButtonType = new ButtonType("SAVE", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelButtonType = new ButtonType("CANCEL", ButtonBar.ButtonData.CANCEL_CLOSE);
+
         dialog.getDialogPane().getButtonTypes().addAll(cancelButtonType, saveButtonType);
 
+        // Style the buttons
         Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
         saveButton.setStyle(
                 "-fx-background-color: #4CAF50;" +
@@ -674,213 +693,54 @@ public class CourierController implements Initializable {
                         "-fx-cursor: hand;"
         );
 
-        // Method to validate form and update save button state
-        Runnable validateForm = () -> {
-            String name = nameField.getText();
-            Gender gender = genderComboBox.getValue();
-            LocalDate dateOfBirth = dateOfBirthPicker.getValue();
+        // Position buttons at the bottom
+        HBox buttonBox = new HBox(20);
+        buttonBox.setAlignment(Pos.CENTER);
+        buttonBox.getChildren().addAll(saveButton, cancelButton);
+        buttonBox.setPadding(new Insets(20, 0, 0, 0));
 
-            boolean isValid = true;
+        // Add close button (X) functionality
+        dialog.setOnCloseRequest(e -> dialog.close());
 
-            // Validate name
-            if (name == null || name.trim().isEmpty() || name.trim().length() < 3) {
-                isValid = false;
-            }
-
-            // Validate gender
-            if (gender == null) {
-                isValid = false;
-            }
-
-            // Validate date of birth
-            if (dateOfBirth == null) {
-                isValid = false;
-            }
-
-            // Enable/disable save button based on validation
-            saveButton.setDisable(!isValid);
-
-            // Change button appearance when disabled
-            if (!isValid) {
-                saveButton.setStyle(
-                        "-fx-background-color: #CCCCCC;" +
-                                "-fx-text-fill: #666666;" +
-                                "-fx-font-weight: bold;" +
-                                "-fx-font-size: 14px;" +
-                                "-fx-background-radius: 8px;" +
-                                "-fx-pref-width: 100px;" +
-                                "-fx-pref-height: 40px;" +
-                                "-fx-cursor: default;"
-                );
-            } else {
-                saveButton.setStyle(
-                        "-fx-background-color: #4CAF50;" +
-                                "-fx-text-fill: white;" +
-                                "-fx-font-weight: bold;" +
-                                "-fx-font-size: 14px;" +
-                                "-fx-background-radius: 8px;" +
-                                "-fx-pref-width: 100px;" +
-                                "-fx-pref-height: 40px;" +
-                                "-fx-cursor: hand;"
-                );
-            }
-        };
-
-        // Live validation with fade animations for name field
-        nameField.textProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal.trim().length() < 3 && !newVal.trim().isEmpty()) {
-                if (!errorLabelName.isVisible()) {
-                    errorLabelName.setText("Name must be at least 3 characters.");
-                    errorLabelName.setVisible(true);
-                    errorLabelName.setManaged(true);
-
-                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelName);
-                    fade.setFromValue(0.0);
-                    fade.setToValue(1.0);
-                    fade.play();
+        dialog.showAndWait().ifPresent(response -> {
+            if (response == saveButtonType) {
+                String name = nameField.getText();
+                Gender gender = genderComboBox.getValue();
+                LocalDate dateOfBirth = dateOfBirthPicker.getValue();
+                
+                // Gunakan selectedPhotoPath yang sudah disimpan
+                String photoPath = this.selectedPhotoPath; 
+                if (photoPath == null || photoPath.trim().isEmpty()) {
+                    photoPath = "default_photo.jpg";
+                    System.out.println("Please add a photo.");
                 }
-            } else if (newVal.trim().length() >= 3 || newVal.trim().isEmpty()) {
-                if (errorLabelName.isVisible()) {
-                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelName);
-                    fade.setFromValue(1.0);
-                    fade.setToValue(0.0);
-                    fade.setOnFinished(e -> {
-                        errorLabelName.setVisible(false);
-                        errorLabelName.setManaged(false);
-                    });
-                    fade.play();
-                }
-            }
-            validateForm.run(); // Validate form after name changes
-        });
 
-        // Add listeners for other fields to validate form
-        genderComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null && errorLabelGender.isVisible()) {
-                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelGender);
-                fade.setFromValue(1.0);
-                fade.setToValue(0.0);
-                fade.setOnFinished(e -> {
-                    errorLabelGender.setVisible(false);
-                    errorLabelGender.setManaged(false);
-                });
-                fade.play();
-            }
-            validateForm.run(); // Validate form after gender changes
-        });
+                if (name != null && !name.trim().isEmpty() &&
+                    gender != null &&
+                    dateOfBirth != null && 
+                    !photoPath.trim().isEmpty()) { 
 
-        dateOfBirthPicker.valueProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null && errorLabelDOB.isVisible()) {
-                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelDOB);
-                fade.setFromValue(1.0);
-                fade.setToValue(0.0);
-                fade.setOnFinished(e -> {
-                    errorLabelDOB.setVisible(false);
-                    errorLabelDOB.setManaged(false);
-                });
-                fade.play();
-            }
-            validateForm.run(); // Validate form after date changes
-        });
-
-        // Initial validation
-        validateForm.run();
-
-        saveButton.setOnAction(event -> {
-            System.out.println("Save clicked - Starting courier creation process");
-
-            String name = nameField.getText();
-            Gender gender = genderComboBox.getValue();
-            LocalDate dateOfBirth = dateOfBirthPicker.getValue();
-
-            // Double-check validation (this should always pass since button is disabled when invalid)
-            if (name != null && !name.trim().isEmpty() && name.trim().length() >= 3 &&
-                    gender != null && dateOfBirth != null) {
-
-                try {
-                    System.out.println("Creating courier with:");
-                    System.out.println("- Name: " + name.trim());
-                    System.out.println("- Gender: " + gender);
-                    System.out.println("- Date of Birth: " + dateOfBirth);
-                    System.out.println("- Photo Path: " + (selectedPhotoPath != null ? selectedPhotoPath : "default_photo.jpg"));
-
-                    // Set photo path
-                    String photoPath = this.selectedPhotoPath;
-                    if (photoPath == null || photoPath.trim().isEmpty()) {
-                        photoPath = "default_photo.jpg";
+                    // CourierRepository courierRepo = new CourierRepository();
+                    Courier newCourier = new Courier(name, gender, photoPath, dateOfBirth);
+                    try {
+                        courierRepo.addItem(newCourier);
+                    } catch (IOException e1) {
                     }
 
-                    // Create new courier
-                    Courier newCourier = new Courier(
-                            name.trim(),
-                            gender,
-                            photoPath,
-                            dateOfBirth
-                    );
-
-                    // Save courier to repository
-                    courierRepo.addItem(newCourier);
-                    System.out.println("Courier saved successfully with ID: " + newCourier.getID());
-
-                    // Update pagination and reload data
                     calculateTotalPages();
                     updatePagination();
-                    loadData();
+                    loadCurrentPageData();
 
-                    // Close dialog
-                    dialog.close();
+                    System.out.println("New courier added: " + newCourier.getCourierName() + " with photo: " + newCourier.getPhoto());
 
-                } catch (Exception e) {
-                    System.err.println("Exception during courier creation: " + e.getMessage());
-                    e.printStackTrace();
-                }
-
-            } else {
-                // Show error labels for invalid fields (this should rarely happen since button is disabled)
-                if (name == null || name.trim().isEmpty() || name.trim().length() < 3) {
-                    if (!errorLabelName.isVisible()) {
-                        errorLabelName.setText(name == null || name.trim().isEmpty() ?
-                                "Name is required." : "Name must be at least 3 characters.");
-                        errorLabelName.setVisible(true);
-                        errorLabelName.setManaged(true);
-
-                        FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelName);
-                        fade.setFromValue(0.0);
-                        fade.setToValue(1.0);
-                        fade.play();
-                    }
-                }
-
-                if (gender == null) {
-                    if (!errorLabelGender.isVisible()) {
-                        errorLabelGender.setText("Please select a gender.");
-                        errorLabelGender.setVisible(true);
-                        errorLabelGender.setManaged(true);
-
-                        FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelGender);
-                        fade.setFromValue(0.0);
-                        fade.setToValue(1.0);
-                        fade.play();
-                    }
-                }
-
-                if (dateOfBirth == null) {
-                    if (!errorLabelDOB.isVisible()) {
-                        errorLabelDOB.setText("Please select date of birth.");
-                        errorLabelDOB.setVisible(true);
-                        errorLabelDOB.setManaged(true);
-
-                        FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelDOB);
-                        fade.setFromValue(0.0);
-                        fade.setToValue(1.0);
-                        fade.play();
-                    }
+                } else {
+                    Alert alert = new Alert(Alert.AlertType.WARNING);
+                    alert.setTitle("Incomplete Information");
+                    alert.setHeaderText("Please fill in all required fields and select a photo for the new courier.");
+                    alert.showAndWait();
                 }
             }
-            event.consume();
         });
-
-        dialog.showAndWait();
     }
 
     public void showEditCourierDialog(Courier courier) {
@@ -947,7 +807,8 @@ public class CourierController implements Initializable {
             this.selectedPhotoPath = null;
         }
 
-        // --- Event handler for photo selection ---
+
+        // --- Event handler for photo selection (sama seperti Add) ---
         selectPhotoButton.setOnAction(event -> {
             FileChooser fileChooser = new FileChooser();
             fileChooser.setTitle("Select Courier Photo");
@@ -974,125 +835,57 @@ public class CourierController implements Initializable {
         });
 
         // --- Create labels with proper styling ---
+        String labelStyle = "-fx-font-size: 16px;" +
+                "-fx-font-weight: bold;" +
+                "-fx-text-fill: #333333;" +
+                "-fx-padding: 0 0 8px 0;";
+
         Label nameLabel = new Label("Full Name:");
-        Label genderLabel = new Label("Gender:");
-        Label dateOfBirthLabel = new Label("Date of Birth:");
-        Label photoLabel = new Label("Photo:");
-
-        String labelStyle = "-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333333; -fx-padding: 15px 0 8px 0;";
         nameLabel.setStyle(labelStyle);
-        genderLabel.setStyle(labelStyle);
-        dateOfBirthLabel.setStyle(labelStyle);
-        photoLabel.setStyle(labelStyle);
 
-        // Error Labels - initially hidden and not managed
-        Label errorLabelName = new Label("Name must be at least 3 characters.");
-        errorLabelName.setStyle(
-                "-fx-text-fill: #E74C3C;" +
-                        "-fx-font-size: 12px;" +
-                        "-fx-padding: 0 0 15px 0;"
-        );
-        errorLabelName.setVisible(false);
-        errorLabelName.setManaged(false);
+        String subsequentLabelStyle = "-fx-font-size: 16px;" +
+                "-fx-font-weight: bold;" +
+                "-fx-text-fill: #333333;" +
+                "-fx-padding: 15px 0 8px 0;";
 
-        Label errorLabelGender = new Label("Please select a gender.");
-        errorLabelGender.setStyle("-fx-text-fill: red; -fx-font-size: 12px;");
-        errorLabelGender.setVisible(false);
-        errorLabelGender.setManaged(false);
+        Label genderLabel = new Label("Gender:");
+        genderLabel.setStyle(subsequentLabelStyle);
 
-        Label errorLabelDOB = new Label("Please select date of birth.");
-        errorLabelDOB.setStyle("-fx-text-fill: red; -fx-font-size: 12px;");
-        errorLabelDOB.setVisible(false);
-        errorLabelDOB.setManaged(false);
+        Label dateOfBirthLabel = new Label("Date of Birth:");
+        dateOfBirthLabel.setStyle(subsequentLabelStyle);
 
-        // --- Create form layout ---
-        VBox formLayout = new VBox(8);
-        formLayout.setPadding(new Insets(20));
+        Label photoLabel = new Label("Photo:");
+        photoLabel.setStyle(subsequentLabelStyle);
+
+
+        // --- Create form layout (sama seperti Add) ---
+        VBox formLayout = new VBox();
+        formLayout.setSpacing(8);
         formLayout.getChildren().addAll(
                 photoLabel,
                 selectPhotoButton,
                 photoPreview,
                 nameLabel,
                 nameField,
-                errorLabelName,
                 genderLabel,
                 genderComboBox,
-                errorLabelGender,
                 dateOfBirthLabel,
-                dateOfBirthPicker,
-                errorLabelDOB
+                dateOfBirthPicker
         );
+        formLayout.setPadding(new Insets(20, 20, 20, 20));
 
         dialog.getDialogPane().setContent(formLayout);
 
-        // --- Create custom buttons ---
+        // --- Create custom buttons (sama seperti Add) ---
         ButtonType saveButtonType = new ButtonType("SAVE", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelButtonType = new ButtonType("CANCEL", ButtonBar.ButtonData.CANCEL_CLOSE);
+
         dialog.getDialogPane().getButtonTypes().addAll(cancelButtonType, saveButtonType);
 
-        Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
-        saveButton.setStyle(
-                "-fx-background-color: #4CAF50;" +
-                        "-fx-text-fill: white;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-font-size: 14px;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-pref-width: 100px;" +
-                        "-fx-pref-height: 40px;" +
-                        "-fx-cursor: hand;"
-        );
-
-        Button cancelButton = (Button) dialog.getDialogPane().lookupButton(cancelButtonType);
-        cancelButton.setStyle(
-                "-fx-background-color: #F44336;" +
-                        "-fx-text-fill: white;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-font-size: 14px;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-pref-width: 100px;" +
-                        "-fx-pref-height: 40px;" +
-                        "-fx-cursor: hand;"
-        );
-
-        // Method to validate form and update save button state
-        Runnable validateForm = () -> {
-            String name = nameField.getText();
-            Gender gender = genderComboBox.getValue();
-            LocalDate dateOfBirth = dateOfBirthPicker.getValue();
-
-            boolean isValid = true;
-
-            // Validate name
-            if (name == null || name.trim().isEmpty() || name.trim().length() < 3) {
-                isValid = false;
-            }
-
-            // Validate gender
-            if (gender == null) {
-                isValid = false;
-            }
-
-            // Validate date of birth
-            if (dateOfBirth == null) {
-                isValid = false;
-            }
-
-            // Enable/disable save button based on validation
-            saveButton.setDisable(!isValid);
-
-            // Change button appearance when disabled
-            if (!isValid) {
-                saveButton.setStyle(
-                        "-fx-background-color: #CCCCCC;" +
-                                "-fx-text-fill: #666666;" +
-                                "-fx-font-weight: bold;" +
-                                "-fx-font-size: 14px;" +
-                                "-fx-background-radius: 8px;" +
-                                "-fx-pref-width: 100px;" +
-                                "-fx-pref-height: 40px;" +
-                                "-fx-cursor: default;"
-                );
-            } else {
+        // --- Style the buttons after they are added to the dialog pane ---
+        Platform.runLater(() -> {
+            Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
+            if (saveButton != null) {
                 saveButton.setStyle(
                         "-fx-background-color: #4CAF50;" +
                                 "-fx-text-fill: white;" +
@@ -1104,168 +897,73 @@ public class CourierController implements Initializable {
                                 "-fx-cursor: hand;"
                 );
             }
-        };
 
-        // Live validation with fade animations for name field
-        nameField.textProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal.trim().length() < 3 && !newVal.trim().isEmpty()) {
-                if (!errorLabelName.isVisible()) {
-                    errorLabelName.setText("Name must be at least 3 characters.");
-                    errorLabelName.setVisible(true);
-                    errorLabelName.setManaged(true);
-
-                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelName);
-                    fade.setFromValue(0.0);
-                    fade.setToValue(1.0);
-                    fade.play();
-                }
-            } else if (newVal.trim().length() >= 3 || newVal.trim().isEmpty()) {
-                if (errorLabelName.isVisible()) {
-                    FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelName);
-                    fade.setFromValue(1.0);
-                    fade.setToValue(0.0);
-                    fade.setOnFinished(e -> {
-                        errorLabelName.setVisible(false);
-                        errorLabelName.setManaged(false);
-                    });
-                    fade.play();
-                }
+            Button cancelButton = (Button) dialog.getDialogPane().lookupButton(cancelButtonType);
+            if (cancelButton != null) {
+                cancelButton.setStyle(
+                        "-fx-background-color: #F44336;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-font-weight: bold;" +
+                                "-fx-font-size: 14px;" +
+                                "-fx-background-radius: 8px;" +
+                                "-fx-pref-width: 100px;" +
+                                "-fx-pref-height: 40px;" +
+                                "-fx-cursor: hand;"
+                );
             }
-            validateForm.run(); // Validate form after name changes
-        });
-
-        // Add listeners for other fields to validate form
-        genderComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null && errorLabelGender.isVisible()) {
-                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelGender);
-                fade.setFromValue(1.0);
-                fade.setToValue(0.0);
-                fade.setOnFinished(e -> {
-                    errorLabelGender.setVisible(false);
-                    errorLabelGender.setManaged(false);
-                });
-                fade.play();
-            }
-            validateForm.run(); // Validate form after gender changes
-        });
-
-        dateOfBirthPicker.valueProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null && errorLabelDOB.isVisible()) {
-                FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelDOB);
-                fade.setFromValue(1.0);
-                fade.setToValue(0.0);
-                fade.setOnFinished(e -> {
-                    errorLabelDOB.setVisible(false);
-                    errorLabelDOB.setManaged(false);
-                });
-                fade.play();
-            }
-            validateForm.run(); // Validate form after date changes
-        });
-
-        // Initial validation
-        validateForm.run();
-
-        saveButton.setOnAction(event -> {
-            System.out.println("Save clicked - Starting courier update process");
-
-            String name = nameField.getText();
-            Gender gender = genderComboBox.getValue();
-            LocalDate dateOfBirth = dateOfBirthPicker.getValue();
-
-            // Double-check validation (this should always pass since button is disabled when invalid)
-            if (name != null && !name.trim().isEmpty() && name.trim().length() >= 3 &&
-                    gender != null && dateOfBirth != null) {
-
-                try {
-                    System.out.println("Updating courier with:");
-                    System.out.println("- Name: " + name.trim());
-                    System.out.println("- Gender: " + gender);
-                    System.out.println("- Date of Birth: " + dateOfBirth);
-                    System.out.println("- Photo Path: " + (selectedPhotoPath != null ? selectedPhotoPath : courier.getPhoto()));
-
-                    // Set photo path
-                    String photoPath = this.selectedPhotoPath;
-                    if (photoPath == null || photoPath.trim().isEmpty()) {
-                        photoPath = courier.getPhoto(); // Keep existing photo if no new photo selected
-                    }
-
-                    // Update courier properties
-                    courier.setCourierName(name.trim());
-                    courier.setGender(gender);
-                    courier.setBirthDate(dateOfBirth);
-                    courier.setPhoto(photoPath);
-
-                    // Update courier in repository
-                    courierRepo.update(courier);
-                    System.out.println("Courier updated successfully with ID: " + courier.getID());
-
-                    // Update pagination and reload data
-                    calculateTotalPages();
-                    updatePagination();
-                    loadData();
-
-                    // Close dialog
-                    dialog.close();
-
-                } catch (Exception e) {
-                    System.err.println("Exception during courier update: " + e.getMessage());
-                    e.printStackTrace();
-                    Alert errorAlert = new Alert(Alert.AlertType.ERROR);
-                    errorAlert.setTitle("Update Error");
-                    errorAlert.setHeaderText("Failed to update courier.");
-                    errorAlert.setContentText("Error: " + e.getMessage());
-                    errorAlert.showAndWait();
-                }
-
-            } else {
-                // Show error labels for invalid fields (this should rarely happen since button is disabled)
-                if (name == null || name.trim().isEmpty() || name.trim().length() < 3) {
-                    if (!errorLabelName.isVisible()) {
-                        errorLabelName.setText(name == null || name.trim().isEmpty() ?
-                                "Name is required." : "Name must be at least 3 characters.");
-                        errorLabelName.setVisible(true);
-                        errorLabelName.setManaged(true);
-
-                        FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelName);
-                        fade.setFromValue(0.0);
-                        fade.setToValue(1.0);
-                        fade.play();
-                    }
-                }
-
-                if (gender == null) {
-                    if (!errorLabelGender.isVisible()) {
-                        errorLabelGender.setText("Please select a gender.");
-                        errorLabelGender.setVisible(true);
-                        errorLabelGender.setManaged(true);
-
-                        FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelGender);
-                        fade.setFromValue(0.0);
-                        fade.setToValue(1.0);
-                        fade.play();
-                    }
-                }
-
-                if (dateOfBirth == null) {
-                    if (!errorLabelDOB.isVisible()) {
-                        errorLabelDOB.setText("Please select date of birth.");
-                        errorLabelDOB.setVisible(true);
-                        errorLabelDOB.setManaged(true);
-
-                        FadeTransition fade = new FadeTransition(Duration.millis(300), errorLabelDOB);
-                        fade.setFromValue(0.0);
-                        fade.setToValue(1.0);
-                        fade.play();
-                    }
-                }
-            }
-            event.consume();
         });
 
         // Add close button (X) functionality
         dialog.setOnCloseRequest(e -> dialog.close());
 
-        dialog.showAndWait();
+        dialog.showAndWait().ifPresent(response -> {
+            if (response == saveButtonType) {
+                String name = nameField.getText();
+                Gender gender = genderComboBox.getValue();
+                LocalDate dateOfBirth = dateOfBirthPicker.getValue();
+                
+                String photoPath = this.selectedPhotoPath; 
+                if (photoPath == null || photoPath.trim().isEmpty()) {
+                    Alert noPhotoAlert = new Alert(Alert.AlertType.WARNING);
+                    noPhotoAlert.setTitle("Missing Photo");
+                    noPhotoAlert.setHeaderText(null);
+                    noPhotoAlert.setContentText("Please select a photo for the courier.");
+                    noPhotoAlert.showAndWait();
+                    return;
+                }
+
+                if (name != null && !name.trim().isEmpty() &&
+                    gender != null &&
+                    dateOfBirth != null) {
+                    
+                    courier.setCourierName(name);
+                    courier.setGender(gender);
+                    courier.setBirthDate(dateOfBirth);
+                    courier.setPhoto(photoPath);
+
+                    // CourierRepository courierRepo = new CourierRepository();
+                    try {
+                        courierRepo.update(courier);
+
+                    } catch (IOException e1) {
+                        Alert errorAlert = new Alert(Alert.AlertType.ERROR, "Failed to update courier: " + e1.getMessage());
+                        errorAlert.showAndWait();
+                    }
+
+                    calculateTotalPages();
+                    updatePagination();
+                    loadCurrentPageData();
+                    // courierTable.refresh();
+
+                    System.out.println("Courier updated: " + courier.getCourierName() + " with photo: " + courier.getPhoto());
+
+                } else {
+                    Alert alert = new Alert(Alert.AlertType.WARNING);
+                    alert.setTitle("Incomplete Information");
+                    alert.setHeaderText("Please fill in all required fields.");
+                    alert.showAndWait();
+                }
+            }
+        });
     }
 }

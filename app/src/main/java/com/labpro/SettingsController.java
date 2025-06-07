@@ -1,10 +1,10 @@
- package com.labpro;
+package com.labpro;
 
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-
+import com.labpro.plugin.PluginLoader;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
 import com.labpro.service.SessionManager;
@@ -31,7 +31,7 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class SettingsController implements Initializable {
+ public class SettingsController implements Initializable {
 
     // FXML Components
     @FXML private ScrollPane mainScrollPane;
@@ -134,8 +134,9 @@ public class SettingsController implements Initializable {
         File selectedFile = fileChooser.showOpenDialog(stage);
 
         if (selectedFile != null) {
-            // Here you would implement the actual plugin loading logic
-            showSuccessAlert("Plugin Loaded", "Plugin '" + selectedFile.getName() + "' has been loaded successfully.");
+            // Load active plugins to PluginLoader static atribut: List<Plugin> plugins
+            PluginLoader.loadNewPlugin(selectedFile.getAbsolutePath());
+            showSuccessAlert("Plugin Loaded", "Plugin '" + selectedFile.getName() + " at " + selectedFile.getAbsolutePath() + " has been loaded successfully.");
         }
     }
 

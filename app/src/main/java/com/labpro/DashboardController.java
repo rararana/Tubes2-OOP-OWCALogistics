@@ -110,7 +110,7 @@ public class DashboardController implements Initializable {
             }
         });
 
-        menuItem.setOnMouseExited(e -> {
+        menuItem.setOnMouseExited   (e -> {
             if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
                 String style = menuItem.getStyle();
                 if (style.contains("; -fx-background-color: rgba(255,255,255,0.05)")) {

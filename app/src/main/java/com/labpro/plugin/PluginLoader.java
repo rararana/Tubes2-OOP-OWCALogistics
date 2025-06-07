@@ -1,5 +1,7 @@
 package com.labpro.plugin;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.io.File;
 import java.io.InputStream;
 import java.lang.reflect.Modifier;
@@ -10,24 +12,50 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
 public class PluginLoader {
+    static List<Plugin> plugins = new ArrayList<>();
+    static List<String> pluginPaths = new ArrayList<>();
 
-    public static List<Plugin> loadPluginsFromJar(String jarPath) {
-        List<Plugin> plugins = new ArrayList<>();
+    public PluginLoader() {}
+
+    private List<String> pluginsInstance;
+    public List<String> getPluginsInstance() { return pluginsInstance; }
+    public void setPluginsInstance(List<String> plugins) { this.pluginsInstance = plugins; }
+
+    public static void setPluginPaths(List<String> inputPluginPath) {
+        pluginPaths = inputPluginPath;
+        for (String path : pluginPaths ) {
+            loadPluginsFromJar(path);
+        }
+    }
+    @JsonIgnore
+    public static List<String> getPluginPaths() { return pluginPaths; }
+    @JsonIgnore
+    public static List<Plugin> getPlugins() { return plugins; }
+
+    public static void loadNewPlugin(String jarPath) {
+        pluginPaths.add(jarPath);
+        loadPluginsFromJar(jarPath);
+    }
+
+    public static void loadPluginsFromJar(String jarPath) {
         try {
             File file = new File(jarPath);
             URL jarUrl = file.toURI().toURL();
             URLClassLoader classLoader = new URLClassLoader(new URL[]{jarUrl}, Plugin.class.getClassLoader());
 
+            System.out.println("DEBUGG1 " + jarPath);
             try (JarFile jarFile = new JarFile(file)) {
                 Enumeration<JarEntry> entries = jarFile.entries();
+
+                System.out.println("DEBUGG2");
 
                 while (entries.hasMoreElements()) {
                     JarEntry entry = entries.nextElement();
                     String name = entry.getName();
 
                     if (name.endsWith(".class")) {
-                        String className = name.replace('/', '.').replace(".class", "");
-
+                        String className = name.replace("//", ".").replace('/', '.').replace(".class", "");
+                        System.out.println(className);
                         try {
                             Class<?> cls = classLoader.loadClass(className);
 
@@ -35,7 +63,7 @@ public class PluginLoader {
                                 Plugin plugin = (Plugin) cls.getDeclaredConstructor().newInstance();
                                 plugins.add(plugin);
                             }
-
+                            System.out.println("LOAD " + name + " BERHASIL");
                         } catch (Throwable e) {
                             // Ignore classes that can't be loaded/instantiated
                             System.err.println("Skipping class " + className + ": " + e);
@@ -47,6 +75,5 @@ public class PluginLoader {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return plugins;
     }
 }
