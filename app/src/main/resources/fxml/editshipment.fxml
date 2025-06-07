@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
@@ -13,9 +16,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.collections.FXCollections?>
-<?import java.lang.String?>
 <BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.EditShipmentController">
     <left>
         <!-- Sidebar Menu -->
@@ -424,7 +424,7 @@
                                         <Font name="System Bold" size="14.0" />
                                     </font>
                                 </Button>
-                                <Button fx:id="saveBtn" mnemonicParsing="false" onMouseClicked="#handleSave" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #4A5FBF; -fx-text-fill: white; -fx-background-radius: 8;" text="Update">
+                                <Button fx:id="saveBtn" mnemonicParsing="false" onMouseClicked="#handleSave" prefHeight="40.0" prefWidth="106.0" style="-fx-background-color: #4A5FBF; -fx-text-fill: white; -fx-background-radius: 8;" text="Update">
                                     <font>
                                         <Font name="System Bold" size="14.0" />
                                     </font>
