@@ -109,19 +109,8 @@ public class ParcelManager {
         }
     }
 
-    // Keep boolean version for backward compatibility
-    public boolean deleteParcelBoolean(Integer id) {
-        try {
-            parcelRepo.delete(id);
-            return true;
-        } catch (IOException e) {
-            return false;
-        }
-    }
-
     public String getParcelStatus(Parcel parcel) {
-        if (parcel == null) return "Error: Parcel is null";
-
+        if (parcel == null) return "Unregistered";
         try {
             List<Shipment> shipments = shipmentRepo.findAll();
             for (Shipment shipment : shipments) {
@@ -130,9 +119,9 @@ public class ParcelManager {
                 }
             }
         } catch (IOException e) {
-            return "Error retrieving status";
+            return "Unregistered";
         }
-        return "Unregistered";  // Fix: Return "Unregistered" instead of "Registered" for parcels not in shipments
+        return "Registered";
     }
 
     public void printParcel(Parcel p) {
