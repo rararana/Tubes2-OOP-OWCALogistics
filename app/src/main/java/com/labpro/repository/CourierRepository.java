@@ -8,7 +8,7 @@ import com.labpro.model.Courier;
 
 public class CourierRepository extends Repository<Courier, Integer> {
     public CourierRepository(){
-        super("data/courier.json", Courier.class);
+        super("data/courier.json", Courier.class); 
     }
 
     public CourierRepository(String filepath){

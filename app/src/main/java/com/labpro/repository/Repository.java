@@ -20,30 +20,30 @@ public class Repository<T extends Identifiable<ID>, ID> {
         assert filePath != null;
         assert type != null;
         this.dataStore = new DataStore(filePath);
-        System.out.println("Loading courier data from: " + new File(filePath).getAbsolutePath());
+        System.out.println("Loading data from: " + new File(filePath).getAbsolutePath());
         this.type = type;
     }
 
     public void addItem(T item) throws IOException {
         assert item != null : "File path must not be null";
-        ObservableList<T> data = dataStore.readList(type);
+        ObservableList<T> data = dataStore.readListXml(type);
         data.add(item);
-        dataStore.writeList(data);
+        dataStore.writeListXml(data);
     }
 
     public void update(T item) throws IOException {
         assert item != null : "Item must not be null";
         assert item.getID() != null : "Item id must not be null";
-        List<T> list = dataStore.readList(type);
+        List<T> list = dataStore.readListXml(type);
         List<T> updated = list.stream()
                 .map(existing -> existing.getID().equals(item.getID()) ? item : existing)
                 .collect(Collectors.toList());
-        dataStore.writeList(updated);
+        dataStore.writeListXml(updated);
     }
 
     public T findByID(ID id) throws IOException {
         assert id != null : "Id must not be null";
-        List<T> list = dataStore.readList(type);
+        List<T> list = dataStore.readListXml(type);
         return list.stream()
                 .filter(item -> item.getID().equals(id))
                 .findFirst()
@@ -52,7 +52,7 @@ public class Repository<T extends Identifiable<ID>, ID> {
 
     public ObservableList<T> findAll() throws IOException {
         try {
-            return dataStore.readList(type);
+            return dataStore.readListXml(type);
         } catch (IOException e) {
             System.out.println("Error in reading file " + e);
             return FXCollections.observableArrayList();
@@ -61,24 +61,24 @@ public class Repository<T extends Identifiable<ID>, ID> {
 
     public boolean delete(ID id) throws IOException {
         assert id != null : "Id must not be null";
-        List<T> data = dataStore.readList(type);
+        List<T> data = dataStore.readListXml(type);
         List<T> updated = data.stream()
                 .filter(item -> !item.getID().equals(id))
                 .collect(Collectors.toList());
         boolean deleted = updated.size() != data.size();
         if (deleted) {
-            dataStore.writeList(updated);
+            dataStore.writeListXml(updated);
         }
         return deleted;
     }
 
     public void saveAll(List <T> list) throws IOException {
-        dataStore.writeList(list);
+        dataStore.writeListXml(list);
     }
 
     public ID getLastID() {
         try {
-            ObservableList<T> list = dataStore.readList(type);
+            ObservableList<T> list = dataStore.readListXml(type);
             if (list.isEmpty()) return null;
             ID maxId = list.stream()
                     .max((a, b) -> {

@@ -64,20 +64,27 @@ public class DashboardController implements Initializable {
     private Authentication auth = new Authentication();
     private ShipmentManager shipmentMgr = new ShipmentManager();
     private ObservableList<ShipmentSummary> ShipmentList;
-    private CourierDashboard dashboard = new CourierDashboard(SessionManager.getInstance().getCurrentUser().getCourier().getID());
+    private CourierDashboard dashboard;
     private int currentPage = 1;
     private int totalPages = 2;
     private int itemsPerPage = 8;
-    private Courier currentCourier = SessionManager.getInstance().getCurrentUser().getCourier();
+    private Courier currentCourier;
 
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        currentCourier = SessionManager.getInstance().getCurrentUser().getCourier();
+         if (currentCourier == null || currentCourier.getID() == null) {
+            System.out.println("Courier or Courier ID is null!");
+            return; 
+        }
+        dashboard = new CourierDashboard(currentCourier.getID());
         setupTableColumns();
         loadShipmentSummary();
         setupPagination();
         updatePageLabel();
         setupMenuHoverEffects();
+        
 
         // Load image from relative path or resource
         String photoPath = currentCourier.getPhoto();
