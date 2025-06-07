@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+
 import com.labpro.plugin.PluginLoader;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
@@ -186,7 +187,13 @@ import javafx.util.Duration;
         }
 
         String newPath = selectedDirectory.getAbsolutePath();
+        fileStorageField.setText(newPath);
+
+        String fmt = fileFormatComboBox.getValue();
+        boolean isJson = fmt != null && fmt.startsWith("JSON"); 
+
         RepositoryManager.getInstance().setBaseFilePath(newPath);
+        RepositoryManager.getInstance().setIsJson(isJson);
 
         showSuccessAlert("Directory Saved", "All repository file paths have been updated to:\n" + newPath);
     }
