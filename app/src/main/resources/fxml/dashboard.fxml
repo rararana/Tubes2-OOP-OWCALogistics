@@ -44,7 +44,7 @@
                                         <Image url="@../icon/OverviewIcon.png" />
                                     </image>
                                 </ImageView>
-                                <Label text="Dashboard" textFill="#A8B3FF">
+                                <Label text="Dashboard" textFill="WHITE">
                                     <font>
                                         <Font size="14.0" />
                                     </font>
@@ -60,7 +60,7 @@
                                         <Image url="@../icon/ProfileIcon.png" />
                                     </image>
                                 </ImageView>
-                                <Label text="Profile" textFill="WHITE">
+                                <Label text="Profile" textFill="#A8B3FF">
                                     <font>
                                         <Font size="14.0" />
                                     </font>
@@ -114,7 +114,7 @@
                         <Region HBox.hgrow="ALWAYS" />
                         <VBox alignment="CENTER_RIGHT" spacing="5.0">
                             <children>
-                                <Label text="Username" textFill="#666666">
+                                <Label fx:id="usernameField" text="Username" textFill="#666666">
                                     <font>
                                         <Font size="12.0" />
                                     </font>

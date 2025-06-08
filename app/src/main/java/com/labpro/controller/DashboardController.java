@@ -7,6 +7,7 @@ import java.util.ResourceBundle;
 import com.labpro.enums.Status;
 import com.labpro.model.Courier;
 import com.labpro.model.Shipment;
+import com.labpro.model.User;
 import com.labpro.service.Authentication;
 import com.labpro.service.SessionManager;
 import com.labpro.service.ShipmentManager;
@@ -50,6 +51,7 @@ public class DashboardController implements Initializable {
     @FXML private TableColumn<ShipmentSummary, Void> actionsColumn;
 
     @FXML private Label pageLabel;
+    @FXML private Label usernameField;
     @FXML private Button prevBtn;
     @FXML private Button nextBtn;
     @FXML private Button avatarBtn;
@@ -68,7 +70,6 @@ public class DashboardController implements Initializable {
     private int itemsPerPage = 8;
     private final Courier currentCourier = SessionManager.getInstance().getCurrentUser().getCourier();
 
-
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         setupTableColumns();
@@ -76,6 +77,7 @@ public class DashboardController implements Initializable {
         setupPagination();
         updatePageLabel();
         setupMenuHoverEffects();
+        setUsernameField();
 
         // Load image from relative path or resource
         String photoPath = currentCourier.getPhoto();
@@ -94,6 +96,11 @@ public class DashboardController implements Initializable {
         avatarBtn.setText(""); // ensure no text shows
     }
 
+    private void setUsernameField(){
+        Courier currUser = SessionManager.getInstance().getCurrentUser().getCourier();
+        usernameField.setText(currUser.getCourierName());
+    }
+
     private void setupMenuHoverEffects() {
         addMenuHoverEffect(profileMenuItem);
         addMenuHoverEffect(logoutMenuItem);
@@ -108,7 +115,7 @@ public class DashboardController implements Initializable {
             }
         });
 
-        menuItem.setOnMouseExited   (e -> {
+        menuItem.setOnMouseExited(e -> {
             if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
                 String style = menuItem.getStyle();
                 if (style.contains("; -fx-background-color: rgba(255,255,255,0.05)")) {
@@ -131,6 +138,7 @@ public class DashboardController implements Initializable {
             private final Button saveBtn = new Button("SAVE");
             private final Button cancelBtn = new Button("CANCEL");
             private final HBox actionBox = new HBox(10);
+            // Store original status per row using a Map or store it in the ShipmentSummary object
             private Status originalStatus;
 
             {
@@ -144,59 +152,168 @@ public class DashboardController implements Initializable {
 
                 // Edit button action
                 editBtn.setOnAction(e -> {
-                    ShipmentSummary data = getTableView().getItems().get(getIndex());
-                    originalStatus = data.getStatus();
-                    data.setEditing(true);
-                    updateActionButtons();
-                    getTableView().refresh();
+                    if (getIndex() >= 0 && getIndex() < getTableView().getItems().size()) {
+                        ShipmentSummary data = getTableView().getItems().get(getIndex());
+                        // Store the original status before editing
+                        originalStatus = data.getStatus();
+                        System.out.println("Storing original status: " + originalStatus); // Debug
+
+                        data.setEditing(true);
+                        updateActionButtons();
+
+                        // Refresh only the current row, not the entire table
+                        getTableView().refresh();
+                    }
                 });
 
                 // Save button action
                 saveBtn.setOnAction(e -> {
-                    ShipmentSummary data = getTableView().getItems().get(getIndex());
-                    data.setEditing(false);
-                    Shipment editedShipment = shipmentMgr.getShipmentByID(data.getId());
-                    if (editedShipment.canUpdateStatus(data.getStatus())){
-                        editedShipment.setCurrStatus(data.getStatus());
-                        editedShipment.updateCurrStatus();
-                        editedShipment.setUpdateDate(); 
-                        shipmentMgr.updateShipment(editedShipment);
-                    } else{
-                        showError("Update shipment failed", "Cannot revert to a previous status.");
-                    }
+                    try {
+                        if (getIndex() >= 0 && getIndex() < getTableView().getItems().size()) {
+                            ShipmentSummary data = getTableView().getItems().get(getIndex());
 
-                    updateActionButtons();
-                    getTableView().refresh();
+                            // Get selected status from ComboBox
+                            Status newStatus = null;
+
+                            // Find the status ComboBox in the status column
+                            TableCell<ShipmentSummary, String> statusCell = null;
+                            for (javafx.scene.Node node : getTableView().lookupAll(".table-cell")) {
+                                if (node instanceof TableCell) {
+                                    TableCell<?, ?> cell = (TableCell<?, ?>) node;
+                                    if (cell.getTableColumn() == statusColumn &&
+                                            cell.getTableRow() != null &&
+                                            cell.getTableRow().getIndex() == getIndex()) {
+                                        if (cell.getGraphic() instanceof ComboBox) {
+                                            ComboBox<Status> combo = (ComboBox<Status>) cell.getGraphic();
+                                            newStatus = combo.getValue();
+                                        }
+                                        break;
+                                    }
+                                }
+                            }
+
+                            // Fallback: if we can't find the ComboBox, keep current status
+                            if (newStatus == null) {
+                                newStatus = data.getStatus();
+                            }
+
+                            System.out.println("Attempting to save status: " + originalStatus + " -> " + newStatus); // Debug
+
+                            Shipment editedShipment = shipmentMgr.getShipmentByID(data.getId());
+
+                            if (editedShipment != null && editedShipment.canUpdateStatus(newStatus)) {
+                                editedShipment.setCurrStatus(newStatus);
+                                editedShipment.updateCurrStatus();
+                                editedShipment.setUpdateDate();
+
+                                // Update in database
+                                boolean updateSuccess = shipmentMgr.updateShipment(editedShipment);
+
+                                if (updateSuccess) {
+                                    // Update the data object
+                                    data.setStatus(newStatus);
+
+                                    updateOriginalShipmentData(data);
+                                    data.setEditing(false);
+                                    updateActionButtons();
+
+                                    showInfo("Update Success", "Shipment status updated successfully.");
+                                } else {
+                                    showError("Update Failed", "Failed to update shipment in database.");
+                                    if (originalStatus != null) {
+                                        data.setStatus(originalStatus);
+                                    }
+                                    data.setEditing(false);
+                                    updateActionButtons();
+                                }
+                            } else {
+                                String errorMsg = "Cannot update status";
+                                if (editedShipment != null) {
+                                    errorMsg = "Cannot change status to " + newStatus +
+                                            ". Status transitions may be restricted.";
+                                }
+                                showError("Update Shipment Failed", errorMsg);
+
+                                if (originalStatus != null) {
+                                    data.setStatus(originalStatus);
+                                }
+                                data.setEditing(false);
+                                updateActionButtons();
+                            }
+
+                            // Refresh the table row
+                            getTableView().refresh();
+                        }
+
+                    } catch (Exception ex) {
+                        ex.printStackTrace();
+                        showError("Error", "An error occurred while saving: " + ex.getMessage());
+
+                        if (getIndex() >= 0 && getIndex() < getTableView().getItems().size()) {
+                            ShipmentSummary data = getTableView().getItems().get(getIndex());
+                            if (originalStatus != null) {
+                                data.setStatus(originalStatus);
+                            }
+                            data.setEditing(false);
+                            updateActionButtons();
+                            getTableView().refresh();
+                        }
+                    }
                 });
 
-                // Cancel button action
                 cancelBtn.setOnAction(e -> {
-                    ShipmentSummary data = getTableView().getItems().get(getIndex());
-                    data.setStatus(originalStatus);
-                    data.setEditing(false);
-                    updateActionButtons();
-                    getTableView().refresh();
+                    try {
+                        if (getIndex() >= 0 && getIndex() < getTableView().getItems().size()) {
+                            ShipmentSummary data = getTableView().getItems().get(getIndex());
+                            System.out.println("Canceling - Original status: " + originalStatus);
+
+                            if (originalStatus != null) {
+                                data.setStatus(originalStatus);
+                                System.out.println("Reverted to: " + data.getStatus());
+                            } else {
+                                System.out.println("Warning: originalStatus is null!");
+                                for (ShipmentSummary original : ShipmentList) {
+                                    if (original.getId() == data.getId()) {
+                                        data.setStatus(original.getStatus());
+                                        break;
+                                    }
+                                }
+                            }
+
+                            data.setEditing(false);
+                            updateActionButtons();
+                            getTableView().refresh();
+                        }
+
+                    } catch (Exception ex) {
+                        ex.printStackTrace();
+                        showError("Error", "An error occurred while canceling: " + ex.getMessage());
+                    }
                 });
 
                 updateActionButtons();
             }
 
             private void updateActionButtons() {
-                if (getIndex() >= 0 && getIndex() < getTableView().getItems().size()) {
-                    ShipmentSummary data = getTableView().getItems().get(getIndex());
-                    actionBox.getChildren().clear();
-                    if (data.isEditing()) {
-                        actionBox.getChildren().addAll(saveBtn, cancelBtn);
-                    } else {
-                        actionBox.getChildren().add(editBtn);
+                try {
+                    if (getIndex() >= 0 && getIndex() < getTableView().getItems().size()) {
+                        ShipmentSummary data = getTableView().getItems().get(getIndex());
+                        actionBox.getChildren().clear();
+                        if (data.isEditing()) {
+                            actionBox.getChildren().addAll(saveBtn, cancelBtn);
+                        } else {
+                            actionBox.getChildren().add(editBtn);
+                        }
                     }
+                } catch (Exception e) {
+                    actionBox.getChildren().clear();
                 }
             }
 
             @Override
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
-                if (empty) {
+                if (empty || getIndex() < 0) {
                     setGraphic(null);
                 } else {
                     updateActionButtons();
@@ -205,7 +322,6 @@ public class DashboardController implements Initializable {
             }
         });
 
-        // Custom cell factory for status column to show ComboBox when editing
         statusColumn.setCellFactory(param -> new TableCell<ShipmentSummary, String>() {
             private final ComboBox<Status> statusComboBox = new ComboBox<>();
             private final Label statusLabel = new Label();
@@ -214,16 +330,7 @@ public class DashboardController implements Initializable {
                 statusComboBox.getItems().addAll(Status.WaitingConfirm, Status.Proceed, Status.WaitingCourier, Status.Sent, Status.Arrived, Status.Failed);
                 statusComboBox.setStyle("-fx-font-size: 12px;");
                 statusComboBox.setPrefWidth(150);
-
                 statusLabel.setStyle("-fx-font-size: 12px; -fx-padding: 8 12; -fx-background-color: #f0f0f0; -fx-background-radius: 15; -fx-text-fill: #666;");
-
-                // Handle combo box selection
-                statusComboBox.setOnAction(e -> {
-                    if (getTableRow() != null && getTableRow().getItem() != null) {
-                        ShipmentSummary data = getTableRow().getItem();
-                        data.setStatus(statusComboBox.getValue());
-                    }
-                });
             }
 
             @Override
@@ -233,10 +340,11 @@ public class DashboardController implements Initializable {
                     setGraphic(null);
                 } else {
                     ShipmentSummary data = getTableRow().getItem();
-                    Status actualStatus = data.getStatus(); // HAPUS JANLUP
-                    String statusText = actualStatus.toString(); 
+                    Status actualStatus = data.getStatus();
+                    String statusText = actualStatus != null ? actualStatus.toString() : "Unknown";
 
                     if (data.isEditing()) {
+                        statusComboBox.setOnAction(null);
                         statusComboBox.setValue(actualStatus);
                         setGraphic(statusComboBox);
                     } else {
@@ -248,12 +356,29 @@ public class DashboardController implements Initializable {
         });
     }
 
+    private void updateOriginalShipmentData(ShipmentSummary updatedData) {
+        for (ShipmentSummary original : ShipmentList) {
+            if (original.getId() == updatedData.getId()) {
+                original.setStatus(updatedData.getStatus());
+                break;
+            }
+        }
+    }
+
     private void loadShipmentSummary() {
         ShipmentList = dashboard.getSummaryByCourierId();
+        if (ShipmentList == null) {
+            ShipmentList = FXCollections.observableArrayList();
+        }
         updateTableData();
     }
 
     private void updateTableData() {
+        if (ShipmentList == null || ShipmentList.isEmpty()) {
+            deliveryTable.setItems(FXCollections.observableArrayList());
+            return;
+        }
+
         int startIndex = (currentPage - 1) * itemsPerPage;
         int endIndex = Math.min(startIndex + itemsPerPage, ShipmentList.size());
 
@@ -266,7 +391,11 @@ public class DashboardController implements Initializable {
     }
 
     private void setupPagination() {
-        totalPages = (int) Math.ceil((double) ShipmentList.size() / itemsPerPage);
+        if (ShipmentList != null && !ShipmentList.isEmpty()) {
+            totalPages = (int) Math.ceil((double) ShipmentList.size() / itemsPerPage);
+        } else {
+            totalPages = 1;
+        }
 
         prevBtn.setOnAction(e -> handlePrevious());
         nextBtn.setOnAction(e -> handleNext());
@@ -275,7 +404,7 @@ public class DashboardController implements Initializable {
     private void updatePageLabel() {
         pageLabel.setText(currentPage + " of " + totalPages);
         prevBtn.setDisable(currentPage == 1);
-        nextBtn.setDisable(currentPage == totalPages);
+        nextBtn.setDisable(currentPage == totalPages || totalPages <= 1);
     }
 
     @FXML
@@ -298,6 +427,14 @@ public class DashboardController implements Initializable {
 
     private void showError(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    private void showInfo(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
@@ -358,10 +495,9 @@ public class DashboardController implements Initializable {
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
                 auth.logout();
-                if (!SessionManager.getInstance().isLoggedIn()){
+                if (!SessionManager.getInstance().isLoggedIn()) {
                     navigateToPage(event, "login.fxml");
                 }
-                //System.exit(0);
             }
         });
     }
