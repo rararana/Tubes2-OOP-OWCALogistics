@@ -7,7 +7,7 @@
   },
   "weight" : 364.11,
   "type" : "fashion",
-  "status" : "Registered"
+  "status" : "Unregistered"
 }, {
   "id" : 2,
   "dimension" : {
@@ -17,7 +17,7 @@
   },
   "weight" : 722.7,
   "type" : "books",
-  "status" : "Registered"
+  "status" : "Unregistered"
 }, {
   "id" : 3,
   "dimension" : {
@@ -177,7 +177,7 @@
   },
   "weight" : 202.1,
   "type" : "electronic",
-  "status" : "Unregistered"
+  "status" : "Registered"
 }, {
   "id" : 19,
   "dimension" : {
@@ -187,7 +187,7 @@
   },
   "weight" : 210.94,
   "type" : "medicine",
-  "status" : "Unregistered"
+  "status" : "Registered"
 }, {
   "id" : 20,
   "dimension" : {

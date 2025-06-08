@@ -6,6 +6,7 @@ import com.labpro.enums.Role;
 import com.labpro.model.Courier;
 import com.labpro.model.User;
 import com.labpro.repository.CourierRepository;
+import com.labpro.service.Notification;
 
 public class Authentication {
     public static final String adminUsername = "admin";
@@ -46,6 +47,7 @@ public class Authentication {
                 System.err.println("Username tidak ada!");
             }
         }
+
     }
 
     public void logout(){
