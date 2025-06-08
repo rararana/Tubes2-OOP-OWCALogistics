@@ -55,11 +55,14 @@ public class DashboardController implements Initializable {
     @FXML private Button prevBtn;
     @FXML private Button nextBtn;
     @FXML private Button avatarBtn;
+    @FXML private ImageView userAvatarView;
 
     // Navigation menu items
     @FXML private HBox dashboardMenuItem;
     @FXML private HBox profileMenuItem;
     @FXML private HBox logoutMenuItem;
+
+    @FXML private CourierSidebarController sidebarController;
 
     private final Authentication auth = new Authentication();
     private ShipmentManager shipmentMgr = new ShipmentManager();
@@ -78,22 +81,39 @@ public class DashboardController implements Initializable {
         updatePageLabel();
         setupMenuHoverEffects();
         setUsernameField();
+        setupProfileImage();
 
-        // Load image from relative path or resource
-        String photoPath = currentCourier.getPhoto();
-        Image image = new Image("file:" + photoPath);
+        if (sidebarController != null) {
+            sidebarController.setActiveMenu(CourierSidebarController.ActivePage.DASHBOARD);
+        }
+    }
 
-        // Create circular image view
-        ImageView imageView = new ImageView(image);
-        imageView.setFitWidth(40);
-        imageView.setFitHeight(40);
-        imageView.setPreserveRatio(false);
-        imageView.setSmooth(true);
-        imageView.setClip(new Circle(20, 20, 20));
+    private void setupProfileImage() {
+        // Set default profile image or load existing one
+        if (currentCourier.getPhoto() != null && !currentCourier.getPhoto().isEmpty()) {
+            System.out.println("Loading photo from: " + currentCourier.getPhoto());
+            try {
+                Image image = new Image("file:" + currentCourier.getPhoto());
 
-        // Set image on button
-        avatarBtn.setGraphic(imageView);
-        avatarBtn.setText(""); // ensure no text shows
+                // Set image to header avatar (small one)
+                if (userAvatarView != null) {
+                    userAvatarView.setImage(image);
+                }
+
+                System.out.println("Profile image loaded successfully");
+            } catch (Exception e) {
+                System.out.println("Error loading image: " + e.getMessage());
+                setDefaultProfileImage();
+            }
+        } else {
+            setDefaultProfileImage();
+        }
+    }
+
+    private void setDefaultProfileImage() {
+        if (userAvatarView != null) {
+            userAvatarView.setImage(null);
+        }
     }
 
     private void setUsernameField(){

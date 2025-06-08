@@ -70,6 +70,7 @@ public class ProfileController implements Initializable {
     private HBox logoutMenuItem;
 
     @FXML private ImageView userAvatarView;
+    @FXML private CourierSidebarController sidebarController;
 
     private Authentication auth = new Authentication();
 
@@ -85,16 +86,9 @@ public class ProfileController implements Initializable {
         setupMenuHoverEffects();
         setUsernameField();
 
-        // Load user photo
-        String photoPath = currentCourier.getPhoto(); // e.g., "images/avatar.png"
-        Image avatar = new Image("file:" + photoPath); // Or use getClass().getResource(...) if it's in resources
-
-        // Set the image
-        userAvatarView.setImage(avatar);
-
-        // Apply circular clipping
-        Circle clip = new Circle(20, 20, 20); // centerX, centerY, radius
-        userAvatarView.setClip(clip);
+        if (sidebarController != null) {
+            sidebarController.setActiveMenu(CourierSidebarController.ActivePage.PROFILE);
+        }
     }
 
     private void setUsernameField(){
@@ -150,13 +144,22 @@ public class ProfileController implements Initializable {
 
     private void setupProfileImage() {
         // Set default profile image or load existing one
-        if (currentCourier.getPhoto() != null) {
-            System.out.println(currentCourier.getPhoto());
+        if (currentCourier.getPhoto() != null && !currentCourier.getPhoto().isEmpty()) {
+            System.out.println("Loading photo from: " + currentCourier.getPhoto());
             try {
                 Image image = new Image("file:" + currentCourier.getPhoto());
+
+                // Set image to both ImageViews
                 profileImageView.setImage(image);
-                System.out.println("DEHBUGGGG");
+
+                // Set image to header avatar (small one)
+                if (userAvatarView != null) {
+                    userAvatarView.setImage(image);
+                }
+
+                System.out.println("Profile image loaded successfully");
             } catch (Exception e) {
+                System.out.println("Error loading image: " + e.getMessage());
                 setDefaultProfileImage();
             }
         } else {
@@ -165,9 +168,10 @@ public class ProfileController implements Initializable {
     }
 
     private void setDefaultProfileImage() {
-        // You can set a default profile image here
-        // For now, we'll leave it empty with the circle background
         profileImageView.setImage(null);
+        if (userAvatarView != null) {
+            userAvatarView.setImage(null);
+        }
     }
 
     @FXML
@@ -187,10 +191,21 @@ public class ProfileController implements Initializable {
         if (file != null) {
             try {
                 Image image = new Image(file.toURI().toString());
+
+                // Set image to both ImageViews
                 profileImageView.setImage(image);
+                if (userAvatarView != null) {
+                    userAvatarView.setImage(image);
+                }
+
+                // Update courier data
                 Courier c = new Courier(currentCourier);
                 c.setPhoto(file.getAbsolutePath());
                 courierMgr.updateCourier(c);
+
+                // Update current courier reference
+                currentCourier = c;
+
             } catch (Exception e) {
                 showAlert("Error", "Failed to load the selected image.", Alert.AlertType.ERROR);
             }
