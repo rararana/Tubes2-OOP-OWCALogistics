@@ -7,7 +7,6 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Queue;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -51,17 +50,11 @@ public class Shipment implements Identifiable<Integer> {
     @JacksonXmlProperty(localName = "updateDate")
     protected LocalDateTime updateDate;
 
-    // --- BARU DITAMBAHKAN UNTUK NOTIFIKASI ---
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @JacksonXmlProperty(localName = "assignmentDate")
-    protected LocalDateTime assignmentDate; // Tanggal dan waktu pengiriman di-assign ke kurir
-    // ----------------------------------------
-
     protected String senderName;
     protected String senderTelp;
     protected String receiverName;
     protected String receiverTelp;
-    protected int idc; // ID kurir yang di-assign
+    protected int idc;
 
     @JacksonXmlElementWrapper(localName="logs")
     @JacksonXmlProperty(localName="status")
@@ -95,18 +88,7 @@ public class Shipment implements Identifiable<Integer> {
 
         // Remove the first status from remaining since it's now current
         this.remainingStatus.poll();
-        this.assignmentDate = null; // Awalnya belum di-assign ke kurir
     }
-
-    // --- BARU DITAMBAHKAN UNTUK NOTIFIKASI ---
-    public LocalDateTime getAssignmentDate() {
-        return assignmentDate;
-    }
-
-    public void setAssignmentDate(LocalDateTime assignmentDate) {
-        this.assignmentDate = assignmentDate;
-    }
-    // ----------------------------------------
 
     public void setID(Integer newID) { this.id = newID; }
     public Integer getID() {
@@ -233,14 +215,11 @@ public class Shipment implements Identifiable<Integer> {
 
     public void setIdc(int newIdc) { 
         this.idc = newIdc;
-        // Ketika kurir di-assign/diubah, set assignmentDate ke waktu saat ini
-        this.assignmentDate = LocalDateTime.now(); 
     } 
     public int getIdc() { return this.idc; }
     public void updateIDCourier(int idCourier) {
         System.out.println("updateIDCourier called - idCourier: " + idCourier);
         this.idc = idCourier;
-        this.assignmentDate = LocalDateTime.now();
 
         if (currStatus != null && currStatus.equals(Status.WaitingConfirm) && idCourier > 0) {
             if (remainingStatus != null && !remainingStatus.isEmpty()) {
