@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.OverviewController">
+    <left>
+        <!-- Include Sidebar -->
+        <fx:include fx:id="sidebar" source="adminsidebar.fxml" />
+    </left>
+
+    <center>
+        <!-- Main Content Area -->
+        <VBox prefHeight="800.0" prefWidth="1350.0" spacing="20.0" style="-fx-padding: 20;">
+            <children>
+                <!-- Welcome Header -->
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Welcome, Admin!" textFill="#333333">
+                            <font>
+                                <Font name="System Bold" size="28.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <!-- User Info -->
+                        <VBox alignment="CENTER_RIGHT" spacing="5.0">
+                            <children>
+                                <Label text="Username" textFill="#666666">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                </Label>
+                                <Label text="Admin" textFill="#334eac">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+                        <!-- User Avatar -->
+                        <Circle fx:id="userAvatar" fill="#629fcc" radius="20.0" stroke="#ffffff00" strokeWidth="2.0">
+                            <HBox.margin>
+                                <Insets left="15.0" />
+                            </HBox.margin>
+                        </Circle>
+                    </children>
+                </HBox>
+
+                <!-- Statistics Cards Row -->
+                <HBox alignment="CENTER" spacing="20.0">
+                    <children>
+                        <!-- Total Shipment Card -->
+                        <VBox fx:id="shipmentCard" alignment="CENTER" minHeight="116.0" prefHeight="200.0" prefWidth="281.0" spacing="10.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 48;">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" prefHeight="24.0" prefWidth="223.0" spacing="5.0">
+                                    <children>
+                                        <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../icon/TotalShipmentIcon.png" />
+                                            </image>
+                                        </ImageView>
+                                        <Label prefHeight="17.0" prefWidth="178.0" text="TOTAL SHIPMENT" textFill="#1c1c1cbf">
+                                            <font>
+                                                <Font name="System Bold" size="12.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                <Label fx:id="totalShipmentLabel" text="100" textFill="#1c1c1cbf">
+                                    <font>
+                                        <Font name="System Bold" size="36.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <!-- Total Courier Card -->
+                        <VBox fx:id="courierCard" alignment="CENTER" minHeight="120.0" prefHeight="200.0" prefWidth="281.0" spacing="10.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 50;">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../icon/TotalCourierIcon.png" />
+                                            </image>
+                                        </ImageView>
+                                        <Label prefHeight="20.0" prefWidth="109.0" text="TOTAL COURIER" textFill="#1c1c1cbf">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                <Label fx:id="totalCourierLabel" text="125" textFill="#1e1e1ebf">
+                                    <font>
+                                        <Font name="System Bold" size="36.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <!-- Total Parcel Card -->
+                        <VBox fx:id="parcelCard" alignment="CENTER" minHeight="120.0" prefHeight="222.0" prefWidth="281.0" spacing="10.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 50;">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../icon/TotalParcelIcon.png" />
+                                            </image>
+                                        </ImageView>
+                                        <Label text="TOTAL PARCEL" textFill="#1c1c1cbf">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                <Label fx:id="totalParcelLabel" text="350" textFill="#1e1e1ebf">
+                                    <font>
+                                        <Font name="System Bold" size="36.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <!-- Current Time Card -->
+                        <VBox fx:id="timeCard" alignment="CENTER" minHeight="102.0" prefHeight="244.0" prefWidth="317.0" spacing="10.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 50;">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" prefHeight="20.0" prefWidth="254.0" spacing="10.0">
+                                    <children>
+                                        <ImageView fitHeight="21.0" fitWidth="24" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../icon/CurrentTimeIcon.png" />
+                                            </image>
+                                        </ImageView>
+                                        <Label prefHeight="20.0" prefWidth="155.0" text="CURRENT TIME" textFill="#1c1c1cbf">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                  <Label fx:id="currentTimeLabel" alignment="CENTER" prefHeight="44.0" prefWidth="143.0" text="16:25" textAlignment="CENTER" textFill="#4687b7">
+                                      <font>
+                                          <Font name="System Bold" size="16.0" />
+                                      </font>
+                                  </Label>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <!-- Bottom Section -->
+                <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <!-- Statistics Chart Area -->
+                        <HBox fx:id="statisticsBox" alignment="CENTER" minHeight="280.0" spacing="20.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 20;" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label fx:id="placeholderLabel" text="Activate your plugin to get statistics" textFill="#888888">
+                                    <font>
+                                        <Font size="16.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+
+                        <!-- Recent Shipment Panel -->
+                        <VBox prefWidth="280.0" spacing="15.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 20;">
+                            <children>
+                                <Label text="Recent shipment" textFill="#1c1c1cbf">
+                                    <font>
+                                        <Font name="System Bold" size="18.0" />
+                                    </font>
+                                </Label>
+
+                                <!-- Shipment List -->
+                                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: transparent; -fx-background-color: transparent;">
+                                    <content>
+                                        <VBox fx:id="recentShipmentList" spacing="8.0"> </VBox>
+                                    </content>
+                                </ScrollPane>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

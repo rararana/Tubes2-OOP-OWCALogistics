@@ -1,0 +1,6 @@
+com.labpro.plugin.Plugin
+com.labpro.plugin.ReportPlugin
+com.labpro.plugin.AnalyticsPlugin
+com.labpro.plugin.ReportCourierPlugin
+com.labpro.plugin.ReportShipmentPlugin
+com.labpro.plugin.PluginLoader

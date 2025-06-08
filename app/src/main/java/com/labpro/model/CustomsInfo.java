@@ -4,6 +4,8 @@ public class CustomsInfo {
     private String taxCode;
     private String documentPath;
 
+    public CustomsInfo(){}
+
     public CustomsInfo(String taxCode, String documentPath) {
         this.taxCode = taxCode;
         this.documentPath = documentPath;

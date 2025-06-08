@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.EditShipmentController">
+    <left>
+        <!-- Include Sidebar -->
+        <fx:include fx:id="sidebar" source="adminsidebar.fxml" />
+    </left>
+
+    <center>
+        <!-- Scrollable Main Content -->
+        <ScrollPane fx:id="mainScrollPane" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: #F5F7FA; -fx-background: #F5F7FA;" vbarPolicy="AS_NEEDED">
+            <content>
+                <VBox minHeight="600.0" style="-fx-background-color: #F5F7FA;">
+                    <padding>
+                        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                    </padding>
+                    <children>
+                        <!-- Header -->
+                        <HBox alignment="CENTER_RIGHT">
+                            <children>
+                                <Button fx:id="backButton" onMouseClicked="#handleBackClick" style="-fx-background-color: transparent; -fx-padding: 0;">
+                                    <graphic>
+                                        <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../icon/BackIcon.png" />
+                                            </image>
+                                        </ImageView>
+                                    </graphic>
+                                    <HBox.margin>
+                                        <Insets right="10.0" />
+                                    </HBox.margin>
+                                </Button>
+                                <Label text="Management &gt; Shipment &gt; Edit Shipment" textFill="GRAY">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                                <Region HBox.hgrow="ALWAYS" />
+                                <VBox alignment="CENTER_RIGHT">
+                                    <children>
+                                        <Label text="Username" textFill="GRAY">
+                                            <font>
+                                                <Font size="12.0" />
+                                            </font>
+                                        </Label>
+                                        <Label text="Admin" textFill="#4A90E2">
+                                            <font>
+                                                <Font name="System Bold" size="12.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </VBox>
+                                <Button fx:id="avatarBtn" mnemonicParsing="false" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 20; -fx-min-width: 40; -fx-min-height: 40;">
+                                    <HBox.margin>
+                                        <Insets left="10.0" />
+                                    </HBox.margin>
+                                </Button>
+                            </children>
+                            <VBox.margin>
+                                <Insets bottom="25.0" />
+                            </VBox.margin>
+                        </HBox>
+
+                        <!-- Title -->
+                        <HBox alignment="CENTER_LEFT">
+                            <children>
+                                <Label text="Edit Shipment" textFill="#2C3E50">
+                                    <font>
+                                        <Font name="System Bold" size="24.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                            <VBox.margin>
+                                <Insets bottom="30.0" />
+                            </VBox.margin>
+                        </HBox>
+
+                        <!-- Form Fields -->
+                        <VBox spacing="20.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                            <padding>
+                                <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                            </padding>
+                            <children>
+                                <!-- Destination Field -->
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <Label text="Destination" textFill="#2C3E50">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+                                        <TextField fx:id="destinationField" prefHeight="40.0" style="-fx-background-color: #E8F4F8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: transparent;">
+                                            <padding>
+                                                <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+                                            </padding>
+                                        </TextField>
+                                    </children>
+                                </VBox>
+
+                                <!-- Type Field -->
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <Label text="Type" textFill="#2C3E50">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+                                        <ComboBox fx:id="typeComboBox" prefHeight="40.0" style="-fx-background-color: #E8F4F8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: transparent;">
+                                            <items>
+                                                <FXCollections fx:factory="observableArrayList">
+                                                    <String fx:value="domestic" />
+                                                    <String fx:value="international" />
+                                                </FXCollections>
+                                            </items>
+                                            <padding>
+                                                <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+                                            </padding>
+                                        </ComboBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- Status Field -->
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <Label text="Status" textFill="#2C3E50">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+                                        <ComboBox fx:id="statusComboBox" prefHeight="40.0" style="-fx-background-color: #E8F4F8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: transparent;">
+                                            <items>
+                                                <FXCollections fx:factory="observableArrayList">
+                                                    <String fx:value="Waiting for Confirmation" />
+                                                    <String fx:value="Processed" />
+                                                    <String fx:value="Waiting for Courier" />
+                                                    <String fx:value="Sent" />
+                                                    <String fx:value="Arrived at Destination" />
+                                                    <String fx:value="Failed" />
+                                                </FXCollections>
+                                            </items>
+                                            <padding>
+                                                <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+                                            </padding>
+                                        </ComboBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- Customs Information Section (Initially Hidden) -->
+                                <VBox fx:id="customsInfoSection" managed="false" spacing="15.0" visible="false">
+                                    <children>
+                                        <!-- Tax Code Field -->
+                                        <VBox spacing="8.0">
+                                            <children>
+                                                <Label text="Tax Code" textFill="#2C3E50">
+                                                    <font>
+                                                        <Font name="System Bold" size="14.0" />
+                                                    </font>
+                                                </Label>
+                                                <TextField fx:id="taxCodeField" prefHeight="40.0" style="-fx-background-color: #E8F4F8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: transparent;">
+                                                    <padding>
+                                                        <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+                                                    </padding>
+                                                </TextField>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Document Path Field -->
+                                        <VBox spacing="8.0">
+                                            <children>
+                                                <Label text="Document Path" textFill="#2C3E50">
+                                                    <font>
+                                                        <Font name="System Bold" size="14.0" />
+                                                    </font>
+                                                </Label>
+                                                <HBox spacing="10.0">
+                                                    <children>
+                                                        <TextField fx:id="documentPathField" prefHeight="40.0" style="-fx-background-color: #E8F4F8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: transparent;" HBox.hgrow="ALWAYS">
+                                                            <padding>
+                                                                <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+                                                            </padding>
+                                                        </TextField>
+                                                        <Button fx:id="browseDocumentBtn" mnemonicParsing="false" onAction="#handleBrowseDocument" prefHeight="40.0" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 8;" text="Browse">
+                                                            <font>
+                                                                <Font name="System Bold" size="12.0" />
+                                                            </font>
+                                                        </Button>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- Sender Name Field -->
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <Label text="Sender Name" textFill="#2C3E50">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+                                        <TextField fx:id="senderNameField" prefHeight="40.0" style="-fx-background-color: #E8F4F8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: transparent;">
+                                            <padding>
+                                                <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+                                            </padding>
+                                        </TextField>
+                                    </children>
+                                </VBox>
+                                <Label fx:id="errorLabelSendName" textFill="#E74C3C" visible="false">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets bottom="15.0" />
+                                    </VBox.margin>
+                                </Label>
+
+                                <!-- Sender Contact Field -->
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <Label text="Sender Contact" textFill="#2C3E50">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+                                        <TextField fx:id="senderContactField" prefHeight="40.0" style="-fx-background-color: #E8F4F8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: transparent;">
+                                            <padding>
+                                                <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+                                            </padding>
+                                        </TextField>
+                                    </children>
+                                </VBox>
+                                <Label fx:id="errorLabelSendContact" textFill="#E74C3C" visible="false">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets bottom="15.0" />
+                                    </VBox.margin>
+                                </Label>
+
+                                <!-- Recipient Name Field -->
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <Label text="Recipient Name" textFill="#2C3E50">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+                                        <TextField fx:id="recipientNameField" prefHeight="40.0" style="-fx-background-color: #E8F4F8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: transparent;">
+                                            <padding>
+                                                <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+                                            </padding>
+                                        </TextField>
+                                    </children>
+                                </VBox>
+                                <Label fx:id="errorLabelRecName" textFill="#E74C3C" visible="false">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets bottom="15.0" />
+                                    </VBox.margin>
+                                </Label>
+
+                                <!-- Recipient Contact Field -->
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <Label text="Recipient Contact" textFill="#2C3E50">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+                                        <TextField fx:id="recipientContactField" prefHeight="40.0" style="-fx-background-color: #E8F4F8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: transparent;">
+                                            <padding>
+                                                <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+                                            </padding>
+                                        </TextField>
+                                    </children>
+                                </VBox>
+                                <Label fx:id="errorLabelRecContact" textFill="#E74C3C" visible="false">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets bottom="15.0" />
+                                    </VBox.margin>
+                                </Label>
+
+                                <!-- Select Parcel(s) Section -->
+                                <VBox spacing="15.0">
+                                    <children>
+                                        <Label text="Select Parcel(s)" textFill="#2C3E50">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+
+                                        <!-- Parcel Table -->
+                                        <TableView fx:id="parcelTable" maxHeight="400.0" prefHeight="300.0" prefWidth="873.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #E0E0E0; -fx-border-radius: 8; -fx-border-width: 1;">
+                                            <columns>
+                                                <TableColumn fx:id="selectColumn" minWidth="0.0" prefWidth="56.0" text="" />
+                                                <TableColumn fx:id="parcelIdColumn" prefWidth="182.0" text="ID" />
+                                                <TableColumn fx:id="dimensionColumn" prefWidth="210.0" text="Dimension" />
+                                                <TableColumn fx:id="weightColumn" prefWidth="219.0" text="Weight" />
+                                                <TableColumn fx:id="parcelTypeColumn" prefWidth="204.0" text="Type" />
+                                            </columns>
+                                        </TableView>
+
+                                        <!-- Pagination for Parcel Table -->
+                                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                                            <children>
+                                                <Label fx:id="parcelPageLabel" text="1 of 2" textFill="GRAY">
+                                                    <font>
+                                                        <Font size="12.0" />
+                                                    </font>
+                                                </Label>
+                                                <Button fx:id="parcelPrevBtn" mnemonicParsing="false" onAction="#handleParcelPrevious" style="-fx-background-color: #f0f0f0; -fx-border-color: #ddd; -fx-background-radius: 4; -fx-min-width: 30; -fx-min-height: 25;" text="❮" />
+                                                <Button fx:id="parcelNextBtn" mnemonicParsing="false" onAction="#handleParcelNext" style="-fx-background-color: #f0f0f0; -fx-border-color: #ddd; -fx-background-radius: 4; -fx-min-width: 30; -fx-min-height: 25;" text="❯" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <!-- Action Buttons -->
+                        <HBox alignment="CENTER_RIGHT" spacing="15.0">
+                            <children>
+                                <Button fx:id="cancelBtn" mnemonicParsing="false" onMouseClicked="#handleCancel" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #E0E0E0; -fx-text-fill: #666; -fx-background-radius: 8;" text="Cancel">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Button>
+                                <Button fx:id="saveBtn" mnemonicParsing="false" onMouseClicked="#handleSave" prefHeight="40.0" prefWidth="106.0" style="-fx-background-color: #4A5FBF; -fx-text-fill: white; -fx-background-radius: 8;" text="Update">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Button>
+                            </children>
+                            <VBox.margin>
+                                <Insets top="30.0" />
+                            </VBox.margin>
+                        </HBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

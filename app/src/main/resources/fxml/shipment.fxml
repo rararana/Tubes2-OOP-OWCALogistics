@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.ShipmentController">
+    <left>
+        <!-- Include Sidebar -->
+        <fx:include fx:id="sidebar" source="adminsidebar.fxml" />
+    </left>
+
+    <center>
+        <!-- Main Content -->
+        <VBox style="-fx-background-color: #F5F7FA;">
+            <padding>
+                <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+            </padding>
+            <children>
+                <!-- Header -->
+                <HBox alignment="CENTER_RIGHT">
+                    <children>
+                        <Label text="Management &gt; Shipment" textFill="GRAY">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <VBox alignment="CENTER_RIGHT">
+                            <children>
+                                <Label text="Username" textFill="GRAY">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                </Label>
+                                <Label text="Admin" textFill="#4A90E2">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+                        <Button fx:id="avatarBtn" mnemonicParsing="false" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 20; -fx-min-width: 40; -fx-min-height: 40;">
+                            <HBox.margin>
+                                <Insets left="10.0" />
+                            </HBox.margin>
+                        </Button>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="25.0" />
+                    </VBox.margin>
+                </HBox>
+
+                <!-- Title and Search Controls -->
+                <VBox spacing="15.0">
+                    <children>
+                        <!-- Title Row -->
+                        <HBox alignment="CENTER_LEFT" spacing="20.0">
+                            <children>
+                                <Label prefHeight="30.0" prefWidth="265.0" text="Shipment Management" textFill="#2C3E50">
+                                    <font>
+                                        <Font name="System Bold" size="20.0" />
+                                    </font>
+                                </Label>
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Button fx:id="addBtn" mnemonicParsing="false" onMouseClicked="#handleAdd" prefHeight="37.0" prefWidth="207.0" style="-fx-background-color: #4A5FBF; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold;" text="+ Add New Shipment">
+                                    <padding>
+                                        <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+                                    </padding>
+                                </Button>
+                            </children>
+                        </HBox>
+
+                        <!-- Search and Filter Row -->
+                        <HBox fx:id="menuShipment" alignment="CENTER_LEFT" spacing="15.0">
+                            <children>
+                                <!-- Search Field -->
+                                <TextField fx:id="searchField" prefHeight="37.0" prefWidth="250.0" promptText="Search by ID, destination, sender, receiver, receipt..." style="-fx-background-radius: 8; -fx-border-radius: 8;">
+                                    <padding>
+                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                    </padding>
+                                </TextField>
+
+                                <!-- Type Filter Buttons -->
+                                <Button fx:id="allBtn" mnemonicParsing="false" onAction="#handleAllFilter" prefHeight="33.0" prefWidth="54.0" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 8;" text="All">
+                                    <padding>
+                                        <Insets bottom="8.0" left="16.0" right="16.0" top="8.0" />
+                                    </padding>
+                                </Button>
+                                <Button fx:id="destinationBtn" mnemonicParsing="false" onAction="#handleDestinationFilter" prefHeight="33.0" prefWidth="100.0" style="-fx-background-color: transparent; -fx-text-fill: #666; -fx-background-radius: 8;" text="Domestic">
+                                    <padding>
+                                        <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                                    </padding>
+                                </Button>
+                                <Button fx:id="sourceBtn" mnemonicParsing="false" onAction="#handleSourceFilter" prefHeight="33.0" prefWidth="120.0" style="-fx-background-color: transparent; -fx-text-fill: #666; -fx-background-radius: 8;" text="International">
+                                    <padding>
+                                        <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                                    </padding>
+                                </Button>
+
+                                <!-- Status Filter -->
+                                <ComboBox fx:id="statusComboBox" prefHeight="37.0" prefWidth="150.0" promptText="Filter by status" style="-fx-background-radius: 8; -fx-border-radius: 8;">
+                                </ComboBox>
+
+                                <!-- Clear Filters Button -->
+                                <Button fx:id="clearBtn" mnemonicParsing="false" onAction="#handleClearFilters" prefHeight="33.0" prefWidth="80.0" style="-fx-background-color: #F16350; -fx-text-fill: white; -fx-background-radius: 8;" text="Clear">
+                                    <padding>
+                                        <Insets bottom="8.0" left="16.0" right="16.0" top="8.0" />
+                                    </padding>
+                                </Button>
+                            </children>
+                        </HBox>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="25.0" />
+                    </VBox.margin>
+                </VBox>
+
+                <!-- Table -->
+                <TableView fx:id="shipmentTable" prefHeight="400.0" prefWidth="956.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                    <columns>
+                        <TableColumn fx:id="idColumn" prefWidth="150.0" text="ID" />
+                        <TableColumn fx:id="destinationColumn" prefWidth="187.0" text="Destination" />
+                        <TableColumn fx:id="typeColumn" prefWidth="171.0" text="Type" />
+                        <TableColumn fx:id="createdAtColumn" prefWidth="194.0" text="Created At" />
+                        <TableColumn fx:id="updatedAtColumn" prefWidth="178.0" text="Updated At" />
+                        <TableColumn fx:id="actionsColumn" prefWidth="156.0" text="Actions" />
+                    </columns>
+                    <VBox.margin>
+                        <Insets bottom="20.0" />
+                    </VBox.margin>
+                </TableView>
+
+                <!-- Pagination -->
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Label fx:id="pageLabel" text="1 of 2" textFill="GRAY" />
+                        <Button fx:id="prevBtn" mnemonicParsing="false" onAction="#handlePrevious" style="-fx-background-color: #f0f0f0; -fx-border-color: #ddd; -fx-background-radius: 4;" text="❮" />
+                        <Button fx:id="nextBtn" mnemonicParsing="false" onAction="#handleNext" style="-fx-background-color: #f0f0f0; -fx-border-color: #ddd; -fx-background-radius: 4;" text="❯" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

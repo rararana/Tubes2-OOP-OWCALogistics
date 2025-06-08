@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.ParcelController">
+    <left>
+        <!-- Include Sidebar -->
+        <fx:include fx:id="sidebar" source="adminsidebar.fxml" />
+    </left>
+
+    <center>
+        <!-- Main Content -->
+        <VBox style="-fx-background-color: #F5F7FA;">
+            <padding>
+                <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+            </padding>
+            <children>
+                <!-- Header -->
+                <HBox alignment="CENTER_RIGHT">
+                    <children>
+                        <Label text="Management &gt; Parcel" textFill="GRAY">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <VBox alignment="CENTER_RIGHT">
+                            <children>
+                                <Label text="Username" textFill="GRAY">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                </Label>
+                                <Label text="Admin" textFill="#4A90E2">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+                        <Button fx:id="avatarBtn" mnemonicParsing="false" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 20; -fx-min-width: 40; -fx-min-height: 40;">
+                            <HBox.margin>
+                                <Insets left="10.0" />
+                            </HBox.margin>
+                        </Button>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="25.0" />
+                    </VBox.margin>
+                </HBox>
+
+                <!-- Title and Controls -->
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <Label prefHeight="30.0" prefWidth="265.0" text="Parcel Management" textFill="#2C3E50">
+                            <font>
+                                <Font name="System Bold" size="20.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="addBtn" mnemonicParsing="false" onAction="#handleAddNewParcel" prefHeight="37.0" prefWidth="171.0" style="-fx-background-color: #4A5FBF; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold;" text="+ Add New Parcel">
+                            <padding>
+                                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                            </padding>
+                        </Button>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="25.0" />
+                    </VBox.margin>
+                </HBox>
+
+                <!-- Table -->
+                <TableView fx:id="parcelTable" prefHeight="400.0" prefWidth="1019.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                    <columns>
+                        <TableColumn fx:id="idColumn" prefWidth="214.0" text="ID" />
+                        <TableColumn fx:id="dimensionColumn" prefWidth="203.0" text="Dimension (cm)" />
+                        <TableColumn fx:id="weightColumn" prefWidth="185.0" text="Weight (g)" />
+                        <TableColumn fx:id="typeColumn" prefWidth="222.0" text="Type" />
+                        <TableColumn fx:id="actionsColumn" prefWidth="195.0" text="Actions" />
+                    </columns>
+                    <VBox.margin>
+                        <Insets bottom="20.0" />
+                    </VBox.margin>
+                </TableView>
+
+                <!-- Pagination -->
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Label fx:id="pageLabel" text="1 of 2" textFill="GRAY" />
+                        <Button fx:id="prevBtn" mnemonicParsing="false" onAction="#handlePrevious" style="-fx-background-color: #f0f0f0; -fx-border-color: #ddd; -fx-background-radius: 4;" text="❮" />
+                        <Button fx:id="nextBtn" mnemonicParsing="false" onAction="#handleNext" style="-fx-background-color: #f0f0f0; -fx-border-color: #ddd; -fx-background-radius: 4;" text="❯" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

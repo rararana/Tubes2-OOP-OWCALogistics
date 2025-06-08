@@ -1,15 +1,21 @@
 package com.labpro.model;
 
+import java.time.LocalDate;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.labpro.base.Identifiable;
 import com.labpro.enums.Gender;
-
-import java.time.LocalDate;
 
 public class Courier implements Identifiable<Integer> {
     private Integer id;
     private String courierName;
     private Gender gender;
     private String photo;
+    private boolean deleted = false; // for soft delete
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    @JacksonXmlProperty(localName = "birthDate")
     private LocalDate birthDate; // Format: yyyy-MM-dd
 
     public Courier() {}
@@ -23,12 +29,23 @@ public class Courier implements Identifiable<Integer> {
         
     }
 
-    public void setId(Integer newId){ this.id = newId;}
-    public Integer getId() { return id; }
+    public Courier(Courier other) {
+        this.courierName = other.courierName;
+        this.gender = other.gender;
+        this.photo = other.photo;
+        this.birthDate = other.birthDate;
+    }
+
+    @Override
+    public void setID(Integer newID){ this.id = newID;}
+
+    @Override
+    public Integer getID() { return id; }
 
     public String getCourierName() {
         return courierName;
     }
+
     public void setCourierName(String courierName) {
         this.courierName = courierName;
     }
@@ -54,7 +71,20 @@ public class Courier implements Identifiable<Integer> {
         this.birthDate = birthDate;
     }
 
+    public boolean getDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean delete) {
+        this.deleted = delete;
+    }
+
     public String toString(){
-        return id + ", " + courierName + ", " + gender.toString() + ", " + photo + ", " + birthDate.toString();
+        String genderStr = (gender != null) ? gender.toString() : "Unknown";
+        String birthStr = (birthDate != null) ? birthDate.toString() : "Unknown";
+        String photoStr = (photo != null) ? photo : "No photo";
+        String nameStr = (courierName != null) ? courierName : "Unknown";
+
+        return id + ", " + nameStr + ", " + genderStr + ", " + photoStr + ", " + birthStr;
     }
 }

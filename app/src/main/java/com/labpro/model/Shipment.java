@@ -1,17 +1,23 @@
 package com.labpro.model;
 
-import com.labpro.base.Identifiable;
-import com.labpro.enums.Status;
 import java.time.LocalDateTime;
 import java.util.*;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import com.labpro.base.Identifiable;
+import com.labpro.enums.Status;
+import com.labpro.util.CombinedMapDeserializer;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
         include = JsonTypeInfo.As.PROPERTY,
-        property = "type"  // this field in JSON determines the subtype
+        property = "type",// this field in JSON determines the subtype
+        visible = true
 )
 @JsonSubTypes({
         @JsonSubTypes.Type(value = DomesticShipment.class, name = "domestic"),
@@ -21,46 +27,77 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 public class Shipment implements Identifiable<Integer> {
     protected Integer id;
     protected String destination;
+    protected String receiptNumber;
+
+    @JacksonXmlProperty(isAttribute = true)
     protected Status currStatus;
+
+    @JacksonXmlElementWrapper(localName="remainingStatus")
+    @JacksonXmlProperty(localName="remainingStatus")
     protected Queue<Status> remainingStatus; // remaining currStatus (queue)
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @JacksonXmlProperty(localName = "createDate")
     protected LocalDateTime createDate;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @JacksonXmlProperty(localName = "updateDate")
     protected LocalDateTime updateDate;
+
     protected String senderName;
     protected String senderTelp;
     protected String receiverName;
     protected String receiverTelp;
     protected int idc;
+
+    @JacksonXmlElementWrapper(localName="logs")
+    @JacksonXmlProperty(localName="status")
+    @JsonDeserialize(using = CombinedMapDeserializer.class)
     protected Map<Status, LocalDateTime> logs;
+
+    @JacksonXmlElementWrapper(localName="parcels")
+    @JacksonXmlProperty(localName="parcel")
     protected List<Integer> parcels;
+    
+
+    @JacksonXmlProperty(isAttribute = true, localName = "type")
+    protected String type;
 
     public Shipment(){}
 
     // constructor for system (new shipment)
-    public Shipment(String destination, String senderName, String senderTelp, String receiverName, String receiverTelp) {
+    protected Shipment(String destination, String senderName, String senderTelp, String receiverName, String receiverTelp) {
         this.destination = destination;
         this.senderName = senderName;
         this.senderTelp = senderTelp;
         this.receiverName = receiverName;
         this.receiverTelp = receiverTelp;
-        this.createDate = LocalDateTime.now(); // create date adalah waktu sekarang
-        this.updateDate = this.createDate; // update date = create date
+        this.createDate = LocalDateTime.now();
+        this.updateDate = LocalDateTime.now();
         this.logs = new HashMap<>();
         this.parcels = new ArrayList<>();
         remainingStatus = new LinkedList<>(Arrays.asList(Status.values())); // copy enums of currStatus ke remaining currStatus
-        updatecurrStatus(); // otomatis add log waiting confirm
-        // idc default is null
+        updateCurrStatus(); // otomatis add log waiting confirm
     }
 
-    public void setId(Integer newId) { this.id = newId; }
-    public Integer getId() {
+    public void setID(Integer newID) { this.id = newID; }
+    public Integer getID() {
         return this.id;
     }
 
     public String getDestination() {
         return this.destination;
     }
-    public void setDestination(String newDest) {
+    public void setDestination(String newDest) { this.destination = newDest;}
+    public void updateDestination(String newDest) {
         this.destination = newDest;
+        setUpdateDate();
+    }
+
+    public String getReceiptNumber() {return this.receiptNumber;}
+    public void setReceiptNumber(String receiptNumber) { this.receiptNumber = receiptNumber; }
+    public void updateReceiptNumber(String receiptNumber) {
+        this.receiptNumber = receiptNumber;
         setUpdateDate();
     }
 
@@ -69,10 +106,26 @@ public class Shipment implements Identifiable<Integer> {
     }
     public void setCurrStatus(Status newStatus) { this.currStatus = newStatus; }
     // set currStatus gabisa rewind/balik -- masi ditanya di QnA apkh mode kurir ja atau admin jga
-    public void updatecurrStatus() {
-        this.currStatus = remainingStatus.poll();
-        logs.put(currStatus, LocalDateTime.now());
+    public void updateCurrStatus() {
+        while (!remainingStatus.isEmpty()) {
+            Status top = remainingStatus.peek();
+            if (currStatus == null) break; // first occurence
+            if (Objects.equals(top, this.currStatus)) {
+                break;
+            }
+            remainingStatus.poll();
+        }
+        currStatus = remainingStatus.poll();
+        logs.put(this.currStatus, LocalDateTime.now());
         setUpdateDate();
+    }
+
+    public boolean canUpdateStatus (Status newStatus){
+        if (remainingStatus.contains(newStatus)){
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public Queue<Status> getRemainingStatus() { return this.remainingStatus; }
@@ -86,7 +139,8 @@ public class Shipment implements Identifiable<Integer> {
     }
 
     public String getSenderName() { return this.senderName; }
-    public void setSenderName(String newSenderName) {
+    public void setSenderName(String newSenderName) { this.senderName = newSenderName; }
+    public void updateSenderName(String newSenderName) {
         this.senderName = newSenderName;
         setUpdateDate();
     }
@@ -94,7 +148,8 @@ public class Shipment implements Identifiable<Integer> {
     public String getSenderTelp() {
         return this.senderTelp;
     }
-    public void setSenderTelp(String newSenderTelp) {
+    public void setSenderTelp(String newSenderTelp) { this.senderTelp = newSenderTelp; }
+    public void updateSenderTelp(String newSenderTelp) {
         this.senderTelp = newSenderTelp;
         setUpdateDate();
     }
@@ -102,7 +157,8 @@ public class Shipment implements Identifiable<Integer> {
     public String getReceiverName() {
         return this.receiverName;
     }
-    public void setReceiverName(String newReceiverName) {
+    public void setReceiverName(String newReceiverName) { this.receiverName = newReceiverName; }
+    public void updateReceiverName(String newReceiverName) {
         this.receiverName = newReceiverName;
         setUpdateDate();
     }
@@ -110,30 +166,52 @@ public class Shipment implements Identifiable<Integer> {
     public String getReceiverTelp() {
         return this.receiverTelp;
     }
-    public void setReceiverTelp(String newReceiverTelp) {
+    public void setReceiverTelp(String newReceiverTelp) { this.receiverTelp = newReceiverTelp; }
+    public void updateReceiverTelp(String newReceiverTelp) {
         this.receiverTelp = newReceiverTelp;
         setUpdateDate();
     }
 
-    public List<Integer> getIDParcels() { return this.parcels; }
+    public List<Integer> getParcels() { return this.parcels; }
     public void addIDParcel(Integer idParcel) {
         parcels.add(idParcel);
         setUpdateDate();
     }
 
-    public Map<Status, LocalDateTime> getLogs() { return this.logs; }
+    public Map<Status, LocalDateTime> getLogs() {
+        if (logs == null) {
+            logs = new HashMap<>();
+        }
+        logs.entrySet().removeIf(entry -> entry.getKey() == null || entry.getValue() == null);
+        return logs;
+    }
+
+    public void setLogs(Map<Status, LocalDateTime> logs) {
+        if (logs == null) {
+            this.logs = new HashMap<>();
+        } else {
+            this.logs = new HashMap<>();
+            logs.entrySet().stream()
+                    .filter(entry -> entry.getKey() != null && entry.getValue() != null)
+                    .forEach(entry -> this.logs.put(entry.getKey(), entry.getValue()));
+        }
+    }
 
     public void setUpdateDate() { this.updateDate = LocalDateTime.now(); }
 
     public void setParcels(List<Integer> parcels){ this.parcels = parcels; }
 
-    public void setIdc(int newIdc) { this.idc = newIdc; }
-    public int getIDC() { return this.idc; }
-    public void setIIDCourier(int idCourier) {
+    public String getType() { return type; }
+
+    public void setType(String type) { this.type = type; }
+
+    public void setIdc(int newIdc) { this.idc = newIdc; } // buat load data dari database
+    public int getIdc() { return this.idc; }
+    public void updateIDCourier(int idCourier) {
         this.idc = idCourier;
         assert remainingStatus.peek() != null;
         if (remainingStatus.peek().equals(Status.Proceed)) {
-            updatecurrStatus(); // klo dia pertama kali assign kurir (otw ke proceed), update currStatus
+            updateCurrStatus(); // klo dia pertama kali assign kurir (otw ke proceed), update currStatus
             return;
         }
         // klo dia ganti kurir di tengah2
@@ -143,6 +221,7 @@ public class Shipment implements Identifiable<Integer> {
     }
 
     public String toString() {
-        return id + ", " + senderName + " " + senderTelp + " to " + receiverName + " " + receiverTelp + " - " + currStatus.toString() + " created at " + createDate.toString();
+        return id + ", " + receiptNumber + " sent by " + senderName + " " + senderTelp + " to " + receiverName + " " + receiverTelp + " - " + currStatus.toString() + " created at " + createDate.toString() + " updated at " + updateDate.toString();
     }
 }
+
