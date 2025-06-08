@@ -184,7 +184,8 @@ Delivora adalah Sistem Manajemen Logistik (LMS) komprehensif yang dirancang untu
 │       ├── site              # Laporan proyek yang dihasilkan (termasuk laporan JaCoCo HTML).
 │       ├── surefire-reports  # Laporan hasil eksekusi unit test.
 │       └── test-classes      # Kelas Java test hasil kompilasi.
-└── assets                       # Dokumentasi dan gambar pendukung proyek.
-    ├── IF2010_TB2_Laporan_KLR.pdf # Dokumentasi Laporan
-    └── *.png / *.jpg              # Gambar-gambar antarmuka aplikasi dan diagram.
+├── assets                      # Gambar pendukung proyek
+│   └── *.png / *.jpg              # Gambar-gambar antarmuka aplikasi dan diagram.
+└── doc                      # Dokumentasi dan gambar pendukung proyek.
+    └──IF2010_TB2_Laporan_KLR.pdf # Dokumentasi Laporan.
 ```
