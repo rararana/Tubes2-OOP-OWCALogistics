@@ -342,35 +342,6 @@ public class ProfileController implements Initializable {
         }
     }
 
-    // Navigation handlers
-    @FXML
-    private void handleDashboardClick(MouseEvent event) {
-        navigateToPage(event, "dashboard.fxml");
-    }
-
-    @FXML
-    private void handleProfileClick() {
-        System.out.println("Already on Profile page");
-    }
-
-    @FXML
-    private void handleLogoutClick(MouseEvent event) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Logout");
-        alert.setHeaderText("Confirm Logout");
-        alert.setContentText("Are you sure you want to logout?");
-
-        alert.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.OK) {
-                auth.logout();
-                if (!SessionManager.getInstance().isLoggedIn()){
-                    navigateToPage(event, "login.fxml");
-                }
-                //System.exit(0);
-            }
-        });
-    }
-
     private void showAlert(String title, String message, Alert.AlertType alertType) {
         Alert alert = new Alert(alertType);
         alert.setTitle(title);

@@ -21,7 +21,6 @@ import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
-import com.labpro.service.SessionManager;
 import com.labpro.service.ShipmentManager;
 
 import javafx.animation.FadeTransition;
@@ -811,42 +810,5 @@ public class ShipmentController implements Initializable {
         } catch (IOException e) {
             showError("Navigation Error", "Failed to load page: " + e.getMessage());
         }
-    }
-
-    @FXML
-    private void handleShipmentClick(MouseEvent event) {
-        System.out.println("Shipment clicked");
-    }
-
-    @FXML
-    private void handleCourierClick(MouseEvent event) {
-        navigateToPage(event, "courier.fxml");
-    }
-
-    @FXML
-    private void handleParcelClick(MouseEvent event) {
-        navigateToPage(event, "parcel.fxml");
-    }
-
-    @FXML
-    private void handleSettingsClick(MouseEvent event) {
-        navigateToPage(event, "settings.fxml");
-    }
-
-    @FXML
-    private void handleLogoutClick(MouseEvent event) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Logout");
-        alert.setHeaderText("Confirm Logout");
-        alert.setContentText("Are you sure you want to logout?");
-
-        alert.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.OK) {
-                auth.logout();
-                if (!SessionManager.getInstance().isLoggedIn()){
-                    navigateToPage(event, "login.fxml");
-                }
-            }
-        });
     }
 }

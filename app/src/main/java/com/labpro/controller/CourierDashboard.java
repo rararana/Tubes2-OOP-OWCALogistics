@@ -30,14 +30,6 @@ public class CourierDashboard implements Dashboard{
         return SessionManager.getInstance().getCurrentUser();
     }
 
-    public String getCurrentUserName(){
-        return getCurrentUser().getCourier().getCourierName();
-    }
-
-    public Role getCurrentUserRole(){
-        return getCurrentUser().getRole();
-    }
-
     public ObservableList<ShipmentSummary> getSummaryByCourierId() {
         List<ShipmentSummary> summaryRows = new ArrayList<>();
         List<Shipment> shipmentsOfCourier = getShipmentsByCourierId();
@@ -61,40 +53,5 @@ public class CourierDashboard implements Dashboard{
             e.printStackTrace();
         }
         return shipments;
-    }
-
-
-    // public List<Parcel> getParcelsByCourierId() {
-    //     List<Shipment> allShipments = shipmentMgr.getAllShipments();
-    //     List<Parcel> allParcels = parcelMgr.getAllParcels();
-    //     List<Parcel> parcels = new ArrayList<>();
-    //     List<Integer> parcelsId = new ArrayList<>();
-
-    //     for (Shipment shipment : allShipments) {
-    //         if (shipment.getIdc() == courierId) {
-    //             parcelsId.addAll(shipment.getParcels());
-    //         }
-    //     }
-        
-    //     for (Parcel parcel : allParcels){
-    //         if (parcelsId.contains(parcel.getID())){
-    //             parcels.add(parcel);
-    //         }
-    //     }
-
-    //     return parcels;
-    // }
-
-    public void handleSave(Status newStatus, int parcelId, int shipmentId) {
-        Parcel editedParcel = parcelMgr.getParcelById(parcelId);
-        if (editedParcel == null) return;
-        Shipment editedShipment = shipmentMgr.getShipmentByID(shipmentId);
-        Status expectedNextStatus = editedShipment.getRemainingStatus().peek();
-        if (expectedNextStatus != null && expectedNextStatus.equals(newStatus)) {
-            editedShipment.updateCurrStatus();
-            System.err.println("Update berhasil.");
-        } else {
-            System.out.println("Status update tidak valid. Harus sesuai urutan.");
-        }
     }
 }
