@@ -126,6 +126,32 @@
                 </configuration>
             </plugin>
 
+            <plugin>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <descriptorRefs>
+                        <descriptorRef>jar-with-dependencies</descriptorRef>
+                    </descriptorRefs>
+                    <archive>
+                        <manifest>
+                            <mainClass>com.labpro.App</mainClass>  <!-- Your main class -->
+                        </manifest>
+                        <!-- This adds the pom.xml and pom.properties inside META-INF/maven/ -->
+                        <addMavenDescriptor>true</addMavenDescriptor>
+                    </archive>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>make-assembly</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
             <!-- JaCoCo Code Coverage -->
             <plugin>
                 <groupId>org.jacoco</groupId>
@@ -189,9 +215,6 @@
                             <mainClass>com.labpro.App</mainClass>
                         </manifest>
                     </archive>
-                    <includes>
-                        <include>com/labpro/plugin/**</include>
-                    </includes>
                 </configuration>
             </plugin>
 
