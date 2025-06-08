@@ -20,85 +20,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.ProfileController">
     <left>
-        <!-- Sidebar Menu -->
-        <VBox prefWidth="250.0" spacing="0.0" style="-fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #334EAC, #5D79C0);" BorderPane.alignment="CENTER" alignment="TOP_CENTER">
-            <children>
-                <!-- Logo Section -->
-                <ImageView fitHeight="120" fitWidth="120" pickOnBounds="true" preserveRatio="true">
-                    <image>
-                        <Image url="@../icon/LogoIcon.png" />
-                    </image>
-                    <VBox.margin>
-                        <Insets top="30.0" bottom="30.0" /> </VBox.margin>
-                </ImageView>
-
-                <!-- Menu Section -->
-                <VBox spacing="5.0" style="-fx-padding: 0 20 20 20;">
-                    <children>
-                        <Label style="-fx-padding: 0 0 10 0;" text="MENU" textFill="#A8B3FF">
-                            <font>
-                                <Font name="System Bold" size="12.0" />
-                            </font>
-                        </Label>
-
-                        <!-- Dashboard Menu Item -->
-                        <HBox fx:id="dashboardMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleDashboardClick" spacing="15.0" style="-fx-padding: 12 15;">
-                            <children>
-                                <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
-                                    <image>
-                                        <Image url="@../icon/OverviewIcon.png" />
-                                    </image>
-                                </ImageView>
-                                <Label text="Dashboard" textFill="#A8B3FF">
-                                    <font>
-                                        <Font size="14.0" />
-                                    </font>
-                                </Label>
-                            </children>
-                        </HBox>
-
-                        <!-- Profile Menu Item (Active)-->
-                        <HBox fx:id="profileMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleProfileClick" spacing="15.0" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 8; -fx-padding: 12 15;">
-                            <children>
-                                <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
-                                    <image>
-                                        <Image url="@../icon/ProfileIcon.png" />
-                                    </image>
-                                </ImageView>
-                                <Label text="Profile" textFill="WHITE">
-                                    <font>
-                                        <Font size="14.0" />
-                                    </font>
-                                </Label>
-                            </children>
-                        </HBox>
-                    </children>
-                </VBox>
-
-                <!-- Spacer to push logout to bottom -->
-                <Region VBox.vgrow="ALWAYS" />
-
-                <!-- Logout Section -->
-                <VBox style="-fx-padding: 20;">
-                    <children>
-                        <HBox fx:id="logoutMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleLogoutClick" spacing="15.0" style="-fx-padding: 12 15;">
-                            <children>
-                                <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
-                                    <image>
-                                        <Image url="@../icon/LogoutIcon.png" />
-                                    </image>
-                                </ImageView>
-                                <Label text="Logout" textFill="#A8B3FF">
-                                    <font>
-                                        <Font size="14.0" />
-                                    </font>
-                                </Label>
-                            </children>
-                        </HBox>
-                    </children>
-                </VBox>
-            </children>
-        </VBox>
+        <!-- Include Sidebar -->
+        <fx:include fx:id="sidebar" source="couriersidebar.fxml" />
     </left>
 
     <center>
@@ -111,7 +34,7 @@
                     </padding>
                     <children>
                         <!-- Header -->
-                        <HBox alignment="CENTER_RIGHT">
+                        <HBox alignment="CENTER_RIGHT" spacing="15.0">
                             <children>
                                 <Label text="Support &gt; Profile" textFill="GRAY">
                                     <font>
@@ -119,32 +42,37 @@
                                     </font>
                                 </Label>
                                 <Region HBox.hgrow="ALWAYS" />
-                                <!-- User Info -->
-                                <VBox alignment="CENTER_RIGHT" spacing="5.0">
+                                <!-- User Info and Avatar Container -->
+                                <HBox alignment="CENTER_RIGHT" spacing="15.0">
                                     <children>
-                                        <Label fx:id="usernameField" text="Username" textFill="#666666">
-                                            <font>
-                                                <Font size="12.0" />
-                                            </font>
-                                        </Label>
-                                        <Label text="Courier" style="-fx-text-fill: #334eac;">
-                                            <font>
-                                                <Font name="System Bold" size="14.0" />
-                                            </font>
-                                        </Label>
-                                    </children>
-                                </VBox>
-                                <!-- User Avatar -->
-                                <HBox alignment="CENTER_RIGHT">
-                                    <children>
-                                        <ImageView fx:id="userAvatarView" fitWidth="40" fitHeight="40" preserveRatio="false">
-                                            <HBox.margin>
-                                                <Insets left="15.0" />
-                                            </HBox.margin>
-                                        </ImageView>
+                                        <!-- User Info -->
+                                        <VBox alignment="CENTER_RIGHT" spacing="5.0">
+                                            <children>
+                                                <Label fx:id="usernameField" text="Username" textFill="#666666">
+                                                    <font>
+                                                        <Font size="12.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label text="Courier" style="-fx-text-fill: #334eac;">
+                                                    <font>
+                                                        <Font name="System Bold" size="14.0" />
+                                                    </font>
+                                                </Label>
+                                            </children>
+                                        </VBox>
+                                        <!-- User Avatar -->
+                                        <StackPane>
+                                            <children>
+                                                <Circle fill="#E2E8F0" radius="20.0" />
+                                                <ImageView fx:id="userAvatarView" fitWidth="40" fitHeight="40" preserveRatio="true">
+                                                    <clip>
+                                                        <Circle centerX="20.0" centerY="20.0" radius="20.0" />
+                                                    </clip>
+                                                </ImageView>
+                                            </children>
+                                        </StackPane>
                                     </children>
                                 </HBox>
-
                             </children>
                             <VBox.margin>
                                 <Insets bottom="25.0" />

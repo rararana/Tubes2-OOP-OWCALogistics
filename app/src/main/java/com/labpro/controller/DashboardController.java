@@ -1,31 +1,23 @@
 package com.labpro.controller;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
 import com.labpro.enums.Status;
 import com.labpro.model.Courier;
 import com.labpro.model.Shipment;
-import com.labpro.model.User;
 import com.labpro.service.Authentication;
 import com.labpro.service.SessionManager;
 import com.labpro.service.ShipmentManager;
 
-import javafx.animation.FadeTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.geometry.Rectangle2D;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
@@ -34,12 +26,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
-import javafx.scene.shape.Circle;
-import javafx.stage.Screen;
-import javafx.stage.Stage;
-import javafx.util.Duration;
 
 public class DashboardController implements Initializable {
 
@@ -55,11 +42,14 @@ public class DashboardController implements Initializable {
     @FXML private Button prevBtn;
     @FXML private Button nextBtn;
     @FXML private Button avatarBtn;
+    @FXML private ImageView userAvatarView;
 
     // Navigation menu items
     @FXML private HBox dashboardMenuItem;
     @FXML private HBox profileMenuItem;
     @FXML private HBox logoutMenuItem;
+
+    @FXML private CourierSidebarController sidebarController;
 
     private final Authentication auth = new Authentication();
     private ShipmentManager shipmentMgr = new ShipmentManager();
@@ -78,22 +68,39 @@ public class DashboardController implements Initializable {
         updatePageLabel();
         setupMenuHoverEffects();
         setUsernameField();
+        setupProfileImage();
 
-        // Load image from relative path or resource
-        String photoPath = currentCourier.getPhoto();
-        Image image = new Image("file:" + photoPath);
+        if (sidebarController != null) {
+            sidebarController.setActiveMenu(CourierSidebarController.ActivePage.DASHBOARD);
+        }
+    }
 
-        // Create circular image view
-        ImageView imageView = new ImageView(image);
-        imageView.setFitWidth(40);
-        imageView.setFitHeight(40);
-        imageView.setPreserveRatio(false);
-        imageView.setSmooth(true);
-        imageView.setClip(new Circle(20, 20, 20));
+    private void setupProfileImage() {
+        // Set default profile image or load existing one
+        if (currentCourier.getPhoto() != null && !currentCourier.getPhoto().isEmpty()) {
+            System.out.println("Loading photo from: " + currentCourier.getPhoto());
+            try {
+                Image image = new Image("file:" + currentCourier.getPhoto());
 
-        // Set image on button
-        avatarBtn.setGraphic(imageView);
-        avatarBtn.setText(""); // ensure no text shows
+                // Set image to header avatar (small one)
+                if (userAvatarView != null) {
+                    userAvatarView.setImage(image);
+                }
+
+                System.out.println("Profile image loaded successfully");
+            } catch (Exception e) {
+                System.out.println("Error loading image: " + e.getMessage());
+                setDefaultProfileImage();
+            }
+        } else {
+            setDefaultProfileImage();
+        }
+    }
+
+    private void setDefaultProfileImage() {
+        if (userAvatarView != null) {
+            userAvatarView.setImage(null);
+        }
     }
 
     private void setUsernameField(){
@@ -439,66 +446,5 @@ public class DashboardController implements Initializable {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
-    }
-
-    private void navigateToPage(MouseEvent event, String pageName) {
-        try {
-            FXMLLoader loader = new FXMLLoader();
-            URL fxmlLocation = getClass().getResource("/fxml/" + pageName);
-
-            loader.setLocation(fxmlLocation);
-            Parent root = loader.load();
-
-            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
-            double width = screenBounds.getWidth() * 0.99;
-            double height = screenBounds.getHeight() * 0.96;
-
-            Scene shipmentScene = new Scene(root, width, height);
-            currentStage.setScene(shipmentScene);
-            currentStage.setTitle("Delivora");
-
-            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
-            fadeTransition.setFromValue(0.0);
-            fadeTransition.setToValue(1.0);
-            fadeTransition.play();
-
-            System.out.println("Successfully navigated to profile page");
-
-        } catch (IOException e) {
-            e.printStackTrace();
-            showError("Navigation Error", "Gagal memuat halaman profile: " + e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
-        }
-    }
-
-    // Navigation handlers
-    @FXML
-    private void handleDashboardClick(MouseEvent event) {
-        //Already in Dashboard
-    }
-
-    @FXML
-    private void handleProfileClick(MouseEvent event) {
-        navigateToPage(event, "profile.fxml");
-    }
-
-    @FXML
-    private void handleLogoutClick(MouseEvent event) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Logout");
-        alert.setHeaderText("Confirm Logout");
-        alert.setContentText("Are you sure you want to logout?");
-
-        alert.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.OK) {
-                auth.logout();
-                if (!SessionManager.getInstance().isLoggedIn()) {
-                    navigateToPage(event, "login.fxml");
-                }
-            }
-        });
     }
 }

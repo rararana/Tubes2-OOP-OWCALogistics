@@ -12,20 +12,15 @@ import com.labpro.model.Parcel;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.service.Authentication;
 import com.labpro.service.RepositoryManager;
-import com.labpro.service.SessionManager;
 
 import javafx.animation.FadeTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.geometry.Rectangle2D;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
@@ -41,11 +36,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.Screen;
-import javafx.stage.Stage;
 import javafx.util.Callback;
 import javafx.util.Duration;
 
@@ -87,6 +79,8 @@ public class ParcelController implements Initializable {
     private TableColumn<Parcel, String> typeColumn;
     @FXML
     private TableColumn<Parcel, Void> actionsColumn;
+    @FXML
+    private AdminSidebarController sidebarController;
 
     @FXML
     private Label pageLabel;
@@ -107,6 +101,10 @@ public class ParcelController implements Initializable {
         updatePagination();
         loadCurrentPageData();
         setupMenuHoverEffects();
+
+        if (sidebarController != null) {
+            sidebarController.setActiveMenu(AdminSidebarController.ActivePage.PARCEL);
+        }
     }
 
     private void setupMenuHoverEffects() {
@@ -277,94 +275,6 @@ public class ParcelController implements Initializable {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
-    }
-
-    private void navigateToPage(MouseEvent event, String pageName) {
-        try {
-            FXMLLoader loader = new FXMLLoader();
-            URL fxmlLocation = getClass().getResource("/fxml/" + pageName);
-
-            loader.setLocation(fxmlLocation);
-            Parent root = loader.load();
-
-            Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
-            double width = screenBounds.getWidth() * 0.99;
-            double height = screenBounds.getHeight() * 0.96;
-
-            Scene shipmentScene = new Scene(root, width, height);
-            currentStage.setScene(shipmentScene);
-            currentStage.setTitle("Delivora");
-
-            FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), root);
-            fadeTransition.setFromValue(0.0);
-            fadeTransition.setToValue(1.0);
-            fadeTransition.play();
-
-            System.out.println("Successfully navigated to page");
-
-        } catch (IOException e) {
-            e.printStackTrace();
-            showError("Navigation Error", "Gagal memuat halaman: " + e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            showError("Unexpected Error", "Terjadi kesalahan yang tidak terduga: " + e.getMessage());
-        }
-    }
-
-    // Navigation handlers
-    @FXML
-    private void handleOverviewClick(MouseEvent event) {
-        System.out.println("Overview clicked");
-        navigateToPage(event, "overview.fxml");
-    }
-
-    @FXML
-    private void handleShipmentClick(MouseEvent event) {
-        System.out.println("Shipment clicked");
-        navigateToPage(event, "shipment.fxml");
-    }
-
-    @FXML
-    private void handleCourierClick(MouseEvent event) {
-        System.out.println("Courier clicked");
-        navigateToPage(event, "courier.fxml");
-    }
-
-    @FXML
-    private void handleParcelClick(MouseEvent event) {
-        System.out.println("Parcel clicked");
-        // Already on Parcel page
-    }
-
-    @FXML
-    private void handleProfileClick(MouseEvent event) {
-        System.out.println("Profile clicked");
-        navigateToPage(event, "profile.fxml");
-    }
-
-    @FXML
-    private void handleSettingsClick(MouseEvent event) {
-        System.out.println("Settings clicked");
-        navigateToPage(event, "settings.fxml");
-    }
-
-    @FXML
-    private void handleLogoutClick(MouseEvent event) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Logout");
-        alert.setHeaderText("Confirm Logout");
-        alert.setContentText("Are you sure you want to logout?");
-
-        alert.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.OK) {
-                auth.logout();
-                if (!SessionManager.getInstance().isLoggedIn()){
-                    navigateToPage(event, "login.fxml");
-                }
-                //System.exit(0);
-            }
-        });
     }
 
     // Action handlers

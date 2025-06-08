@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.AdminSidebarController" prefWidth="250.0" spacing="0.0" style="-fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #334EAC, #5D79C0);" alignment="TOP_CENTER">
+    <children>
+        <!-- Logo Section -->
+        <ImageView fitHeight="120" fitWidth="120" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../icon/LogoIcon.png" />
+            </image>
+            <VBox.margin>
+                <Insets bottom="30.0" top="30.0" />
+            </VBox.margin>
+        </ImageView>
+
+        <!-- Management Section -->
+        <VBox spacing="5.0" style="-fx-padding: 0 20 20 20;">
+            <children>
+                <Label style="-fx-padding: 0 0 10 0;" text="MANAGEMENT" textFill="#A8B3FF">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                </Label>
+
+                <!-- Overview Menu Item -->
+                <HBox fx:id="overviewMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleOverviewClick" spacing="15.0" style="-fx-padding: 12 15;">
+                    <children>
+                        <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../icon/OverviewIcon.png" />
+                            </image>
+                        </ImageView>
+                        <Label text="Overview" textFill="#A8B3FF">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </HBox>
+
+                <!-- Shipment Menu Item -->
+                <HBox fx:id="shipmentMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleShipmentClick" spacing="15.0" style="-fx-padding: 12 15;">
+                    <children>
+                        <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../icon/ShipmentIcon.png" />
+                            </image>
+                        </ImageView>
+                        <Label text="Shipment" textFill="#A8B3FF">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </HBox>
+
+                <!-- Courier Menu Item -->
+                <HBox fx:id="courierMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleCourierClick" spacing="15.0" style="-fx-padding: 12 15;">
+                    <children>
+                        <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../icon/CourierIcon.png" />
+                            </image>
+                        </ImageView>
+                        <Label text="Courier" textFill="#A8B3FF">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </HBox>
+
+                <!-- Parcel Menu Item -->
+                <HBox fx:id="parcelMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleParcelClick" spacing="15.0" style="-fx-padding: 12 15;">
+                    <children>
+                        <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../icon/ParcelIcon.png" />
+                            </image>
+                        </ImageView>
+                        <Label text="Parcel" textFill="#A8B3FF">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <!-- Support Section -->
+        <VBox spacing="5.0" style="-fx-padding: 0 20 20 20;">
+            <children>
+                <Label style="-fx-padding: 0 0 10 0;" text="SUPPORT" textFill="#A8B3FF">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                </Label>
+
+                <!-- Settings Menu Item -->
+                <HBox fx:id="settingsMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleSettingsClick" spacing="15.0" style="-fx-padding: 12 15;">
+                    <children>
+                        <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../icon/SettingsIcon.png" />
+                            </image>
+                        </ImageView>
+                        <Label text="Settings" textFill="#A8B3FF">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <!-- Spacer to push logout to bottom -->
+        <Region VBox.vgrow="ALWAYS" />
+
+        <!-- Logout Section -->
+        <VBox style="-fx-padding: 20;">
+            <children>
+                <HBox fx:id="logoutMenuItem" alignment="CENTER_LEFT" onMouseClicked="#handleLogoutClick" spacing="15.0" style="-fx-padding: 12 15;">
+                    <children>
+                        <ImageView fitHeight="16" fitWidth="16" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../icon/LogoutIcon.png" />
+                            </image>
+                        </ImageView>
+                        <Label text="Logout" textFill="#A8B3FF">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</VBox>
