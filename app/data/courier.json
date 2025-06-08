@@ -77,51 +77,9 @@
   "birthDate" : "2005-06-08"
 }, {
   "id" : 12,
-  "courierName" : "Kelompok OOPS",
-  "gender" : "Woman",
-  "photo" : "data/images/couriers/courier11.jpg",
-  "deleted" : false,
-  "birthDate" : "2005-06-08"
-}, {
-  "id" : 13,
   "courierName" : "John Doe",
   "gender" : "Man",
   "photo" : "data/images/couriers/john.jpg",
   "deleted" : false,
   "birthDate" : "1990-01-01"
-}, {
-  "id" : 14,
-  "courierName" : "John Doe",
-  "gender" : "Man",
-  "photo" : "data/images/couriers/john.jpg",
-  "deleted" : false,
-  "birthDate" : "1990-01-01"
-}, {
-  "id" : 15,
-  "courierName" : "Kelompok OOPS",
-  "gender" : "Woman",
-  "photo" : "data/images/couriers/courier11.jpg",
-  "deleted" : false,
-  "birthDate" : "2005-06-08"
-}, {
-  "id" : 16,
-  "courierName" : "Kelompok OOPS",
-  "gender" : "Woman",
-  "photo" : "data/images/couriers/courier11.jpg",
-  "deleted" : false,
-  "birthDate" : "2005-06-08"
-}, {
-  "id" : 17,
-  "courierName" : "Kelompok OOPS",
-  "gender" : "Woman",
-  "photo" : "data/images/couriers/courier11.jpg",
-  "deleted" : false,
-  "birthDate" : "2005-06-08"
-}, {
-  "id" : 18,
-  "courierName" : "Kelompok OOPS",
-  "gender" : "Woman",
-  "photo" : "data/images/couriers/courier11.jpg",
-  "deleted" : false,
-  "birthDate" : "2005-06-08"
 } ]
