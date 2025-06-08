@@ -2,6 +2,7 @@ package com.labpro.controller;
 
 import com.labpro.enums.ParcelStatus;
 import com.labpro.model.*;
+import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
@@ -60,6 +61,7 @@ public class AddShipmentController implements Initializable {
     @FXML private TextField recipientNameField;
     @FXML private TextField recipientContactField;
     @FXML private ComboBox<String> typeComboBox;
+    @FXML private ComboBox<String> courierComboBox;
 
     // International Shipment Fields
     @FXML private VBox customsInfoSection;
@@ -78,6 +80,7 @@ public class AddShipmentController implements Initializable {
     private Authentication auth = new Authentication();
     private Set<Integer> selectedParcelIds = new HashSet<>();
     private boolean isUpdatingSelection = false;
+    private List<Courier> allCouriers = new ArrayList<>();
 
     // Pagination - Fixed field names to match FXML
     @FXML private Label parcelPageLabel;
@@ -98,6 +101,7 @@ public class AddShipmentController implements Initializable {
     private int totalPages = 1;
     ParcelRepository parcelRepo = RepositoryManager.getInstance().getParcelRepository();
     ShipmentRepository shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
+    CourierRepository courierRepo = RepositoryManager.getInstance().getCourierRepository();
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -105,7 +109,9 @@ public class AddShipmentController implements Initializable {
         initializeErrorLabels();
         setupTable();
         setupTypeComboBox();
+        setupCourierComboBox();
         loadData();
+        loadCourierData();
         updatePagination();
         loadCurrentPageData();
         setupMenuHoverEffects();
@@ -226,6 +232,66 @@ public class AddShipmentController implements Initializable {
         }
     }
 
+    private void setupTypeComboBox() {
+        typeComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if ("international".equals(newVal)) {
+                customsInfoSection.setVisible(true);
+                customsInfoSection.setManaged(true);
+            } else {
+                customsInfoSection.setVisible(false);
+                customsInfoSection.setManaged(false);
+            }
+        });
+    }
+
+    private void setupCourierComboBox() {
+        // Add custom cell factory to display courier name and ID
+        courierComboBox.setCellFactory(listView -> new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(item);
+                }
+            }
+        });
+
+        // Set button cell to show selected courier properly
+        courierComboBox.setButtonCell(new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText("Select courier name...");
+                } else {
+                    setText(item);
+                }
+            }
+        });
+    }
+
+    private void loadCourierData() {
+        try {
+            allCouriers = courierRepo.getAllCouriers();
+            ObservableList<String> courierItems = FXCollections.observableArrayList();
+
+            for (Courier courier : allCouriers) {
+                // Format: "Name (ID: xxx)"
+                String displayText = courier.getCourierName() + " (ID: " + courier.getID() + ")";
+                courierItems.add(displayText);
+            }
+
+            courierComboBox.setItems(courierItems);
+            System.out.println("Loaded " + allCouriers.size() + " couriers");
+
+        } catch (Exception e) {
+            System.err.println("Error loading courier data: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
     private void showError(String message, String field) {
         switch (field) {
             case "Sender Name": {
@@ -273,19 +339,6 @@ public class AddShipmentController implements Initializable {
                 break;
             }
         }
-    }
-
-    private void setupTypeComboBox() {
-        // Add listener to show/hide customs information section
-        typeComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
-            if ("international".equals(newVal)) {
-                customsInfoSection.setVisible(true);
-                customsInfoSection.setManaged(true);
-            } else {
-                customsInfoSection.setVisible(false);
-                customsInfoSection.setManaged(false);
-            }
-        });
     }
 
     private void setupTable() {
@@ -345,6 +398,7 @@ public class AddShipmentController implements Initializable {
         recipientNameField.clear();
         recipientContactField.clear();
         typeComboBox.setValue(null);
+        courierComboBox.setValue(null); // Clear courier selection
         taxCodeField.clear();
         documentPathField.clear();
 
@@ -430,102 +484,6 @@ public class AddShipmentController implements Initializable {
         isUpdatingSelection = false;
     }
 
-    // Navigation Event Handlers
-    @FXML
-    private void handleOverviewClick(MouseEvent event) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Cancel Confirmation");
-        alert.setHeaderText("Are you sure you want to cancel?");
-        alert.setContentText("All unsaved changes will be lost.");
-
-        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
-        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
-        alert.getButtonTypes().setAll(yesButton, noButton);
-
-        Optional<ButtonType> result = alert.showAndWait();
-
-        if (result.isPresent() && result.get() == yesButton) {
-            navigateToPage(event, "overview.fxml");
-        }
-    }
-
-//    @FXML
-//    private void handleShipmentClick(MouseEvent event) {
-//        System.out.println("Shipment clicked");
-//        navigateToShipment(event);
-//    }
-
-    @FXML
-    private void handleCourierClick(MouseEvent event) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Cancel Confirmation");
-        alert.setHeaderText("Are you sure you want to cancel?");
-        alert.setContentText("All unsaved changes will be lost.");
-
-        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
-        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
-        alert.getButtonTypes().setAll(yesButton, noButton);
-
-        Optional<ButtonType> result = alert.showAndWait();
-
-        if (result.isPresent() && result.get() == yesButton) {
-            navigateToPage(event, "courier.fxml");
-        }
-    }
-
-    @FXML
-    private void handleParcelClick(MouseEvent event) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Cancel Confirmation");
-        alert.setHeaderText("Are you sure you want to cancel?");
-        alert.setContentText("All unsaved changes will be lost.");
-
-        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
-        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
-        alert.getButtonTypes().setAll(yesButton, noButton);
-
-        Optional<ButtonType> result = alert.showAndWait();
-
-        if (result.isPresent() && result.get() == yesButton) {
-            navigateToPage(event, "parcel.fxml");
-        }
-    }
-
-    @FXML
-    private void handleSettingsClick(MouseEvent event) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Cancel Confirmation");
-        alert.setHeaderText("Are you sure you want to cancel?");
-        alert.setContentText("All unsaved changes will be lost.");
-
-        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
-        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
-        alert.getButtonTypes().setAll(yesButton, noButton);
-
-        Optional<ButtonType> result = alert.showAndWait();
-
-        if (result.isPresent() && result.get() == yesButton) {
-            navigateToPage(event, "settings.fxml");
-        }
-    }
-
-    @FXML
-    private void handleLogoutClick(MouseEvent event) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Logout");
-        alert.setHeaderText("Confirm Logout");
-        alert.setContentText("Are you sure you want to logout?");
-
-        alert.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.OK) {
-                auth.logout();
-                if (!SessionManager.getInstance().isLoggedIn()){
-                    navigateToPage(event, "login.fxml");
-                }
-            }
-        });
-    }
-
     // Browse Document Handler
     @FXML
     private void handleBrowseDocument() {
@@ -607,8 +565,9 @@ public class AddShipmentController implements Initializable {
         String recipientName = recipientNameField.getText();
         String recipientContact = recipientContactField.getText();
         String type = typeComboBox.getValue();
+        String selectedCourier = courierComboBox.getValue();
 
-        // Check if all required fields are filled
+        // Check if all required fields are filled (courier is now optional)
         if (destination != null && !destination.trim().isEmpty() &&
                 senderName != null && !senderName.trim().isEmpty() &&
                 senderContact != null && !senderContact.trim().isEmpty() &&
@@ -623,21 +582,34 @@ public class AddShipmentController implements Initializable {
                 System.out.println("- Type: " + type);
                 System.out.println("- Sender: " + senderName + " (" + senderContact + ")");
                 System.out.println("- Recipient: " + recipientName + " (" + recipientContact + ")");
+                System.out.println("- Courier: " + (selectedCourier != null ? selectedCourier : "Not assigned"));
                 System.out.println("- Selected parcels: " + selectedParcelIds.size());
 
-                // Create shipment repository
+                // Get courier ID (can be 0 if not assigned)
+                int courierId = 0;
+                if (selectedCourier != null && !selectedCourier.trim().isEmpty()) {
+                    courierId = getSelectedCourierId();
+                }
+                System.out.println("- Courier ID: " + courierId);
+
+                // Create shipment based on type
                 Shipment newShipment;
 
                 if("international".equals(type)){
                     // For international shipments, get customs info
                     String taxCode = taxCodeField.getText() != null ? taxCodeField.getText() : "";
                     String documentPath = documentPathField.getText() != null ? documentPathField.getText() : "";
+
                     newShipment = new InternationalShipment(destination, senderName, senderContact,
                             recipientName, recipientContact,
                             new CustomsInfo(taxCode, documentPath));
+
+                    System.out.println("Created InternationalShipment with customs info");
                 } else {
                     newShipment = new DomesticShipment(destination, senderName, senderContact,
                             recipientName, recipientContact);
+
+                    System.out.println("Created DomesticShipment");
                 }
 
                 // Set parcels and update date
@@ -645,7 +617,15 @@ public class AddShipmentController implements Initializable {
                 newShipment.setParcels(parcelIds);
                 newShipment.setUpdateDate();
 
-                System.out.println("Current Status: " + newShipment.getCurrStatus().getString());
+                // Assign courier only if selected
+                if (courierId > 0) {
+                    newShipment.updateIDCourier(courierId);
+                    System.out.println("Assigned courier ID: " + courierId + " to shipment");
+                } else {
+                    System.out.println("No courier assigned - shipment will remain in WaitingConfirm status");
+                }
+
+                System.out.println("Current Status: " + newShipment.getCurrStatus());
 
                 // Save shipment to repository
                 shipmentRepo.addItem(newShipment);
@@ -673,12 +653,15 @@ public class AddShipmentController implements Initializable {
                 System.out.println("Successfully updated " + successfulUpdates + "/" + selectedParcelIds.size() + " parcels");
 
                 // Show success message
+                String courierInfo = courierId > 0 ? "\nCourier: " + selectedCourier : "\nCourier: Not assigned (WaitingConfirm)";
                 Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
                 successAlert.setTitle("Success");
                 successAlert.setHeaderText("Shipment Created Successfully");
                 successAlert.setContentText("Shipment ID: " + newShipment.getID() +
                         "\nDestination: " + destination +
                         "\nType: " + type +
+                        "\nStatus: " + newShipment.getCurrStatus() +
+                        courierInfo +
                         "\nParcels included: " + selectedParcelIds.size() +
                         "\nParcels updated: " + successfulUpdates);
                 successAlert.showAndWait();
@@ -690,7 +673,7 @@ public class AddShipmentController implements Initializable {
                 // Navigate to shipment page
                 Platform.runLater(() -> {
                     try {
-                        Thread.sleep(200); // Tunggu file tersimpan
+                        Thread.sleep(200); // Wait for file to be saved
                     } catch (InterruptedException ie) {
                         Thread.currentThread().interrupt();
                     }
@@ -710,7 +693,7 @@ public class AddShipmentController implements Initializable {
             }
 
         } else {
-            // Show validation error
+            // Show validation error (courier is no longer required)
             StringBuilder missingFields = new StringBuilder("Please fill in the following required fields:\n");
 
             if (destination == null || destination.trim().isEmpty()) {
@@ -741,6 +724,34 @@ public class AddShipmentController implements Initializable {
             validationAlert.setContentText(missingFields.toString());
             validationAlert.showAndWait();
         }
+    }
+
+    private int getSelectedCourierId() {
+        String selectedValue = courierComboBox.getValue();
+        if (selectedValue == null || selectedValue.trim().isEmpty()) {
+            return 0; // No courier selected
+        }
+
+        // Try to extract ID from format "Name (ID: xxx)"
+        if (selectedValue.contains("(ID: ") && selectedValue.contains(")")) {
+            try {
+                int startIndex = selectedValue.indexOf("(ID: ") + 5;
+                int endIndex = selectedValue.indexOf(")", startIndex);
+                String idStr = selectedValue.substring(startIndex, endIndex);
+                return Integer.parseInt(idStr);
+            } catch (Exception e) {
+                System.err.println("Error parsing courier ID from: " + selectedValue);
+            }
+        }
+
+        String searchName = selectedValue.toLowerCase().trim();
+        for (Courier courier : allCouriers) {
+            if (courier.getCourierName().toLowerCase().contains(searchName)) {
+                return courier.getID();
+            }
+        }
+
+        return 0;
     }
 
     @FXML

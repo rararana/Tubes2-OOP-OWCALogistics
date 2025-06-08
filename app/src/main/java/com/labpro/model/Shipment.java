@@ -90,7 +90,11 @@ public class Shipment implements Identifiable<Integer> {
         this.logs = new HashMap<>();
         this.parcels = new ArrayList<>();
         this.remainingStatus = new LinkedList<>(Arrays.asList(Status.values())); // copy enums of currStatus ke remaining currStatus
-        updateCurrStatus(); // otomatis add log waiting confirm
+        this.currStatus = Status.WaitingConfirm; // Set directly instead of calling updateCurrStatus
+        this.logs.put(this.currStatus, LocalDateTime.now());
+
+        // Remove the first status from remaining since it's now current
+        this.remainingStatus.poll();
         this.assignmentDate = null; // Awalnya belum di-assign ke kurir
     }
 
@@ -131,17 +135,15 @@ public class Shipment implements Identifiable<Integer> {
     public void setCurrStatus(Status newStatus) { this.currStatus = newStatus; }
     // set currStatus gabisa rewind/balik -- masi ditanya di QnA apkh mode kurir ja atau admin jga
     public void updateCurrStatus() {
-        while (!remainingStatus.isEmpty()) {
-            Status top = remainingStatus.peek();
-            if (currStatus == null) break; // first occurence
-            if (Objects.equals(top, this.currStatus)) {
-                break;
-            }
-            remainingStatus.poll();
+        if (!remainingStatus.isEmpty()) {
+            Status nextStatus = remainingStatus.poll();
+            this.currStatus = nextStatus;
+            this.logs.put(this.currStatus, LocalDateTime.now());
+            setUpdateDate();
+            System.out.println("Status updated to: " + this.currStatus);
+        } else {
+            System.out.println("No more statuses to update to");
         }
-        currStatus = remainingStatus.poll();
-        logs.put(this.currStatus, LocalDateTime.now());
-        setUpdateDate();
     }
 
     public boolean canUpdateStatus (Status newStatus){
@@ -236,16 +238,18 @@ public class Shipment implements Identifiable<Integer> {
     } 
     public int getIdc() { return this.idc; }
     public void updateIDCourier(int idCourier) {
+        System.out.println("updateIDCourier called - idCourier: " + idCourier);
         this.idc = idCourier;
-        this.assignmentDate = LocalDateTime.now(); // Set assignmentDate saat update
-        assert remainingStatus.peek() != null;
-        if (remainingStatus.peek().equals(Status.Proceed)) {
-            updateCurrStatus(); // klo dia pertama kali assign kurir (otw ke proceed), update currStatus
-            return;
+        this.assignmentDate = LocalDateTime.now();
+
+        if (currStatus != null && currStatus.equals(Status.WaitingConfirm) && idCourier > 0) {
+            if (remainingStatus != null && !remainingStatus.isEmpty()) {
+                updateCurrStatus();
+                System.out.println("Advanced status after courier assignment to: " +
+                        (currStatus != null ? currStatus.toString() : "NULL"));
+            }
         }
-        // klo dia ganti kurir di tengah2
-        this.currStatus = Status.Proceed; // ketika assign ID courier baru, update log aja
-        logs.put(currStatus, LocalDateTime.now());
+
         setUpdateDate();
     }
 

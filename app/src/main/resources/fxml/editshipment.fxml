@@ -163,6 +163,21 @@
                                     </children>
                                 </VBox>
 
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <Label text="Assign Courier" textFill="#2C3E50">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+                                        <ComboBox fx:id="courierComboBox" prefHeight="40.0" promptText="Select courier name..." style="-fx-background-color: #E8F4F8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: transparent;">
+                                            <padding>
+                                                <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+                                            </padding>
+                                        </ComboBox>
+                                    </children>
+                                </VBox>
+
                                 <!-- Customs Information Section (Initially Hidden) -->
                                 <VBox fx:id="customsInfoSection" managed="false" spacing="15.0" visible="false">
                                     <children>
