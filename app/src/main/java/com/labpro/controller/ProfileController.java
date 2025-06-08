@@ -222,10 +222,8 @@ public class ProfileController implements Initializable {
             currentCourier.setBirthDate(birthDatePicker.getValue());
             courierMgr.updateCourier(currentCourier);
 
-            saveUserData();
-
-            showAlert("Success", "Profile updated successfully!", Alert.AlertType.INFORMATION);
             navigateToDashboard(event);
+            showAlert("Success", "Profile updated successfully!", Alert.AlertType.INFORMATION);
         }
     }
 
@@ -257,15 +255,6 @@ public class ProfileController implements Initializable {
         return true;
     }
 
-    private void saveUserData() {
-        // This method would typically interact with a database or API
-        // For now, we'll just print the data to console
-        System.out.println("Saving user data:");
-        System.out.println("Name: " + currentCourier.getCourierName());
-        System.out.println("Gender: " + currentCourier.getGender());
-        System.out.println("Birth Date: " + currentCourier.getBirthDate());
-        System.out.println("Profile Image Path: " + currentCourier.getPhoto());
-    }
 
     private void showError(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);

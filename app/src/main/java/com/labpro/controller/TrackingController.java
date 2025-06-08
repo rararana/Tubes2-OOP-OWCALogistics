@@ -29,12 +29,7 @@ import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
@@ -521,6 +516,11 @@ public class TrackingController implements Initializable {
         if (logNextBtn != null) {
             logNextBtn.setDisable(currentLogPage >= totalLogPages);
         }
+    }
+
+    @FXML
+    private void handleBackClick(MouseEvent event){
+        navigateToPage(event, "shipment.fxml");
     }
 
     // Parcel pagination handlers

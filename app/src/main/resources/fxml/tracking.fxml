@@ -32,6 +32,18 @@
                         <!-- Header -->
                         <HBox alignment="CENTER_RIGHT">
                             <children>
+                                <Button fx:id="backButton" onMouseClicked="#handleBackClick" style="-fx-background-color: transparent; -fx-padding: 0;">
+                                    <graphic>
+                                        <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../icon/BackIcon.png" />
+                                            </image>
+                                        </ImageView>
+                                    </graphic>
+                                    <HBox.margin>
+                                        <Insets right="10.0" />
+                                    </HBox.margin>
+                                </Button>
                                 <Label text="Management &gt; Shipment &gt; Tracking" textFill="GRAY">
                                     <font>
                                         <Font size="14.0" />

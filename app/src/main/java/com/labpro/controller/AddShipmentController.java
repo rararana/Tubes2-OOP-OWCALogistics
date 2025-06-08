@@ -743,6 +743,24 @@ public class AddShipmentController implements Initializable {
         }
     }
 
+    @FXML
+    private void handleBackClick(MouseEvent event){
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Cancel Confirmation");
+        alert.setHeaderText("Are you sure you want to cancel?");
+        alert.setContentText("All unsaved changes will be lost.");
+
+        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
+        alert.getButtonTypes().setAll(yesButton, noButton);
+
+        Optional<ButtonType> result = alert.showAndWait();
+
+        if (result.isPresent() && result.get() == yesButton) {
+            navigateToPage(event, "shipment.fxml");
+        }
+    }
+
     private boolean hasVisibleErrors() {
         return (errorLabelSendName.isVisible() ||
                 errorLabelSendContact.isVisible() ||
