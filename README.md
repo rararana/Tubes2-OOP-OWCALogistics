@@ -1,7 +1,7 @@
 # Tugas Besar 2 IF2010 Pemrograman Berorientasi Objek
 ## Delivora: An O.W.C.A Logistics Application
 
-![creators](https://github.com/Labpro-21/if2010-tubes-2-2425-klr/blob/feat/gui/doc/contributors.jpg)
+![creators](https://github.com/Labpro-21/if2010-tubes-2-2425-klr/blob/feat/gui/assets/contributors.jpg)
 ### KLR - Kelompok OOPs
 | Nama | NIM |
 |------|-----|
@@ -65,15 +65,15 @@ Delivora adalah Sistem Manajemen Logistik (LMS) komprehensif yang dirancang untu
 ## Tampilan Aplikasi
 | Halaman | Screenshot |
 |---|---|
-| Login | ![](doc/login.png) |
-| Overview - Admin | ![](doc/overview.png) |
-| Shipment - Admin | ![](doc/shipment.png) |
-| Tracking Shipment - Admin | ![](doc/tracking-shipment.png) |
-| Courier - Admin | ![](doc/courier.png) |
-| Parcel - Admin | ![](doc/parcel.png) |
-| Settings - Admin | ![](doc/settings.png) |
-| Dashboard - Courier | ![](doc/dashboard.png) |
-| Profile - Courier | ![](doc/profile.png) |
+| Login | ![](assets/login.png) |
+| Overview - Admin | ![](assets/overview.png) |
+| Shipment - Admin | ![](assets/shipment.png) |
+| Tracking Shipment - Admin | ![](assets/tracking-shipment.png) |
+| Courier - Admin | ![](assets/courier.png) |
+| Parcel - Admin | ![](assets/parcel.png) |
+| Settings - Admin | ![](assets/settings.png) |
+| Dashboard - Courier | ![](assets/dashboard.png) |
+| Profile - Courier | ![](assets/profile.png) |
 
 ## Prerequisites
 
@@ -184,7 +184,7 @@ Delivora adalah Sistem Manajemen Logistik (LMS) komprehensif yang dirancang untu
 │       ├── site              # Laporan proyek yang dihasilkan (termasuk laporan JaCoCo HTML).
 │       ├── surefire-reports  # Laporan hasil eksekusi unit test.
 │       └── test-classes      # Kelas Java test hasil kompilasi.
-└── doc                       # Dokumentasi dan gambar pendukung proyek.
+└── assets                       # Dokumentasi dan gambar pendukung proyek.
     ├── IF2010_TB2_Laporan_KLR.pdf # Dokumentasi Laporan
     └── *.png / *.jpg              # Gambar-gambar antarmuka aplikasi dan diagram.
 ```
