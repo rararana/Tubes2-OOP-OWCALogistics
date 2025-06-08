@@ -114,6 +114,9 @@ public class OverviewController implements Initializable {
     @FXML
     private HBox logoutMenuItem;
 
+    @FXML
+    private AdminSidebarController sidebarController;
+
     private final Authentication auth = new Authentication();
     // Data properties
     private int totalShipments;
@@ -143,6 +146,9 @@ public class OverviewController implements Initializable {
         loadPluginWidget();
         setupNavigationButtons();
         showCurrentPlugin();
+        if (sidebarController != null) {
+            sidebarController.setActiveMenu(AdminSidebarController.ActivePage.OVERVIEW);
+        }
     }
 
     private void setupNavigationButtons() {

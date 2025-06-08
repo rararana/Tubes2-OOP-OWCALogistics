@@ -94,6 +94,7 @@ public class ShipmentController implements Initializable {
     @FXML private Label pageLabel;
     @FXML private Button prevBtn;
     @FXML private Button nextBtn;
+    @FXML AdminSidebarController sidebarController;
 
     private Authentication auth = new Authentication();
     private int currentPage = 1;
@@ -127,6 +128,10 @@ public class ShipmentController implements Initializable {
         setupSearchFunctionality();
         setupStatusComboBox();
         loadPluginWidget();
+
+        if (sidebarController != null) {
+            sidebarController.setActiveMenu(AdminSidebarController.ActivePage.SHIPMENT);
+        }
     }
 
     private void loadPluginWidget() {

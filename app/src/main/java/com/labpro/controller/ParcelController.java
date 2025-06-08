@@ -87,6 +87,8 @@ public class ParcelController implements Initializable {
     private TableColumn<Parcel, String> typeColumn;
     @FXML
     private TableColumn<Parcel, Void> actionsColumn;
+    @FXML
+    private AdminSidebarController sidebarController;
 
     @FXML
     private Label pageLabel;
@@ -107,6 +109,10 @@ public class ParcelController implements Initializable {
         updatePagination();
         loadCurrentPageData();
         setupMenuHoverEffects();
+
+        if (sidebarController != null) {
+            sidebarController.setActiveMenu(AdminSidebarController.ActivePage.PARCEL);
+        }
     }
 
     private void setupMenuHoverEffects() {

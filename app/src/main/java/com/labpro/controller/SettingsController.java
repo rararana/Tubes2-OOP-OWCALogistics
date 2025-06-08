@@ -59,6 +59,8 @@ import javafx.util.Duration;
     @FXML private HBox settingsMenuItem;
     @FXML private HBox logoutMenuItem;
 
+    @FXML private AdminSidebarController sidebarController;
+
     private String selectedPlugin = null;
 
     @Override
@@ -68,6 +70,10 @@ import javafx.util.Duration;
         // Setup hover effects for menu items
         setupMenuHoverEffects();
         handleActivePluginDropDown();
+
+        if (sidebarController != null) {
+            sidebarController.setActiveMenu(AdminSidebarController.ActivePage.SETTINGS);
+        }
     }
 
     private void initializeFileFormats() {
@@ -85,28 +91,34 @@ import javafx.util.Duration;
         });
     }
 
-    private void setupMenuHoverEffects() {
-        setupMenuItemHover(overviewMenuItem);
-        setupMenuItemHover(shipmentMenuItem);
-        setupMenuItemHover(courierMenuItem);
-        setupMenuItemHover(parcelMenuItem);
-        setupMenuItemHover(logoutMenuItem);
-    }
+     private void setupMenuHoverEffects() {
+         // Add hover effects to menu items
+         addMenuHoverEffect(overviewMenuItem);
+         addMenuHoverEffect(shipmentMenuItem);
+         addMenuHoverEffect(parcelMenuItem);
+         addMenuHoverEffect(settingsMenuItem);
+         addMenuHoverEffect(logoutMenuItem);
+     }
 
-    private void setupMenuItemHover(HBox menuItem) {
-        menuItem.setOnMouseEntered(e -> {
-            if (!menuItem.equals(settingsMenuItem)) { // Don't apply hover to active item
-                menuItem.setStyle(menuItem.getStyle() + "; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;");
-            }
-        });
+     private void addMenuHoverEffect(HBox menuItem) {
+         if (menuItem == null) return;
 
-        menuItem.setOnMouseExited(e -> {
-            if (!menuItem.equals(settingsMenuItem)) { // Don't remove style from active item
-                String currentStyle = menuItem.getStyle();
-                menuItem.setStyle(currentStyle.replace("; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;", ""));
-            }
-        });
-    }
+         menuItem.setOnMouseEntered(e -> {
+             if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
+                 menuItem.setStyle(menuItem.getStyle() + "; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;");
+             }
+         });
+
+         menuItem.setOnMouseExited(e -> {
+             if (!menuItem.getStyle().contains("rgba(255,255,255,0.1)")) {
+                 String style = menuItem.getStyle();
+                 if (style.contains("; -fx-background-color: rgba(255,255,255,0.05)")) {
+                     style = style.replace("; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 8;", "");
+                     menuItem.setStyle(style);
+                 }
+             }
+         });
+     }
 
     // Settings Action Handlers
     @FXML

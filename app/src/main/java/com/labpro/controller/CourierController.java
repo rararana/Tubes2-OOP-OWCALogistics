@@ -102,6 +102,9 @@ public class CourierController implements Initializable {
     @FXML
     private Label pageLabel;
 
+    @FXML
+    private AdminSidebarController sidebarController;
+
     private Authentication auth = new Authentication();
     private ObservableList<Courier> courierData;
     private CourierRepository courierRepo;
@@ -121,6 +124,10 @@ public class CourierController implements Initializable {
         loadCurrentPageData();
         setupMenuHoverEffects();
         loadPluginWidget();
+
+        if (sidebarController != null) {
+            sidebarController.setActiveMenu(AdminSidebarController.ActivePage.COURIER);
+        }
     }
     private void loadPluginWidget() {
         System.out.println("DEBUG MASUK LOAD PLUGIN WIDGET KURIR");
