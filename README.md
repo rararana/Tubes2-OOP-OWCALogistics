@@ -1,7 +1,7 @@
 # Tugas Besar 2 IF2010 Pemrograman Berorientasi Objek
 ## Delivora: An O.W.C.A Logistics Application
 
-![creators](https://github.com/Labpro-21/if2010-tubes-2-2425-klr/blob/feat/gui/assets/contributors.jpg)
+![contributors](assets/contributors.jpg) 
 ### KLR - Kelompok OOPs
 | Nama | NIM |
 |------|-----|
