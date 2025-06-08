@@ -3,6 +3,7 @@ package com.labpro.controller;
 import com.labpro.enums.ParcelStatus;
 import com.labpro.enums.Status;
 import com.labpro.model.*;
+import com.labpro.repository.CourierRepository;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.ShipmentRepository;
 import com.labpro.service.Authentication;
@@ -64,6 +65,7 @@ public class EditShipmentController implements Initializable {
     @FXML private TextField recipientContactField;
     @FXML private ComboBox<String> typeComboBox;
     @FXML private ComboBox<String> statusComboBox;
+    @FXML private ComboBox<String> courierComboBox;
 
     // International Shipment Fields
     @FXML private VBox customsInfoSection;
@@ -85,6 +87,8 @@ public class EditShipmentController implements Initializable {
 
     private ShipmentRepository shipmentRepo = RepositoryManager.getInstance().getShipmentRepository();
     private ParcelRepository parcelRepo = RepositoryManager.getInstance().getParcelRepository();
+    private CourierRepository courierRepo = RepositoryManager.getInstance().getCourierRepository();
+    private List<Courier> allCouriers = new ArrayList<>();
 
     // Pagination
     @FXML private Label parcelPageLabel;
@@ -126,6 +130,8 @@ public class EditShipmentController implements Initializable {
         setupFormFields();
         setupMenuHoverEffects();
         setupTextField();
+        setupCourierComboBox();
+        loadCourierData();
         if (sidebarController != null) {
             sidebarController.setActiveMenu(AdminSidebarController.ActivePage.SHIPMENT);
         }
@@ -301,6 +307,55 @@ public class EditShipmentController implements Initializable {
         }
     }
 
+    private void setupCourierComboBox() {
+        // Add custom cell factory to display courier name and ID
+        courierComboBox.setCellFactory(listView -> new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(item);
+                }
+            }
+        });
+
+        // Set button cell to show selected courier properly
+        courierComboBox.setButtonCell(new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText("Select courier name...");
+                } else {
+                    setText(item);
+                }
+            }
+        });
+    }
+
+    // Tambahkan method ini setelah setupCourierComboBox()
+    private void loadCourierData() {
+        try {
+            allCouriers = courierRepo.getAllCouriers();
+            ObservableList<String> courierItems = FXCollections.observableArrayList();
+
+            for (Courier courier : allCouriers) {
+                // Format: "Name (ID: xxx)"
+                String displayText = courier.getCourierName() + " (ID: " + courier.getID() + ")";
+                courierItems.add(displayText);
+            }
+
+            courierComboBox.setItems(courierItems);
+            System.out.println("Loaded " + allCouriers.size() + " couriers");
+
+        } catch (Exception e) {
+            System.err.println("Error loading courier data: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
     private void setupFormFields() {
         // Update save button text to match FXML
         saveBtn.setText("Update");
@@ -325,6 +380,19 @@ public class EditShipmentController implements Initializable {
             // Set current status in the dropdown - convert to string
             if (currentShipment.getCurrStatus() != null) {
                 statusComboBox.setValue(currentShipment.getCurrStatus().getString());
+            }
+
+            if (currentShipment.getIdc() != 0) {
+                try {
+                    for (String courierDisplayText : courierComboBox.getItems()) {
+                        if (courierDisplayText.contains("ID: " + currentShipment.getIdc() + ")")) {
+                            courierComboBox.setValue(courierDisplayText);
+                            break;
+                        }
+                    }
+                } catch (Exception e) {
+                    System.err.println("Error setting courier selection: " + e.getMessage());
+                }
             }
 
             // Set shipment type and handle customs info
@@ -812,50 +880,6 @@ public class EditShipmentController implements Initializable {
 
         } catch (IOException e) {
             showAlert("Navigation Error", "Failed to load page: " + e.getMessage());
-        }
-    }
-
-    // Navigation Event Handlers
-    @FXML
-    private void handleOverviewClick(MouseEvent event) {
-        System.out.println("Overview Clicked");
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Cancel Confirmation");
-        alert.setHeaderText("Are you sure you want to cancel?");
-        alert.setContentText("All unsaved changes will be lost.");
-
-        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
-        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
-        alert.getButtonTypes().setAll(yesButton, noButton);
-
-        Optional<ButtonType> result = alert.showAndWait();
-
-        if (result.isPresent() && result.get() == yesButton) {
-            navigateToPage(event, "overview.fxml");
-        }
-    }
-
-//    @FXML
-//    private void handleShipmentClick(MouseEvent event) {
-//        System.out.println("Shipment clicked");
-//        navigateToShipment(event);
-//    }
-
-    @FXML
-    private void handleCourierClick(MouseEvent event) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Cancel Confirmation");
-        alert.setHeaderText("Are you sure you want to cancel?");
-        alert.setContentText("All unsaved changes will be lost.");
-
-        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
-        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
-        alert.getButtonTypes().setAll(yesButton, noButton);
-
-        Optional<ButtonType> result = alert.showAndWait();
-
-        if (result.isPresent() && result.get() == yesButton) {
-            navigateToPage(event, "courier.fxml");
         }
     }
 
