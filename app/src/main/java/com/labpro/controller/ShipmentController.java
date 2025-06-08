@@ -468,6 +468,7 @@ public class ShipmentController implements Initializable {
                 allShipments.add(repoShipment);
             }
 
+            allShipments.sort((s1, s2) -> s2.getCreateDate().compareTo(s1.getUpdateDate()));
             System.out.println("Loaded " + allShipments.size() + " shipments from repository");
 
             // Initialize filtered shipments with all shipments

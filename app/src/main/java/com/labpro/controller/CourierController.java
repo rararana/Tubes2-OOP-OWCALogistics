@@ -645,6 +645,18 @@ public class CourierController implements Initializable {
                     System.out.println("Please add a photo.");
                 }
 
+                try {
+                    if (courierManager.getCourierByName(name) != null) {
+                        Alert alert = new Alert(Alert.AlertType.WARNING);
+                        alert.setTitle("Name is already used");
+                        alert.setHeaderText("The name is already been used by another courier.");
+                        alert.showAndWait();
+                        return;
+                    }
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+
                 if (name != null && !name.trim().isEmpty() &&
                     gender != null &&
                     dateOfBirth != null && 

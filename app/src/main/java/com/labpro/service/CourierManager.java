@@ -1,6 +1,7 @@
 package com.labpro.service;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -56,6 +57,16 @@ public class CourierManager {
             System.err.println(e.getMessage());
             return null;
         }
+    }
+
+    public Courier getCourierByName(String name) throws IOException {
+        List<Courier> allCouriers = (List<Courier>) courierRepo.findAll();
+        for (Courier courier : allCouriers) {
+            if (courier.getCourierName().equalsIgnoreCase(name)) {
+                return courier;
+            }
+        }
+        return null;
     }
 
     public boolean updateCourier(Courier courier) throws IOException {
