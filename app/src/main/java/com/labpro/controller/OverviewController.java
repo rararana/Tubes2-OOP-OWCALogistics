@@ -248,7 +248,7 @@ public class OverviewController implements Initializable {
 
     private void updateTime() {
         LocalTime now = LocalTime.now();
-        String timeString = now.format(DateTimeFormatter.ofPattern("HH:mm"));
+        String timeString = now.format(DateTimeFormatter.ofPattern("HH:mm:ss"));
         currentTimeLabel.setText(timeString);
     }
 

@@ -157,7 +157,7 @@
                                 <!-- Clock Circle -->
                                 <StackPane prefHeight="70.0" prefWidth="70.0">
                                     <children>
-                                        <Circle fill="#dceaf5" radius="35.0" strokeWidth="8.0">
+                                        <Circle fill="#dceaf5" radius="37.0" strokeWidth="8.0">
                                  <stroke>
                                     <LinearGradient endY="1.0">
                                        <stops>
@@ -174,7 +174,7 @@
                                        </stops>
                                     </LinearGradient>
                                  </stroke></Circle>
-                                        <Label fx:id="currentTimeLabel" alignment="CENTER" prefHeight="44.0" prefWidth="63.0" text="16:25" textAlignment="CENTER" textFill="#4687b7">
+                                        <Label fx:id="currentTimeLabel" alignment="CENTER" prefHeight="44.0" prefWidth="70.0" text="16:25" textAlignment="CENTER" textFill="#4687b7">
                                             <font>
                                                 <Font name="System Bold" size="16.0" />
                                             </font>
