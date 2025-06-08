@@ -7,7 +7,6 @@ public class ShipmentSummary {
     private String receiverName;
     private String destination;
     private Status status;
-    private String statusText; // <--- TAMBAHKAN FIELD INI
     private boolean editing = false;
 
     public ShipmentSummary(int id, String receiverName, String destination, Status status) {
@@ -15,7 +14,6 @@ public class ShipmentSummary {
         this.receiverName = receiverName;
         this.destination = destination;
         this.status = status;
-        this.statusText = status.toString(); 
     }
 
     public int getId() {
@@ -35,16 +33,11 @@ public class ShipmentSummary {
     }
 
     public String getStatusText(){
-        return statusText;
-    }
-
-    public void setStatusText(String statusText){
-        this.statusText = statusText;
+        return status.toString();
     }
 
     public void setStatus(Status status){
         this.status = status;
-        this.statusText = status.toString();
     }
 
     public Boolean isEditing(){
