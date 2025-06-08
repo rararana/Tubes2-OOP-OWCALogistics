@@ -17,31 +17,34 @@ public class Authentication {
             System.err.println("Anda sudah log in!");
             return;
         }
-        List<Courier> couriers = courierRepo.getAllCouriers(); 
+        List<Courier> couriers = courierRepo.getAllCouriers();
         List<String> courierNames = couriers.stream()
-            .map(Courier::getCourierName)         
-            .collect(Collectors.toList());
+                .map(Courier::getCourierName)
+                .collect(Collectors.toList());
         System.out.println("Daftar courier yang tersedia:");
         for (String name : courierNames) {
             System.out.println("- " + name);
         }
-        if (username.equals(adminUsername)){
+
+        // case insensitive
+        if (username.equalsIgnoreCase(adminUsername)){
             User u = new User(Role.Admin);
             SessionManager.getInstance().setCurrentUser(u);
             System.out.println("Welcome, Admin!");
-        } else if (courierNames.contains(username)) {
-            int courierId = 0;
-            for(Courier courier : couriers){
-                if (courier.getCourierName().equals(username)){
-                    courierId = courier.getID();
-                }
-            }
-            Courier currCourier = courierMgr.getCourierByID(courierId);
-            User u = new User(Role.Courier, currCourier);
-            SessionManager.getInstance().setCurrentUser(u);
-            System.out.println("Welcome, " + username + "!");
         } else {
-            System.err.println("Username tidak ada!");
+            Courier matchedCourier = couriers.stream()
+                    .filter(courier -> courier.getCourierName().equalsIgnoreCase(username))
+                    .findFirst()
+                    .orElse(null);
+
+            if (matchedCourier != null) {
+                Courier currCourier = courierMgr.getCourierByID(matchedCourier.getID());
+                User u = new User(Role.Courier, currCourier);
+                SessionManager.getInstance().setCurrentUser(u);
+                System.out.println("Welcome, " + matchedCourier.getCourierName() + "!");
+            } else {
+                System.err.println("Username tidak ada!");
+            }
         }
     }
 

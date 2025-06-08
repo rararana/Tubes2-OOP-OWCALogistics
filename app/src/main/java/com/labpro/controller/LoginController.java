@@ -96,14 +96,7 @@ public class LoginController implements Initializable {
             auth.login(username);                                   
         }
 
-        if (!SessionManager.getInstance().isLoggedIn()) {
-            Alert alert = new Alert(AlertType.NONE);
-            alert.setHeaderText("Error reading user data");
-            alert.show();
-            return;                                  
-        }
-
-        if (!SessionManager.getInstance().isLoggedIn()) {                   
+        if (!SessionManager.getInstance().isLoggedIn() || SessionManager.getInstance().getCurrentUser() == null) {
             showError("Invalid username");                                 
             usernameField.clear();
             return;
@@ -156,13 +149,11 @@ public class LoginController implements Initializable {
         alert.setTitle("");
         alert.setHeaderText(null);
 
-        // Buat custom content dengan ikon centang
         javafx.scene.layout.VBox content = new javafx.scene.layout.VBox();
         content.setAlignment(javafx.geometry.Pos.CENTER);
         content.setSpacing(20);
         content.setPadding(new javafx.geometry.Insets(30));
 
-        // Ikon centang hijau (dibuat dengan CSS)
         javafx.scene.layout.StackPane checkIcon = new javafx.scene.layout.StackPane();
         checkIcon.setPrefSize(60, 60);
         checkIcon.setStyle(
@@ -174,7 +165,6 @@ public class LoginController implements Initializable {
                         "-fx-max-height: 60;"
         );
 
-        // Tanda centang (✓) sebagai text
         Label checkMark = new Label("✓");
         checkMark.setStyle(
                 "-fx-text-fill: white; " +
@@ -183,7 +173,6 @@ public class LoginController implements Initializable {
         );
         checkIcon.getChildren().add(checkMark);
 
-        // Text pesan berdasarkan role
         String welcomeMessage = "";
         switch (userRole) {
             case Admin:
@@ -260,10 +249,7 @@ public class LoginController implements Initializable {
             });
         }
 
-        // Set ukuran dialog
         dialogPane.setPrefSize(491, 254);
-
-        // Tampilkan pop-up
         alert.show();
 
         // Auto close setelah 3 detik
@@ -290,7 +276,6 @@ public class LoginController implements Initializable {
             String fxmlPath = "";
             String windowTitle = "";
 
-            // Tentukan FXML file dan title berdasarkan role
             switch (userRole) {
                 case Admin:
                     fxmlPath = "/fxml/overview.fxml";
