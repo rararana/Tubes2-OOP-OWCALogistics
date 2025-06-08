@@ -17,9 +17,7 @@ public class DimensionMapDeserializer extends JsonDeserializer<Map<String, Doubl
         JsonNode node = p.getCodec().readTree(p);
         
         try {
-            // Handle the XML structure where dimensions are nested
             if (node.isObject()) {
-                // Look for length, width, height fields
                 if (node.has("length")) {
                     dimensions.put("length", node.get("length").asDouble());
                 }
@@ -30,13 +28,11 @@ public class DimensionMapDeserializer extends JsonDeserializer<Map<String, Doubl
                     dimensions.put("height", node.get("height").asDouble());
                 }
             } else if (node.isArray() && node.size() == 3) {
-                // Handle array format [length, width, height]
                 dimensions.put("length", node.get(0).asDouble());
                 dimensions.put("width", node.get(1).asDouble());
                 dimensions.put("height", node.get(2).asDouble());
             }
             
-            // If no specific structure found, try to parse as generic object
             if (dimensions.isEmpty() && node.isObject()) {
                 node.fields().forEachRemaining(entry -> {
                     try {
