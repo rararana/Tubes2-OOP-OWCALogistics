@@ -1,6 +1,6 @@
 [ {
   "id" : 1,
-  "courierName" : "Fajar Putri",
+  "courierName" : "Fajar Putra",
   "gender" : "Man",
   "photo" : "data/images/couriers/courier1.jpg",
   "deleted" : false,
@@ -28,7 +28,7 @@
   "birthDate" : "1979-10-01"
 }, {
   "id" : 5,
-  "courierName" : "Ana Wijayasssssssssssssss",
+  "courierName" : "Ana Wijaya",
   "gender" : "Woman",
   "photo" : "data/images/couriers/courier5.jpg",
   "deleted" : false,
