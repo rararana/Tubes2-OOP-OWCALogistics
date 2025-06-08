@@ -8,11 +8,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.paint.Color?>
-<?import javafx.scene.paint.LinearGradient?>
-<?import javafx.scene.paint.Stop?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
@@ -65,14 +61,14 @@
                         <!-- Total Shipment Card -->
                         <VBox fx:id="shipmentCard" alignment="CENTER" minHeight="116.0" prefHeight="200.0" prefWidth="281.0" spacing="10.0" style="-fx-background-color: DCEAF5; -fx-background-radius: 15; -fx-padding: 48;">
                             <children>
-                                <HBox alignment="CENTER_LEFT" prefHeight="24.0" prefWidth="207.0" spacing="5.0">
+                                <HBox alignment="CENTER_LEFT" prefHeight="24.0" prefWidth="223.0" spacing="5.0">
                                     <children>
                                         <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
                                             <image>
                                                 <Image url="@../icon/TotalShipmentIcon.png" />
                                             </image>
                                         </ImageView>
-                                        <Label prefHeight="17.0" prefWidth="153.0" text="TOTAL SHIPMENT" textFill="#1c1c1cbf">
+                                        <Label prefHeight="17.0" prefWidth="178.0" text="TOTAL SHIPMENT" textFill="#1c1c1cbf">
                                             <font>
                                                 <Font name="System Bold" size="12.0" />
                                             </font>
@@ -154,33 +150,11 @@
                                         </Label>
                                     </children>
                                 </HBox>
-                                <!-- Clock Circle -->
-                                <StackPane prefHeight="70.0" prefWidth="70.0">
-                                    <children>
-                                        <Circle fill="#dceaf5" radius="37.0" strokeWidth="8.0">
-                                 <stroke>
-                                    <LinearGradient endY="1.0">
-                                       <stops>
-                                          <Stop>
-                                             <color>
-                                                <Color red="1.0" green="0.95686274766922" blue="0.8823529481887817" />
-                                             </color>
-                                          </Stop>
-                                          <Stop offset="1.0">
-                                             <color>
-                                                <Color red="0.8627451062202454" green="0.9176470637321472" blue="0.9607843160629272" />
-                                             </color>
-                                          </Stop>
-                                       </stops>
-                                    </LinearGradient>
-                                 </stroke></Circle>
-                                        <Label fx:id="currentTimeLabel" alignment="CENTER" prefHeight="44.0" prefWidth="70.0" text="16:25" textAlignment="CENTER" textFill="#4687b7">
-                                            <font>
-                                                <Font name="System Bold" size="16.0" />
-                                            </font>
-                                        </Label>
-                                    </children>
-                                </StackPane>
+                                  <Label fx:id="currentTimeLabel" alignment="CENTER" prefHeight="44.0" prefWidth="143.0" text="16:25" textAlignment="CENTER" textFill="#4687b7">
+                                      <font>
+                                          <Font name="System Bold" size="16.0" />
+                                      </font>
+                                  </Label>
                             </children>
                         </VBox>
                     </children>

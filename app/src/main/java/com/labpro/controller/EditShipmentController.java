@@ -95,6 +95,7 @@ public class EditShipmentController implements Initializable {
     @FXML private Button cancelBtn;
     @FXML private Button saveBtn;
     @FXML private Button avatarBtn;
+    @FXML private AdminSidebarController sidebarController;
 
     // Data and Pagination
     private Authentication auth = new Authentication();
@@ -125,6 +126,9 @@ public class EditShipmentController implements Initializable {
         setupFormFields();
         setupMenuHoverEffects();
         setupTextField();
+        if (sidebarController != null) {
+            sidebarController.setActiveMenu(AdminSidebarController.ActivePage.SHIPMENT);
+        }
 
         Platform.runLater(() -> {
             loadData();
@@ -467,7 +471,6 @@ public class EditShipmentController implements Initializable {
             allParcels = new ArrayList<>();
 
             for (Parcel parcel : repoParcels) {
-                // Show unregistered parcels and parcels belonging to current shipment
                 if (parcel.getStatus() == ParcelStatus.Unregistered) {
                     allParcels.add(parcel);
                 }

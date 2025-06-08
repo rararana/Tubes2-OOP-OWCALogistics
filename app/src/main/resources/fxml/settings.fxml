@@ -12,8 +12,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 
 <BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.SettingsController">
     <left>
@@ -47,7 +45,7 @@
                                                 <Font size="12.0" />
                                             </font>
                                         </Label>
-                                        <Label text="Admin" style="-fx-text-fill: #334eac;">
+                                        <Label style="-fx-text-fill: #334eac;" text="Admin">
                                             <font>
                                                 <Font name="System Bold" size="14.0" />
                                             </font>
@@ -95,7 +93,7 @@
                                                 <HBox alignment="CENTER_LEFT" spacing="15.0">
                                                     <children>
                                                         <TextField fx:id="fileStorageField" prefHeight="45.0" prefWidth="400.0" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 12px; -fx-font-size: 14px;" text="" />
-                                                        <Button fx:id="browseBtn" mnemonicParsing="false" onAction="#handleBrowse" prefHeight="45.0" prefWidth="100.0" style="-fx-background-color: #334EAC; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8px;" text="Browse" />
+                                                        <Button fx:id="browseBtn" mnemonicParsing="false" onAction="#handleBrowse" prefHeight="45.0" prefWidth="100.0" style="-fx-background-color: #5DA4DC; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8px;" text="Browse" />
                                                     </children>
                                                 </HBox>
                                             </children>
@@ -113,11 +111,11 @@
                                         <VBox spacing="15.0">
                                             <children>
                                                 <Label style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 18px;" text="Plugin Management" />
-                                                <ComboBox fx:id="activePluginComboBox" layoutX="50" layoutY="50" prefWidth="200"/>
+                                                <ComboBox fx:id="activePluginComboBox" prefHeight="45.0" prefWidth="520.0" promptText="Select active plugin" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-font-size: 14px;" />
                                                 <HBox alignment="CENTER" spacing="15.0">
                                                     <children>
-                                                        <Button fx:id="loadPluginBtn" mnemonicParsing="false" onAction="#handleLoadPlugin" prefHeight="45.0" prefWidth="250.0" style="-fx-background-color: #334EAC; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8px;" text="Load Plugin" />
-                                                        <Button fx:id="removePluginBtn" mnemonicParsing="false" onAction="#handleRemovePlugin" prefHeight="45.0" prefWidth="250.0" style="-fx-background-color: #B0C4DE; -fx-text-fill: #334EAC; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8px;" text="Remove Plugin" />
+                                                        <Button fx:id="loadPluginBtn" mnemonicParsing="false" onAction="#handleLoadPlugin" prefHeight="45.0" prefWidth="250.0" style="-fx-background-color: #5DA4DC; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8px;" text="Load Plugin" />
+                                                        <Button fx:id="removePluginBtn" mnemonicParsing="false" onAction="#handleRemovePlugin" prefHeight="45.0" prefWidth="250.0" style="-fx-background-color: #CFE9FC; -fx-text-fill: #4B7FA8; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8px;" text="Remove Plugin" />
                                                     </children>
                                                 </HBox>
                                             </children>

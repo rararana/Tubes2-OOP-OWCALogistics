@@ -88,6 +88,7 @@ public class AddShipmentController implements Initializable {
     @FXML private Button cancelBtn;
     @FXML private Button saveBtn;
     @FXML private Button avatarBtn;
+    @FXML private AdminSidebarController sidebarController;
 
     // Data and Pagination
     private ObservableList<Parcel> parcelData;
@@ -109,6 +110,9 @@ public class AddShipmentController implements Initializable {
         loadCurrentPageData();
         setupMenuHoverEffects();
         setupTextField();
+        if (sidebarController != null) {
+            sidebarController.setActiveMenu(AdminSidebarController.ActivePage.SHIPMENT);
+        }
     }
 
     private void setupMenuHoverEffects() {

@@ -91,7 +91,6 @@ public class AdminSidebarController implements Initializable {
         return menuItem.getStyle().contains("rgba(255,255,255,0.1)");
     }
 
-    // Method untuk set active menu dari controller parent
     public void setActiveMenu(ActivePage activePage) {
         // Reset semua menu ke state tidak aktif
         resetAllMenus();
@@ -129,7 +128,6 @@ public class AdminSidebarController implements Initializable {
 
         menuItem.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 8; -fx-padding: 12 15;");
 
-        // Set text color to white for active menu
         menuItem.getChildren().forEach(node -> {
             if (node instanceof Label) {
                 ((Label) node).setTextFill(javafx.scene.paint.Color.WHITE);
@@ -142,7 +140,6 @@ public class AdminSidebarController implements Initializable {
 
         menuItem.setStyle("-fx-padding: 12 15;");
 
-        // Set text color to #A8B3FF for inactive menu
         menuItem.getChildren().forEach(node -> {
             if (node instanceof Label) {
                 ((Label) node).setTextFill(javafx.scene.paint.Color.web("#A8B3FF"));

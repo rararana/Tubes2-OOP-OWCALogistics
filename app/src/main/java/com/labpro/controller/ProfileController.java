@@ -222,11 +222,10 @@ public class ProfileController implements Initializable {
             currentCourier.setBirthDate(birthDatePicker.getValue());
             courierMgr.updateCourier(currentCourier);
 
-            // In a real application, you would save this data to a database
             saveUserData();
 
             showAlert("Success", "Profile updated successfully!", Alert.AlertType.INFORMATION);
-            navigateToProfile(event);
+            navigateToDashboard(event);
         }
     }
 
@@ -276,10 +275,10 @@ public class ProfileController implements Initializable {
         alert.showAndWait();
     }
 
-    private void navigateToProfile(ActionEvent event) {
+    private void navigateToDashboard(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader();
-            URL fxmlLocation = getClass().getResource("/fxml/profile.fxml");
+            URL fxmlLocation = getClass().getResource("/fxml/dashboard.fxml");
 
             loader.setLocation(fxmlLocation);
             Parent root = loader.load();

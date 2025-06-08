@@ -14,7 +14,7 @@
         <!-- Logo Section -->
         <ImageView fitHeight="120" fitWidth="120" pickOnBounds="true" preserveRatio="true">
             <image>
-                <Image url="@../icon/LogoIcon.png" />
+                <Image url="@../icon/LogoIconVer2.png" />
             </image>
             <VBox.margin>
                 <Insets bottom="30.0" top="30.0" />

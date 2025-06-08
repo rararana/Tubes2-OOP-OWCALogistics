@@ -7,7 +7,7 @@
   },
   "weight" : 364.11,
   "type" : "fashion",
-  "status" : "Unregistered"
+  "status" : "Registered"
 }, {
   "id" : 2,
   "dimension" : {
@@ -17,7 +17,7 @@
   },
   "weight" : 722.7,
   "type" : "books",
-  "status" : "Unregistered"
+  "status" : "Registered"
 }, {
   "id" : 3,
   "dimension" : {
