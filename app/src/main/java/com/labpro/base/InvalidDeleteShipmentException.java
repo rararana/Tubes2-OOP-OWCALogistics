@@ -1,4 +1,4 @@
-package com.labpro.exception;
+package com.labpro.base;
 
 public class InvalidDeleteShipmentException extends Exception {
     public InvalidDeleteShipmentException(){

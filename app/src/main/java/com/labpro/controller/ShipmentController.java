@@ -10,7 +10,7 @@ import java.util.ResourceBundle;
 
 import com.labpro.enums.ParcelStatus;
 import com.labpro.enums.Status;
-import com.labpro.exception.InvalidDeleteShipmentException;
+import com.labpro.base.InvalidDeleteShipmentException;
 import com.labpro.model.Parcel;
 import com.labpro.model.SearchCriteria;
 import com.labpro.model.Shipment;
