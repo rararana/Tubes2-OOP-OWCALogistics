@@ -1,5 +1,5 @@
 # Tugas Besar 2 IF2010 Pemrograman Berorientasi Objek
-## O.W.C.A Logistics
+## Delivora: An O.W.C.A Logistics Application
 
 ![creators](https://github.com/Labpro-21/if2010-tubes-2-2425-klr/blob/feat/gui/doc/contributors.jpg)
 ### KLR - Kelompok OOPs
@@ -13,111 +13,8 @@
 
 ## Deskripsi Singkat
 <p align="justify">
-OWCA Logistics adalah Sistem Manajemen Logistik (LMS) komprehensif yang dirancang untuk mengelola seluruh siklus pengiriman barang, mulai dari penciptaan, pengeditan, pencarian, dan penghapusan pengiriman yang mendukung berbagai parsel, dengan detail atribut seperti status, jenis pengiriman (domestik/internasional termasuk data bea cukai), serta informasi pengirim dan penerima. Aplikasi ini dilengkapi dengan fungsi pencarian dan filter yang canggih menggunakan wildcard generics untuk pencarian tipe pengiriman yang aman, serta halaman pelacakan yang menampilkan log status kronologis. Selain itu, OWCA Logistics juga memungkinkan manajemen kurir dan parsel melalui operasi CRUD (dengan soft-delete untuk kurir dan pembatasan pengeditan parsel yang sudah dikirim), di mana kurir dapat memperbarui status pengiriman melalui dashboard mereka. Fitur pengaturan aplikasi memungkinkan kustomisasi format penyimpanan (JSON/XML), lokasi file, dan integrasi plugin melalui plugin loader yang mendukung analitik grafis, dengan semua pengaturan dan data tersimpan antar sesi berkat arsitektur modular berbasis Adapter Pattern, Repository Pattern, Singleton Pattern, dan Generics untuk pemeliharaan jangka panjang.
+Delivora adalah Sistem Manajemen Logistik (LMS) komprehensif yang dirancang untuk mengelola seluruh siklus pengiriman barang, mulai dari penciptaan, pengeditan, pencarian, dan penghapusan pengiriman yang mendukung berbagai parsel, dengan detail atribut seperti status, jenis pengiriman (domestik/internasional termasuk data bea cukai), serta informasi pengirim dan penerima. Aplikasi ini dilengkapi dengan fungsi pencarian dan filter yang canggih menggunakan wildcard generics untuk pencarian tipe pengiriman yang aman, serta halaman pelacakan yang menampilkan log status kronologis. Selain itu, OWCA Logistics juga memungkinkan manajemen kurir dan parsel melalui operasi CRUD (dengan soft-delete untuk kurir dan pembatasan pengeditan parsel yang sudah dikirim), di mana kurir dapat memperbarui status pengiriman melalui dashboard mereka. Fitur pengaturan aplikasi memungkinkan kustomisasi format penyimpanan (JSON/XML), lokasi file, dan integrasi plugin melalui plugin loader yang mendukung analitik grafis, dengan semua pengaturan dan data tersimpan antar sesi berkat arsitektur modular berbasis Adapter Pattern, Repository Pattern, Singleton Pattern, dan Generics untuk pemeliharaan jangka panjang.
 </p>
-
-## Prerequisites
-
-- Java Development Kit (JDK) 8 or higher
-- JavaFX SDK
-- Apache Maven
-
-## Installation
-
-1. **Download JavaFX SDK:**
-
-   Pakai curl, download JavaFX SDK. Untuk memudahkan, pastikan lakukan command ini pada folder `app/` bukan pada root directory.
-
-   ```bash
-   curl -L "https://download2.gluonhq.com/openjfx/21.0.2/openjfx-21.0.2_linux-x64_bin-sdk.zip" -o javafx-sdk.zip
-   ```
-
-2. **Unzip JavaFX SDK**
-
-   Setelah download berhasil, unzip sdk.
-
-   ```bash
-   unzip javafx-sdk.zip
-   ```
-
-3. **Set Path Variable untuk JavaFX SDK:**
-
-   Set `PATH_TO_FX` env variable
-
-   ```bash
-   export PATH_TO_FX="$PWD/javafx-sdk-21.0.2/lib"
-   ```
-
-4. **Compile Aplikasi**
-
-   Untuk membuat runnable JAR file, gunakan command berikut.
-
-   ```bash
-   mvn package
-   ```
-
-   Jar file akan berada di folder `target/`. Jalankan jar file dengan command berikut.
-
-   ```bash
-   java --module-path $PATH_TO_FX --add-modules javafx.controls,javafx.fxml -jar target/courier-app-1.0-SNAPSHOT.jar
-   ```
-
-5. **Menjalankan Unit Testing**
-
-   Untuk menjalankan unit testing, gunakan command berikut.
-
-   ```bash
-   mvn test -Djava.awt.headless=true -Dtestfx.robot=glass -Dglass.platform=Monocle -Dmonocle.platform=Headless -Dprism.order=sw
-   ```
-   atau
-   ```
-   mvn test
-   ```
-   atau
-   ```
-   mvn clean jacoco:report
-   ```
-
-## Common Problems
-
-1. Rendering Issue untuk MacOS Apple Silicon (Development)
-
-   Seharusnya ini tidak terjadi karena seharusnya menggunakan lingkungan Linux, tetapi jika kalian ada yang memakai MacOS untuk development (tidak disarankan), ini beberapa fix yang bisa dilakukan, download JavaFX SDK dengan `arch64`.
-
-   **Cek arsitektur sistem:**
-   ```bash
-   <!-- Cek apakah sistem menggunakan ARM architecture (Apple Silicon) -->
-   uname -m
-   ```
-
-   ```bash
-   <!-- Download JavaFX SDK untuk Apple Silicon (M1/M2/M3) -->
-   curl -L "https://download2.gluonhq.com/openjfx/21.0.2/openjfx-21.0.2_osx-aarch64_bin-sdk.zip" -o javafx-sdk.zip
-
-   <!-- Unzip file -->
-   unzip javafx-sdk.zip
-
-   <!-- Set path -->
-   export PATH_TO_FX="$PWD/javafx-sdk-21.0.2/lib"
-
-   <!-- Jalankan aplikasi dengan tambahan flag berikut -->
-   java --module-path $PATH_TO_FX --add-modules javafx.controls,javafx.fxml -Dprism.order=sw -jar target/courier-app-1.0-SNAPSHOT.jar
-   ```
-
-## Screenshots GUI
-## Tampilan Aplikasi
-
-| Halaman | Screenshot |
-|---|---|
-| Login | ![](doc/login.png) |
-| Overview - Admin | ![](doc/overview.png) |
-| Shipment - Admin | ![](doc/shipment.png) |
-| Tracking Shipment - Admin | ![](doc/tracking-shipment.png) |
-| Courier - Admin | ![](doc/courier.png) |
-| Parcel - Admin | ![](doc/parcel.png) |
-| Settings - Admin | ![](doc/settings.png) |
-| Dashboard - Courier | ![](doc/dashboard.png) |
-| Profile - Courier | ![](doc/profile.png) |
 
 ## Fitur Utama
 1. **Manajemen Pengiriman**  
@@ -164,6 +61,81 @@ OWCA Logistics adalah Sistem Manajemen Logistik (LMS) komprehensif yang dirancan
     Fitur untuk menghasilkan laporan dalam format PDF dari data yang tampil pada halaman tertentu. Pembuatan PDF dilakukan dengan *threading* agar aplikasi tetap responsif. File PDF akan disimpan secara otomatis di folder output. Terdapat dua jenis laporan yang dapat dihasilkan:
     - **Laporan Halaman Kurir**: Mencetak tabel berisi nama, jenis kelamin (*gender*), dan tanggal lahir (*date of birth*) dari semua kurir.
     - **Laporan Halaman Pengiriman**: Menampilkan semua field data pengiriman dengan opsi filter untuk memilih data dari kurir tertentu atau semua kurir.
+
+## Tampilan Aplikasi
+| Halaman | Screenshot |
+|---|---|
+| Login | ![](doc/login.png) |
+| Overview - Admin | ![](doc/overview.png) |
+| Shipment - Admin | ![](doc/shipment.png) |
+| Tracking Shipment - Admin | ![](doc/tracking-shipment.png) |
+| Courier - Admin | ![](doc/courier.png) |
+| Parcel - Admin | ![](doc/parcel.png) |
+| Settings - Admin | ![](doc/settings.png) |
+| Dashboard - Courier | ![](doc/dashboard.png) |
+| Profile - Courier | ![](doc/profile.png) |
+
+## Prerequisites
+
+- Java Development Kit (JDK) 8 or higher
+- JavaFX SDK
+- Apache Maven
+
+## Cara Menjalankan
+
+1. **Download JavaFX SDK:**
+
+   Pakai curl, download JavaFX SDK. Untuk memudahkan, pastikan lakukan command ini pada folder `app/` bukan pada root directory.
+
+   ```bash
+   curl -L "https://download2.gluonhq.com/openjfx/21.0.2/openjfx-21.0.2_linux-x64_bin-sdk.zip" -o javafx-sdk.zip
+   ```
+
+2. **Unzip JavaFX SDK**
+
+   Setelah download berhasil, unzip sdk.
+
+   ```bash
+   unzip javafx-sdk.zip
+   ```
+
+3. **Set Path Variable untuk JavaFX SDK:**
+
+   Set `PATH_TO_FX` env variable
+
+   ```bash
+   export PATH_TO_FX="$PWD/javafx-sdk-21.0.2/lib"
+   ```
+
+4. **Compile Aplikasi**
+
+   Untuk membuat runnable JAR file, gunakan command berikut.
+
+   ```bash
+   mvn package
+   ```
+
+   Jar file akan berada di folder `target/`. Jalankan jar file dengan command berikut.
+
+   ```bash
+   java --module-path $PATH_TO_FX --add-modules javafx.controls,javafx.fxml -jar target/courier-app-1.0-SNAPSHOT.jar
+   ```
+
+5. **Menjalankan Unit Testing**
+
+   Untuk menjalankan unit testing, gunakan salah satu dari perintah berikut.
+
+   ```bash
+   mvn test -Djava.awt.headless=true -Dtestfx.robot=glass -Dglass.platform=Monocle -Dmonocle.platform=Headless -Dprism.order=sw
+   ```
+   atau
+   ```
+   mvn test
+   ```
+   atau
+   ```
+   mvn clean jacoco:report
+   ```
 
 ## Struktur Program
 ```
