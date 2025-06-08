@@ -1,7 +1,14 @@
 package com.labpro.model;
 
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Queue;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
@@ -44,11 +51,17 @@ public class Shipment implements Identifiable<Integer> {
     @JacksonXmlProperty(localName = "updateDate")
     protected LocalDateTime updateDate;
 
+    // --- BARU DITAMBAHKAN UNTUK NOTIFIKASI ---
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @JacksonXmlProperty(localName = "assignmentDate")
+    protected LocalDateTime assignmentDate; // Tanggal dan waktu pengiriman di-assign ke kurir
+    // ----------------------------------------
+
     protected String senderName;
     protected String senderTelp;
     protected String receiverName;
     protected String receiverTelp;
-    protected int idc;
+    protected int idc; // ID kurir yang di-assign
 
     @JacksonXmlElementWrapper(localName="logs")
     @JacksonXmlProperty(localName="status")
@@ -76,9 +89,20 @@ public class Shipment implements Identifiable<Integer> {
         this.updateDate = LocalDateTime.now();
         this.logs = new HashMap<>();
         this.parcels = new ArrayList<>();
-        remainingStatus = new LinkedList<>(Arrays.asList(Status.values())); // copy enums of currStatus ke remaining currStatus
+        this.remainingStatus = new LinkedList<>(Arrays.asList(Status.values())); // copy enums of currStatus ke remaining currStatus
         updateCurrStatus(); // otomatis add log waiting confirm
+        this.assignmentDate = null; // Awalnya belum di-assign ke kurir
     }
+
+    // --- BARU DITAMBAHKAN UNTUK NOTIFIKASI ---
+    public LocalDateTime getAssignmentDate() {
+        return assignmentDate;
+    }
+
+    public void setAssignmentDate(LocalDateTime assignmentDate) {
+        this.assignmentDate = assignmentDate;
+    }
+    // ----------------------------------------
 
     public void setID(Integer newID) { this.id = newID; }
     public Integer getID() {
@@ -205,10 +229,15 @@ public class Shipment implements Identifiable<Integer> {
 
     public void setType(String type) { this.type = type; }
 
-    public void setIdc(int newIdc) { this.idc = newIdc; } // buat load data dari database
+    public void setIdc(int newIdc) { 
+        this.idc = newIdc;
+        // Ketika kurir di-assign/diubah, set assignmentDate ke waktu saat ini
+        this.assignmentDate = LocalDateTime.now(); 
+    } 
     public int getIdc() { return this.idc; }
     public void updateIDCourier(int idCourier) {
         this.idc = idCourier;
+        this.assignmentDate = LocalDateTime.now(); // Set assignmentDate saat update
         assert remainingStatus.peek() != null;
         if (remainingStatus.peek().equals(Status.Proceed)) {
             updateCurrStatus(); // klo dia pertama kali assign kurir (otw ke proceed), update currStatus
@@ -224,4 +253,3 @@ public class Shipment implements Identifiable<Integer> {
         return id + ", " + receiptNumber + " sent by " + senderName + " " + senderTelp + " to " + receiverName + " " + receiverTelp + " - " + currStatus.toString() + " created at " + createDate.toString() + " updated at " + updateDate.toString();
     }
 }
-
